@@ -1,4 +1,4 @@
-# 跟着 AI 提示词学开发
+# 跟着提示词学开发
 
 **Agentic-Player-One · GPT 版**　[English](./Agentic-Player-One-GPT-en.md)
 

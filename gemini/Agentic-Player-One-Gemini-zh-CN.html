@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Agentic Coding 初学者手册</title>
+<style>
+:root{
+  --paper:#f3f6fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --soft:#334155;
+  --muted:#64748b;
+  --accent:#1d4ed8;
+  --accent-hover:#1e40af;
+  --accent-ink:#ffffff;
+  --accent-bg:#dbeafe;
+  --accent-soft:#eff6ff;
+  --accent-line:#93c5fd;
+  --prompt-accent:#4338ca;
+  --prompt-bg:#eef2ff;
+  --prompt-line:#a5b4fc;
+  --amber-bg:#fef3c7;
+  --amber-tx:#92400e;
+  --amber-line:#f59e0b;
+  --line:#cbd5e1;
+  --fine:#e2e8f0;
+  --mist:#f1f5f9;
+  --spark:#fde047;
+  /* 红绿色弱友好红绿灯：青浅亮绿(高明度) vs 暖琥珀黄 vs 深暗红(低明度) */
+  --tl-green-badge:#5eead4;
+  --tl-green-ink:#042f2e;
+  --tl-green-bg:#ccfbf1;
+  --tl-green-border:#14b8a6;
+  --tl-amber-badge:#fde047;
+  --tl-amber-ink:#713f12;
+  --tl-amber-bg:#fef9c3;
+  --tl-amber-border:#eab308;
+  --tl-red-badge:#7f1d1d;
+  --tl-red-ink:#ffffff;
+  --tl-red-bg:#ffe4e6;
+  --tl-red-border:#991b1b;
+  --header:62px;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,"Noto Sans CJK SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0b1120;
+  --card:#111827;
+  --ink:#f1f5f9;
+  --soft:#cbd5e1;
+  --muted:#94a3b8;
+  --accent:#60a5fa;
+  --accent-hover:#93c5fd;
+  --accent-ink:#0b1120;
+  --accent-bg:#172554;
+  --accent-soft:#0f1d3a;
+  --accent-line:#2563eb;
+  --prompt-accent:#a5b4fc;
+  --prompt-bg:#1e1b4b;
+  --prompt-line:#4f46e5;
+  --amber-bg:#422006;
+  --amber-tx:#fde047;
+  --amber-line:#f59e0b;
+  --line:#334155;
+  --fine:#1e293b;
+  --mist:#1e293b;
+  --spark:#fde047;
+  --tl-green-badge:#2dd4bf;
+  --tl-green-ink:#042f2e;
+  --tl-green-bg:#083344;
+  --tl-green-border:#2dd4bf;
+  --tl-amber-badge:#facc15;
+  --tl-amber-ink:#422006;
+  --tl-amber-bg:#3b2606;
+  --tl-amber-border:#eab308;
+  --tl-red-badge:#7f1d1d;
+  --tl-red-ink:#ffffff;
+  --tl-red-bg:#3b0a14;
+  --tl-red-border:#b91c1c;
+}
+html[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html{
+  font-size:16px;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+/* Font scale 80% - 150% controlled dynamically on root html element */
+.font-ctrl{
+  display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);overflow:hidden;min-height:36px;
+}
+.font-step{
+  min-width:30px;height:34px;padding:0 7px;font-size:.82rem;font-weight:800;color:var(--soft);
+  display:inline-flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.font-step:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.font-step:disabled{opacity:.35;cursor:not-allowed}
+.font-sel{
+  border:0;border-left:1px solid var(--fine);border-right:1px solid var(--fine);
+  background:transparent;color:var(--ink);font-family:var(--mono);font-size:.8rem;font-weight:750;
+  padding:0 6px;height:34px;cursor:pointer;outline:none;
+}
+.font-sel option{background:var(--card);color:var(--ink)}
+.prompt-target{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  padding:2px 9px;border-radius:6px;font-size:.76rem;font-weight:750;
+  background:var(--amber-bg);color:var(--amber-tx);border:1px solid var(--amber-line);
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1rem;line-height:1.72;overflow-wrap:anywhere;
+  transition:background-color .2s ease,color .2s ease;
+}
+h1,h2,h3,h4,p,blockquote,dl,dt,dd,ul,ol{margin:0}
+a{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:.22em}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+code{font-family:var(--mono);font-size:.86rem;background:var(--mist);padding:1px 6px;border-radius:5px;color:var(--ink);border:1px solid var(--fine)}
+
+/* Header */
+.mast{
+  position:sticky;top:0;z-index:30;background:var(--card);
+  border-bottom:2px solid var(--accent-line);
+  box-shadow:0 1px 8px rgba(15,23,42,.06);
+}
+.mast-inner{
+  max-width:1180px;margin:0 auto;padding:0 24px;min-height:var(--header);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#1d4ed8,#4338ca);color:#ffffff;
+  display:grid;place-items:center;flex:none;font:800 .88rem/1 var(--mono);
+  box-shadow:0 2px 6px rgba(29,78,216,.3);
+}
+.brand-text{min-width:0}
+.brand-title{font-size:1.15rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.brand-sub{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mast-actions{display:flex;align-items:center;gap:8px;flex:none}
+.pill-btn{
+  min-height:36px;padding:4px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--paper);font-size:.82rem;font-weight:650;color:var(--soft);
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;
+}
+.pill-btn:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.pill-btn.active-ctrl{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.menu-btn{display:none}
+
+/* Mobile Step Strip */
+.mobile-strip{
+  display:none;border-top:1px solid var(--fine);background:var(--card);
+  padding:8px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.mobile-strip::-webkit-scrollbar{display:none}
+.strip-track{display:flex;gap:7px;width:max-content;align-items:center}
+.strip-sep{width:1px;height:18px;background:var(--line);margin:0 3px;flex:none}
+.strip-pill{
+  min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);font-size:.82rem;font-weight:650;color:var(--soft);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.strip-pill span{font-family:var(--mono);font-size:.76rem;opacity:.8}
+.strip-pill.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.strip-pill.active span{opacity:1}
+
+/* Layout */
+.layout{
+  max-width:1180px;margin:0 auto;padding:24px 24px 64px;
+  display:grid;grid-template-columns:256px minmax(0,1fr);gap:28px;align-items:start;
+}
+
+/* Sticky Left Sidebar */
+.sidebar{
+  position:sticky;top:calc(var(--header) + 18px);
+  max-height:calc(100vh - var(--header) - 32px);overflow-y:auto;
+  scrollbar-width:thin;padding-right:4px;
+}
+.nav-box{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;
+  box-shadow:0 2px 10px rgba(15,23,42,.04);
+}
+.nav-group-label{
+  font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--accent);
+  padding:4px 10px 7px;text-transform:uppercase;
+}
+.nav-sep{height:1px;background:var(--fine);margin:10px 8px}
+.side-btn{
+  width:100%;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap;
+  min-height:40px;padding:7px 10px;border-radius:9px;margin:2px 0;
+  color:var(--ink);font-size:.9rem;font-weight:650;transition:all .15s;
+}
+.side-btn .num{
+  font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--muted);
+  width:24px;flex:none;text-align:center;padding:2px 0;border-radius:6px;background:var(--mist);
+}
+.side-btn .sub{font-size:.74rem;font-weight:500;color:var(--muted);margin-left:auto;white-space:nowrap}
+.side-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.side-btn.active{background:var(--accent);color:var(--accent-ink);box-shadow:0 2px 8px rgba(29,78,216,.24)}
+.side-btn.active .num{background:rgba(255,255,255,.22);color:var(--accent-ink)}
+.side-btn.active .sub{color:var(--accent-ink);opacity:.9}
+.side-tip{
+  margin-top:12px;padding:11px 13px;border-radius:12px;
+  background:var(--card);border:1px solid var(--accent-line);font-size:.78rem;color:var(--soft);line-height:1.6;
+}
+.side-tip b{color:var(--accent)}
+
+/* Right Stage Card */
+.stage{min-width:0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.06);
+}
+.card-head{
+  padding:22px 28px 0;border-bottom:1px solid var(--fine);
+  background:linear-gradient(180deg,var(--accent-soft) 0%,var(--card) 100%);
+}
+.step-kicker{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+}
+.kicker-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:750;
+  padding:4px 11px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+}
+.kicker-badge.quick{background:var(--amber-bg);color:var(--amber-tx);border:1px solid var(--amber-line)}
+.step-counter{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--muted)}
+.card-title{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.3;letter-spacing:-.02em;font-weight:800;color:var(--ink);
+}
+.card-title .ord{font-family:var(--mono);font-weight:800;font-size:1.65rem;line-height:1;color:var(--accent)}
+.card-title .ord.quick{color:var(--amber-tx)}
+.card-title small{
+  font-size:.96rem;font-weight:600;line-height:1.45;color:var(--soft);
+  border-left:2px solid var(--accent-line);padding-left:12px;
+}
+.card-lead{margin-top:10px;font-size:.98rem;color:var(--soft);line-height:1.72}
+
+/* Inner Tab Switcher */
+.tabs-bar{
+  display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none;
+}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  position:relative;min-height:42px;padding:8px 14px 10px;font-size:.9rem;font-weight:700;
+  color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-count{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--mist);color:var(--soft);
+}
+.tab-btn.active .tab-count{background:var(--accent-bg);color:var(--accent)}
+
+/* Card Body */
+.card-body{padding:24px 28px 28px}
+.block{margin-bottom:26px}
+.block:last-child{margin-bottom:0}
+.block-title{
+  font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.block-title::after{content:"";flex:1;height:1.5px;background:var(--fine)}
+.prose p{margin-bottom:10px;color:var(--ink);font-size:.98rem;line-height:1.74}
+.prose p:last-child{margin-bottom:0}
+.prose ul,.prose ol{padding-left:20px;margin:6px 0 10px;color:var(--soft);font-size:.96rem}
+.prose li{margin:5px 0}
+.sub-h{font-size:1.02rem;font-weight:800;color:var(--ink);margin:18px 0 8px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;text-align:left}
+thead{background:var(--accent-soft);color:var(--accent);font-size:.84rem;font-weight:750}
+th,td{padding:10px 13px;border-bottom:1px solid var(--fine);vertical-align:top}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* Prompt Cards — Centerpiece Spine */
+.prompt-card{
+  background:var(--prompt-bg);border:1.5px solid var(--prompt-line);
+  border-left:5px solid var(--prompt-accent);border-radius:12px;
+  margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(67,56,202,.06);
+  transition:box-shadow .3s ease,border-color .3s ease;
+}
+.prompt-card:last-child{margin-bottom:0}
+.prompt-card.card-flash{
+  box-shadow:0 0 0 4px var(--accent-line);border-color:var(--accent);
+}
+.prompt-head{
+  padding:12px 15px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--prompt-line);background:rgba(255,255,255,.45);
+}
+html[data-theme="dark"] .prompt-head{background:rgba(15,23,42,.42)}
+.prompt-meta{min-width:0;flex:1}
+.prompt-name{font-size:.98rem;font-weight:800;color:var(--prompt-accent);line-height:1.4}
+.prompt-when{font-size:.84rem;color:var(--soft);margin-top:3px;line-height:1.5}
+.prompt-terms-label{
+  font-size:.74rem;font-weight:750;color:var(--muted);margin-top:8px;margin-bottom:4px;
+}
+.prompt-tags{display:flex;flex-wrap:wrap;gap:6px}
+.p-tag{
+  font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:6px;
+  background:var(--card);color:var(--accent);border:1px solid var(--accent-line);
+  display:inline-flex;align-items:center;gap:4px;transition:all .15s;cursor:pointer;line-height:1.35;
+}
+.p-tag .en-part{font-family:var(--mono);font-size:.76rem;color:var(--prompt-accent);font-weight:750}
+.p-tag:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:translateY(-1px)}
+.p-tag:hover .en-part{color:var(--accent-ink)}
+.p-tag::after{content:"↗";font-size:.72rem;opacity:.75}
+.p-tag:hover::after{opacity:1}
+
+.copy-btn{
+  min-height:34px;padding:4px 13px;border-radius:8px;font-size:.82rem;font-weight:750;
+  background:var(--prompt-accent);color:#ffffff;border:1px solid var(--prompt-accent);
+  display:inline-flex;align-items:center;gap:5px;flex:none;transition:all .15s;
+}
+html[data-theme="dark"] .copy-btn{color:#0b1120}
+.copy-btn:hover{opacity:.9;transform:translateY(-1px)}
+.copy-btn.done{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.prompt-text{
+  padding:15px 16px;font-size:.96rem;line-height:1.86;color:var(--ink);
+  white-space:pre-line;user-select:text;-webkit-user-select:text;background:var(--card);
+}
+/* Inline Highlighted Clickable Term inside Prompt Body */
+.inline-term{
+  display:inline;padding:1px 5px;margin:0 1px;border-radius:5px;
+  background:var(--accent-soft);color:var(--accent);font-weight:750;
+  border-bottom:2px solid var(--accent-line);cursor:pointer;
+  transition:all .14s;line-height:inherit;vertical-align:baseline;
+}
+.inline-term:hover{
+  background:var(--accent);color:var(--accent-ink);border-bottom-color:var(--accent);
+}
+
+/* Term Cards */
+.term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term-card{
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+}
+.term-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.term-name{font-weight:800;color:var(--ink);font-size:1.03rem}
+.term-en{
+  font-family:var(--mono);font-size:.95rem;font-weight:750;color:var(--prompt-accent);
+  background:var(--prompt-bg);padding:2px 9px;border-radius:7px;border:1px solid var(--prompt-line);
+}
+.term-desc{font-size:.91rem;color:var(--soft);line-height:1.62;margin-top:4px}
+.term-link{
+  padding-top:8px;border-top:1px solid var(--fine);font-size:.8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.term-link a{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.term-link a:hover{text-decoration:underline}
+.term-card.term-flash{
+  border-color:var(--accent);box-shadow:0 0 0 3.5px var(--accent-line);background:var(--accent-soft);
+  transition:box-shadow .3s ease,background-color .3s ease;
+}
+.term-cat-badge{
+  font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:5px;
+  background:var(--mist);color:var(--soft);
+}
+
+/* Return Bar & Floating Return Pill */
+.return-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 15px;margin-bottom:14px;border-radius:11px;
+  background:var(--accent-soft);border:1.5px solid var(--accent-line);font-size:.88rem;color:var(--ink);
+}
+.return-btn{
+  min-height:36px;padding:4px 14px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font-size:.84rem;font-weight:750;display:inline-flex;align-items:center;gap:5px;
+}
+.return-btn:hover{background:var(--accent-hover)}
+.float-back{
+  position:fixed;right:24px;bottom:24px;z-index:45;
+  min-height:44px;padding:8px 18px;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:.9rem;font-weight:800;border:2px solid var(--card);
+  box-shadow:0 6px 20px rgba(29,78,216,.35);
+  display:none;align-items:center;gap:6px;transition:transform .15s;
+}
+.float-back.show{display:inline-flex}
+.float-back:hover{transform:translateY(-2px);background:var(--accent-hover)}
+
+/* Notes & Warnings */
+.note-box{
+  padding:12px 15px;border-radius:11px;margin-bottom:10px;font-size:.93rem;line-height:1.68;
+  border-left:4px solid var(--accent);background:var(--accent-soft);color:var(--soft);
+}
+.note-box:last-child{margin-bottom:0}
+.note-box b{color:var(--ink);display:block;margin-bottom:2px;font-size:.95rem}
+.note-box.warn{border-left-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-tx)}
+.note-box.warn b{color:var(--amber-tx)}
+.note-box.gate{border-left-color:var(--tl-green-border);background:var(--tl-green-bg);color:var(--ink)}
+.note-box.gate b{color:var(--tl-green-ink)}
+html[data-theme="dark"] .note-box.gate b{color:var(--tl-green-badge)}
+
+/* Interactive Widgets */
+.widget{
+  margin-top:14px;padding:16px;border-radius:13px;border:1.5px solid var(--accent-line);background:var(--paper);
+}
+.widget-title{font-size:.98rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.widget-sub{font-size:.85rem;color:var(--muted);margin-bottom:11px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice-btn{
+  text-align:left;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.88rem;font-weight:650;color:var(--soft);line-height:1.45;
+  transition:all .15s;
+}
+.choice-btn:hover{border-color:var(--accent);color:var(--ink)}
+.choice-btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.advice-box{
+  margin-top:11px;padding:12px 14px;border-radius:10px;background:var(--card);
+  border:1.5px solid var(--accent-line);font-size:.92rem;color:var(--ink);line-height:1.68;
+}
+
+/* SemVer Widget */
+.semver-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.semver-badge{
+  font-family:var(--mono);font-weight:800;font-size:1.38rem;line-height:1;padding:8px 16px;border-radius:10px;
+  background:var(--ink);color:var(--spark);letter-spacing:.04em;
+}
+html[data-theme="dark"] .semver-badge{background:#020617;border:1px solid var(--accent-line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.mini-btn{
+  min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.84rem;font-weight:700;color:var(--ink);transition:all .15s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* Checklist Widget */
+.prog-bar{height:9px;background:var(--fine);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#14b8a6);transition:width .25s ease}
+.chk-item{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:9px;
+  cursor:pointer;font-size:.93rem;line-height:1.6;
+}
+.chk-item:hover{background:var(--mist)}
+.chk-item input{width:18px;height:18px;margin-top:4px;accent-color:var(--accent);flex:none}
+.chk-item.done span{text-decoration:line-through;color:var(--muted)}
+
+/* Colorblind-Safe Traffic-Light Asset Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.f-btn{
+  min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.83rem;font-weight:750;color:var(--soft);transition:all .15s;
+}
+.f-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.f-btn[data-lvl="green"].active{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.f-btn[data-lvl="amber"].active{background:var(--tl-amber-badge);color:var(--tl-amber-ink);border-color:var(--tl-amber-border)}
+.f-btn[data-lvl="red"].active{background:var(--tl-red-badge);color:var(--tl-red-ink);border-color:var(--tl-red-border)}
+.search-in{
+  flex:1;min-width:170px;min-height:36px;padding:5px 12px;border-radius:8px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:.88rem;font-family:inherit;
+}
+.tl-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:7px;
+  font-size:.8rem;font-weight:800;white-space:nowrap;border:1.5px solid transparent;
+}
+.tl-green{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.tl-amber{background:var(--tl-amber-badge);color:var(--tl-amber-ink);border-color:var(--tl-amber-border)}
+.tl-red{background:var(--tl-red-badge);color:var(--tl-red-ink);border-color:var(--tl-red-border)}
+
+/* Card Footer Prev/Next */
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 28px;border-top:1px solid var(--fine);background:var(--paper);
+}
+.nav-step-btn{
+  min-height:42px;padding:6px 15px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.88rem;font-weight:700;color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.nav-step-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.nav-step-btn:disabled{opacity:.4;cursor:not-allowed}
+.nav-step-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav-step-btn.primary:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-ink)}
+
+/* Mobile Drawer */
+.drawer-mask{
+  position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.52);
+  display:none;align-items:flex-end;
+}
+.drawer-mask.open{display:flex}
+.drawer{
+  width:100%;max-height:82vh;background:var(--card);border-radius:20px 20px 0 0;
+  padding:16px 18px 26px;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.28);
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawer-title{font-size:1.02rem;font-weight:800;color:var(--ink)}
+
+/* Responsive */
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr;padding:16px 14px 64px;gap:16px}
+  .sidebar{display:none}
+  .mobile-strip{display:block}
+  .menu-btn{display:inline-flex}
+  .mast-inner{padding:0 14px}
+  .card-head{padding:18px 18px 0}
+  .card-body{padding:18px 18px 22px}
+  .card-foot{padding:14px 18px}
+  .term-grid,.choice-grid,.choice-grid.cols3{grid-template-columns:1fr}
+  .float-back{right:14px;bottom:16px}
+}
+@media(max-width:520px){
+  .brand-sub{display:none}
+  .brand-title{font-size:1.02rem}
+  .pill-btn{padding:4px 9px;font-size:.78rem}
+  .card-title small{border-left:0;padding-left:0;display:block;width:100%}
+  .prompt-head{flex-direction:column;align-items:stretch}
+  .copy-btn{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="#s01" id="brandHome">
+      <div class="brand-mark">AC</div>
+      <div class="brand-text">
+        <div class="brand-title">Agentic Coding 初学者手册</div>
+        <div class="brand-sub">以提示词为主线 · 术语文中与顶部双向高亮跳转</div>
+      </div>
+    </a>
+    <div class="mast-actions">
+      <button class="pill-btn" id="themeBtn" type="button" aria-label="切换明暗主题">☀️ 浅色</button>
+      <div class="font-ctrl" role="group" aria-label="字号缩放（80% 至 150%）">
+        <button class="font-step" id="fontDec" type="button" title="缩小字号（-10%）" aria-label="缩小字号">A-</button>
+        <select class="font-sel" id="fontSel" aria-label="选择字号百分比">
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+          <option value="100" selected>100%</option>
+          <option value="110">110%</option>
+          <option value="120">120%</option>
+          <option value="130">130%</option>
+          <option value="140">140%</option>
+          <option value="150">150%</option>
+        </select>
+        <button class="font-step" id="fontInc" type="button" title="放大字号（+10%）" aria-label="放大字号">A+</button>
+      </div>
+      <button class="pill-btn menu-btn" id="menuBtn" type="button" aria-label="打开目录">☰ 目录</button>
+    </div>
+  </div>
+  <nav class="mobile-strip" aria-label="步骤快速切换">
+    <div class="strip-track" id="mobileStrip"></div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="手册目录">
+    <div class="nav-box">
+      <div class="nav-group-label">项目七步（提示词主线）</div>
+      <div id="navSteps"></div>
+      <div class="nav-sep"></div>
+      <div class="nav-group-label">操作速查</div>
+      <div id="navQuick"></div>
+    </div>
+    <div class="side-tip">
+      <b>用提示词学开发：</b>每条提示词顶部和正文中高亮的术语均可直接点击查解释，查完点右下角悬浮按钮一键返回原提示词。键盘 <code>←</code> <code>→</code> 翻页。
+    </div>
+  </aside>
+
+  <main class="stage">
+    <article class="card" id="stageCard" aria-live="polite"></article>
+  </main>
+</div>
+
+<button class="float-back" id="floatBackBtn" type="button">← 返回刚才看的提示词</button>
+
+<div class="drawer-mask" id="drawerMask" role="dialog" aria-modal="true" aria-label="目录导航">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title">切换步骤与速查</div>
+      <button class="pill-btn" id="drawerClose" type="button">关闭</button>
+    </div>
+    <div class="nav-group-label">项目七步</div>
+    <div id="drawerSteps"></div>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">操作速查</div>
+    <div id="drawerQuick"></div>
+  </div>
+</div>
+
+<script>
+const GLOSSARY = [
+  /* 一、产品与规格 */
+  {id:'mvp',cat:'plan',catLabel:'产品与规格',name:'最小可行版本',en:'MVP',where:'01 构思',desc:'功能极简，但核心主流程从头到尾能完整跑通的第一版。',patterns:['MVP']},
+  {id:'use-case',cat:'plan',catLabel:'产品与规格',name:'使用场景',en:'Use Case',where:'01 构思',desc:'谁在什么条件下、要完成哪一件具体任务。',patterns:['Use Case','使用场景']},
+  {id:'user-flow',cat:'plan',catLabel:'产品与规格',name:'用户流程',en:'User Flow',where:'01 构思',desc:'用户从打开软件到完成目标的每一步操作路径。',patterns:['User Flow','用户流程']},
+  {id:'non-goals',cat:'plan',catLabel:'产品与规格',name:'非目标清单',en:'Non-goals',where:'01 构思',desc:'本轮明确不做的功能清单，用来挡住需求膨胀。',patterns:['Non-goals']},
+  {id:'edge-case',cat:'plan',catLabel:'产品与规格',name:'边界情况',en:'Edge Case',where:'01 / 03 / 05',desc:'空文件、格式不对、断网、重复点击等容易引发崩溃的异常输入。',patterns:['Edge Case','边界情况']},
+  {id:'acceptance',cat:'plan',catLabel:'产品与规格',name:'验收标准',en:'Acceptance Criteria',where:'01 / 03 / 05',desc:'可亲手点击核对的通过条件，写成“操作 → 预期结果”。',patterns:['Acceptance Criteria','验收标准']},
+  {id:'baseline',cat:'plan',catLabel:'产品与规格',name:'比较基准',en:'Baseline',where:'02 调研',desc:'当前手动做法的步骤数、耗时与常见故障，用来衡量新方案值不值。',patterns:['Baseline','比较基准']},
+  {id:'tech-stack',cat:'plan',catLabel:'产品与规格',name:'技术栈',en:'Tech Stack',where:'02 调研',desc:'开发、运行与打包所需的语言、框架和工具组合。',patterns:['Tech Stack','技术栈']},
+  {id:'license',cat:'plan',catLabel:'产品与规格',name:'开源协议',en:'License',where:'02 调研',desc:'开源项目的法律授权规则（如 MIT/GPL），决定能否免费商用或改造。',patterns:['License','开源协议']},
+  {id:'trade-off',cat:'plan',catLabel:'产品与规格',name:'取舍',en:'Trade-off',where:'02 调研',desc:'新增收益是否值得引入额外依赖和长期维护成本。',patterns:['Trade-off']},
+  {id:'research-md',cat:'plan',catLabel:'产品与规格',name:'调研结论文档',en:'docs/research.md',where:'02 调研',desc:'记录开源对比、实测结果与选型理由的落盘文件。',patterns:['docs/research.md']},
+  {id:'dependency',cat:'plan',catLabel:'产品与规格',name:'外部依赖',en:'Dependency',where:'02 调研',desc:'项目借用的第三方开源库或工具包，需关注维护状态和收费限额。',patterns:['Dependency','外部依赖']},
+  {id:'api',cat:'plan',catLabel:'产品与规格',name:'接口',en:'API',where:'02 / 04',desc:'软件之间或与云端服务交换数据的标准通道。',patterns:['API']},
+  {id:'poc',cat:'plan',catLabel:'产品与规格',name:'概念验证',en:'PoC',where:'02 调研',desc:'专门验证最大技术疑点能否跑通的 10 分钟最小实验。',patterns:['PoC','概念验证']},
+  {id:'spec',cat:'plan',catLabel:'产品与规格',name:'规格说明书',en:'SPEC.md',where:'03 / 04 / 05',desc:'人和 Agent 对齐的一页施工合同，新对话接手必读。',url:'https://github.com/github/spec-kit/blob/main/AGENTS.md',urlText:'开源参考 spec-kit',patterns:['SPEC.md']},
+  {id:'agents-md',cat:'plan',catLabel:'产品与规格',name:'协作规则文件',en:'AGENTS.md',where:'03 / 04',desc:'写给 AI Agent 的长期有效规则（如禁改旧文案、测试命令等）。',url:'https://github.com/github/spec-kit/blob/main/AGENTS.md',urlText:'AGENTS.md 参考',patterns:['AGENTS.md']},
+  {id:'scope',cat:'plan',catLabel:'产品与规格',name:'范围与保留项',en:'Scope',where:'03 规格',desc:'允许改动的模块，以及严禁触碰的界面、文案和旧行为。',patterns:['Scope']},
+  {id:'schema',cat:'plan',catLabel:'产品与规格',name:'数据结构',en:'Data Schema',where:'03 / 05 / 07',desc:'数据表的字段、类型与关系设计；改结构前必须评估旧数据兼容。',patterns:['Data Schema','数据结构']},
+  {id:'prototype',cat:'plan',catLabel:'产品与规格',name:'原型',en:'Prototype',where:'03 规格',desc:'先验证界面布局和操作手感的草样（PoC 验技术可行性）。',patterns:['Prototype']},
+  {id:'context-rot',cat:'plan',catLabel:'产品与规格',name:'上下文腐化',en:'Context Rot',where:'03 规格',desc:'长对话中 AI 悄悄遗忘早期规则却不报错；靠文档落盘和单任务新对话防范。',url:'https://github.com/liatrio-labs/spec-driven-workflow',urlText:'开源参考',patterns:['Context Rot','上下文腐化']},
+
+  /* 二、Git 本地管理 */
+  {id:'git',cat:'git',catLabel:'Git 本地管理',name:'版本控制工具',en:'Git',where:'04 开发',desc:'在本地电脑记录每次代码历史快照的工具，不怕改坏回不去。',url:'https://docs.github.com/zh/get-started/using-git/about-git',urlText:'Git 基础',patterns:['Git']},
+  {id:'repository',cat:'git',catLabel:'Git 本地管理',name:'代码仓库',en:'Repository',where:'04 / C',desc:'存放项目全部源码、文档与历史记录的容器（本地或 GitHub 云端）。',url:'https://docs.github.com/zh/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github',urlText:'首次上传',patterns:['Repository']},
+  {id:'readme',cat:'git',catLabel:'Git 本地管理',name:'项目说明书',en:'README.md',where:'04 / C',desc:'仓库首页说明文档：目标、安装、启动与测试命令。',patterns:['README.md']},
+  {id:'main',cat:'git',catLabel:'Git 本地管理',name:'主分支',en:'main',where:'04 / 05 / 07',desc:'始终保持可用、随时可发布的稳定成品线，大改动不要直接在上面试错。',patterns:['main']},
+  {id:'branch',cat:'git',catLabel:'Git 本地管理',name:'分支',en:'Branch',where:'04 / 05 / 07',desc:'从主线分出的平行工作线（如 feat/export、exp/plus），改坏不影响主线。',url:'https://docs.github.com/zh/get-started/using-github/github-flow',urlText:'分支与 PR',patterns:['Branch']},
+  {id:'gitignore',cat:'git',catLabel:'Git 本地管理',name:'忽略规则',en:'.gitignore',where:'04 / D',desc:'自动屏蔽依赖包、缓存、数据库与 .env 密钥，防止误传到 GitHub。',url:'https://git-scm.com/docs/gitignore',urlText:'Git 忽略规则',patterns:['.gitignore']},
+  {id:'lockfile',cat:'git',catLabel:'Git 本地管理',name:'依赖锁文件',en:'Lockfile',where:'04 / 06 / A',desc:'锁定依赖精确版本（如 package-lock.json），必须提交，换机才能装出一致环境。',url:'https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/',urlText:'npm 锁文件',patterns:['Lockfile','依赖锁文件']},
+  {id:'stage',cat:'git',catLabel:'Git 本地管理',name:'暂存区',en:'Stage / Add',where:'04 / A',desc:'正式 Commit 前，先把本次要打包的文件挑出来核对清单。',patterns:['Stage','暂存区']},
+  {id:'commit',cat:'git',catLabel:'Git 本地管理',name:'提交与提交号',en:'Commit / Commit Hash',where:'04 / 05 / A',desc:'本机存档点；每次提交都有唯一编号（Hash），用于精确核对与回滚。',url:'https://docs.github.com/zh/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'推送与标签',patterns:['Commit Hash','Commit']},
+  {id:'push',cat:'git',catLabel:'Git 本地管理',name:'推送',en:'Push',where:'04 / 05 / A',desc:'把本机指定分支的 Commit 同步上传到 GitHub 云端。',url:'https://docs.github.com/zh/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'推送与标签',patterns:['Push']},
+  {id:'file-states',cat:'git',catLabel:'Git 本地管理',name:'文件三态',en:'Tracked / Untracked / Ignored',where:'A 收工存档',desc:'已受 Git 管理 / 新建未纳入 / 被 .gitignore 屏蔽（屏蔽里可能含唯一数据库）。',patterns:['Tracked / Ignored','Tracked','Ignored']},
+  {id:'diff',cat:'git',catLabel:'Git 本地管理',name:'差异对比',en:'Diff',where:'04 / 05 / 07',desc:'标红标绿逐行展示具体增删改了哪些代码，供自查与交叉评审。',patterns:['git diff','Diff']},
+  {id:'squash-merge',cat:'git',catLabel:'Git 本地管理',name:'压缩合并',en:'Squash Merge',where:'05 审查',desc:'合并 PR 时把开发分支里多次零碎小提交压成一条干净整洁的主线提交。',patterns:['Squash Merge']},
+  {id:'merge',cat:'git',catLabel:'Git 本地管理',name:'合并',en:'Merge',where:'05 / 07',desc:'审查通过后，把开发分支的改动正式并入目标分支（如 main）。',patterns:['Merge']},
+  {id:'delete-branch',cat:'git',catLabel:'Git 本地管理',name:'清理临时分支',en:'Delete Branch',where:'05 / 07',desc:'PR 合并完或实验放弃后删除无用分支，保持仓库干净。',patterns:['Delete Branch']},
+  {id:'merge-conflict',cat:'git',catLabel:'Git 本地管理',name:'合并冲突',en:'Merge Conflict',where:'07 / B',desc:'两条分支或两台电脑改了同一处代码，需先比对差异再决定保留哪边。',patterns:['Merge Conflict','合并冲突']},
+  {id:'revert',cat:'git',catLabel:'Git 本地管理',name:'撤销提交',en:'git revert',where:'A / 07',desc:'新增一条反向提交来抵消错误改动，保留完整历史，比硬重置安全得多。',url:'https://git-scm.com/docs/git-revert',urlText:'git-revert 文档',patterns:['git revert']},
+  {id:'clone',cat:'git',catLabel:'Git 本地管理',name:'克隆',en:'Clone',where:'B 换机续做',desc:'新电脑首次拉取完整仓库与历史（网页 Download ZIP 不含历史）。',url:'https://docs.github.com/zh/get-started/using-git/getting-changes-from-a-remote-repository',urlText:'克隆与同步',patterns:['Clone']},
+  {id:'fetch-pull',cat:'git',catLabel:'Git 本地管理',name:'获取与拉取',en:'Fetch / Pull',where:'B 换机续做',desc:'Fetch 只取远端记录比较不改本地；Pull 直接拉取并合并到本地分支。',url:'https://docs.github.com/zh/get-started/using-git/getting-changes-from-a-remote-repository',urlText:'克隆与同步',patterns:['Fetch','Pull']},
+  {id:'stash',cat:'git',catLabel:'Git 本地管理',name:'临时贮藏',en:'Stash',where:'B / D',desc:'暂存在本机的未完成改动，普通 Push 不会同步到另一台电脑。',patterns:['Stash']},
+  {id:'worktree',cat:'git',catLabel:'Git 本地管理',name:'并行工作树',en:'Git Worktree',where:'07 迭代',desc:'同一仓库本机同时检出两个并排目录，让主版和实验分支并行运行互不干扰。',patterns:['Git Worktree']},
+  {id:'cherry-pick',cat:'git',catLabel:'Git 本地管理',name:'单挑同步',en:'Cherry-pick',where:'07 迭代',desc:'只把主线某一个 Bug 修复提交精准复制到独立衍生分支，不混入其他改动。',patterns:['Cherry-pick']},
+
+  /* 三、GitHub 协作与发版 */
+  {id:'pr',cat:'gh',catLabel:'GitHub 协作与发版',name:'合并请求',en:'Pull Request (PR)',where:'05 / 07 / C',desc:'把分支改动汇总审查、跑自动检查后再合入主线的申请单。',url:'https://docs.github.com/zh/get-started/using-github/github-flow',urlText:'GitHub Flow',patterns:['Pull Request (PR)','Pull Request','PR']},
+  {id:'issues',cat:'gh',catLabel:'GitHub 协作与发版',name:'议题 / 待办单',en:'GitHub Issues',where:'07 / C',desc:'云端 Bug 单与需求池，常用 bug / enhancement 标签分类。',url:'https://docs.github.com/zh/issues/tracking-your-work-with-issues/learning-about-issues/about-issues',urlText:'Issues 指南',patterns:['GitHub Issues','GitHub Issue','Issues','Issue']},
+  {id:'closes',cat:'gh',catLabel:'GitHub 协作与发版',name:'自动关单关键字',en:'Closes #编号',where:'05 / 07',desc:'写在 PR 说明里（如 Closes #12），PR 合并时会自动关闭对应 Issue。',url:'https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue',urlText:'关联 Issue',patterns:['Closes #']},
+  {id:'actions',cat:'gh',catLabel:'GitHub 协作与发版',name:'自动检查与工作流',en:'Checks / Actions',where:'05 / 06 / C',desc:'GitHub 自动运行的测试、打包或上线脚本；合并或打标签前务必核查。',url:'https://docs.github.com/zh/actions/reference/workflows-and-actions/events-that-trigger-workflows',urlText:'Actions 触发规则',patterns:['GitHub Actions','Checks / Actions','.github/workflows/','Checks','Actions']},
+  {id:'semver',cat:'gh',catLabel:'GitHub 协作与发版',name:'语义化版本号',en:'SemVer',where:'06 发布',desc:'v大.中.小：不兼容大改首位+1，兼容新功能中间位+1，纯修 Bug 末位+1。',patterns:['SemVer']},
+  {id:'build',cat:'gh',catLabel:'GitHub 协作与发版',name:'构建产物',en:'Build / Artifact',where:'06 发布',desc:'把源码打包成的可执行文件、安装包或网页静态资源。',patterns:['Build / Artifact','构建产物']},
+  {id:'changelog',cat:'gh',catLabel:'GitHub 协作与发版',name:'更新日志',en:'Changelog',where:'06 发布',desc:'面向用户说明“这一版新增、修复或调整了什么”的简明清单。',patterns:['Changelog','更新日志']},
+  {id:'tag',cat:'gh',catLabel:'GitHub 协作与发版',name:'版本标签',en:'Tag',where:'06 / 07',desc:'把版本号（如 v1.0.0）永久指向某一次确定提交，绝不事后移动旧 Tag。',url:'https://docs.github.com/zh/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'推送与标签',patterns:['Tag']},
+  {id:'prerelease',cat:'gh',catLabel:'GitHub 协作与发版',name:'预发布标记',en:'Pre-release',where:'07 迭代',desc:'Release 页勾选的预发布/衍生版标记，用来和主线正式版区分。',url:'https://docs.github.com/zh/repositories/releasing-projects-on-github/about-releases',urlText:'GitHub Releases',patterns:['Pre-release']},
+  {id:'release',cat:'gh',catLabel:'GitHub 协作与发版',name:'发行版',en:'Release',where:'06 / 07 / C',desc:'基于 Tag 生成的发布页，附更新日志与可下载安装包。',url:'https://docs.github.com/zh/repositories/releasing-projects-on-github/about-releases',urlText:'GitHub Releases',patterns:['GitHub Release','Release']},
+  {id:'deploy',cat:'gh',catLabel:'GitHub 协作与发版',name:'部署',en:'Deploy',where:'06 发布',desc:'把指定版本安装到测试或正式运行环境。',patterns:['Deploy']},
+  {id:'staging',cat:'gh',catLabel:'GitHub 协作与发版',name:'预发环境',en:'Staging',where:'06 发布',desc:'正式上线前的仿真演练环境，用来提前拦截配置与迁移问题。',patterns:['Staging','预发环境']},
+  {id:'production',cat:'gh',catLabel:'GitHub 协作与发版',name:'生产环境',en:'Production',where:'06 发布',desc:'真实用户正在日常使用的正式运行环境，改动前必须有备份和回滚预案。',patterns:['Production','生产环境']},
+  {id:'migration',cat:'gh',catLabel:'GitHub 协作与发版',name:'数据库迁移',en:'Migration',where:'06 发布',desc:'升级程序时同步更新数据库表结构的操作，必须先备份并在副本演练。',patterns:['Migration','数据库迁移']},
+  {id:'rollback',cat:'gh',catLabel:'GitHub 协作与发版',name:'回滚',en:'Rollback',where:'06 / A',desc:'新版本上线或提交出故障时，快速退回上一稳定版本的兜底手段。',patterns:['Rollback','回滚']},
+
+  /* 四、测试、排错与数据 */
+  {id:'mock',cat:'qa',catLabel:'测试、排错与数据',name:'模拟数据',en:'Mock',where:'04 开发',desc:'开发与测试时用假数据代替真实外部接口，避免误改数据或产生扣费。',patterns:['Mock']},
+  {id:'dry-run',cat:'qa',catLabel:'测试、排错与数据',name:'试运行模式',en:'Dry Run',where:'04 开发',desc:'只演练并打印将要执行的操作，不真正修改文件或写入数据库。',patterns:['Dry Run','试运行']},
+  {id:'unit-test',cat:'qa',catLabel:'测试、排错与数据',name:'单元测试',en:'Unit Test',where:'04 开发',desc:'自动化验证单个函数或小模块逻辑是否正确的测试。',patterns:['Unit Test','单元测试']},
+  {id:'e2e-test',cat:'qa',catLabel:'测试、排错与数据',name:'端到端测试',en:'E2E Test',where:'05 审查',desc:'模拟真实用户从头到尾点完整套主流程的自动化测试。',patterns:['E2E Test','端到端测试']},
+  {id:'smoke-test',cat:'qa',catLabel:'测试、排错与数据',name:'冒烟测试',en:'Smoke Test',where:'06 发布',desc:'上线后第一时间把最核心的 2–3 个功能快速点一遍，确认没直接挂掉。',patterns:['Smoke Test','冒烟测试']},
+  {id:'lint',cat:'qa',catLabel:'测试、排错与数据',name:'代码规范检查',en:'Lint',where:'04 开发',desc:'自动扫描代码风格、语法隐患和低级笔误的工具。',patterns:['Lint']},
+  {id:'self-review',cat:'qa',catLabel:'测试、排错与数据',name:'交卷自查',en:'Self-Review',where:'04 开发',desc:'开发 Agent 交给你试用前，先对照 SPEC 和测试日志自己核查一遍。',patterns:['Self-Review']},
+  {id:'code-review',cat:'qa',catLabel:'测试、排错与数据',name:'交叉代码审查',en:'Code Review',where:'05 / 07',desc:'由未参与编写的独立 Agent 只读审查 Diff，揪出开发盲区与隐蔽漏洞。',patterns:['Code Review','代码审查']},
+  {id:'security',cat:'qa',catLabel:'测试、排错与数据',name:'安全审计',en:'Security',where:'05 审查',desc:'检查是否硬编码泄露密钥、越权访问、路径穿越或恶意输入注入。',patterns:['Security','安全审计']},
+  {id:'refactor',cat:'qa',catLabel:'测试、排错与数据',name:'安全重构',en:'Refactor',where:'04 开发',desc:'只整理混乱的内部代码结构、绝不改变外部功能的“代码大扫除”。',patterns:['Refactor','refactor:']},
+  {id:'regression',cat:'qa',catLabel:'测试、排错与数据',name:'回归测试',en:'Regression Test',where:'04 / 05 / 07',desc:'修新问题或重构后重测原有核心功能，防止“修好 B 却弄坏 A”或旧 Bug 复发。',patterns:['Regression Test','回归测试']},
+  {id:'stack-trace',cat:'qa',catLabel:'测试、排错与数据',name:'日志与报错堆栈',en:'Log / Stack Trace',where:'07 迭代',desc:'程序出错时终端/控制台吐出的现场记录，贴给 Agent 定位比口头描述准十倍。',patterns:['Log / Stack Trace']},
+  {id:'minimal-repro',cat:'qa',catLabel:'测试、排错与数据',name:'最小复现',en:'Minimal Repro',where:'07 迭代',desc:'用最少步骤稳定重现 Bug 的操作清单，是彻底修好 Bug 的前提。',patterns:['Minimal Repro','最小复现']},
+  {id:'reason-first',cat:'qa',catLabel:'测试、排错与数据',name:'根因与先推理再修',en:'Root Cause / Reason First',where:'07 迭代',desc:'贴报错日志先查清真正病因（Root Cause）再动刀，禁止 Agent 瞎猜盲改。',url:'https://github.com/tweag/agentic-coding-handbook/blob/main/WORKFLOW_DEBUG.md',urlText:'开源排错实践',patterns:['Reason First','Root Cause']},
+  {id:'hotfix',cat:'qa',catLabel:'测试、排错与数据',name:'紧急热修复',en:'Hotfix',where:'07 迭代',desc:'线上出现严重故障时，用最小改动快速止血发版的急救流程。',patterns:['Hotfix']},
+  {id:'side-effect',cat:'qa',catLabel:'测试、排错与数据',name:'副作用',en:'Side Effect',where:'07 迭代',desc:'修改一处代码却意外波及相邻功能或破坏原有数据状态的连锁反应。',patterns:['Side Effect','副作用']},
+  {id:'env-example',cat:'qa',catLabel:'测试、排错与数据',name:'脱敏配置样例',en:'.env.example',where:'04 / A / B',desc:'只保留环境变量键名、不含真实密码的模板文件，随代码上传供换机对照。',patterns:['.env.example']},
+  {id:'env-file',cat:'qa',catLabel:'测试、排错与数据',name:'本地密钥文件',en:'.env',where:'03 / 04 / A / B / D',desc:'存放真实 API Key 和数据库密码的本机红灯文件，严禁上传到 GitHub。',patterns:['.env']},
+  {id:'sqlite-wal',cat:'qa',catLabel:'测试、排错与数据',name:'SQLite 日志缓存',en:'SQLite WAL',where:'D 文件去留',desc:'SQLite 写入时的 -wal/-shm 配套文件，绝不手删，备份应停服或用官方备份命令。',url:'https://www.sqlite.org/backup.html',urlText:'SQLite 备份',patterns:['SQLite WAL']},
+  {id:'backup',cat:'qa',catLabel:'测试、排错与数据',name:'备份与恢复',en:'Backup',where:'D 文件去留',desc:'删除红灯文件或升级数据库前独立导出副本，并验证真的能恢复。',patterns:['Backup']}
+];
+
+const GLOSSARY_MAP = {};
+GLOSSARY.forEach(g => { GLOSSARY_MAP[g.id] = g; });
+
+/* Build longest-first matcher for inline & header term detection */
+const TERM_TOKENS = [];
+GLOSSARY.forEach(g => {
+  (g.patterns || []).forEach(pat => {
+    TERM_TOKENS.push({ pat, id: g.id });
+  });
+});
+TERM_TOKENS.sort((a,b) => b.pat.length - a.pat.length);
+
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function isAsciiWord(ch){ return /[A-Za-z0-9_]/.test(ch); }
+
+const MATCH_ITEMS = TERM_TOKENS.map(t => {
+  const startAscii = isAsciiWord(t.pat[0]);
+  const endAscii = isAsciiWord(t.pat[t.pat.length - 1]);
+  const pre = startAscii ? '(?<![A-Za-z0-9_.-])' : '';
+  const post = endAscii ? '(?![A-Za-z0-9_])' : '';
+  return { id: t.id, pat: t.pat, src: pre + escRe(t.pat) + post };
+});
+const COMBINED_RE = new RegExp(MATCH_ITEMS.map(m => '(' + m.src + ')').join('|'), 'g');
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function analyzePrompt(text, pkey){
+  const seen = new Set();
+  const orderedIds = [];
+  let html = '';
+  let lastIdx = 0;
+  COMBINED_RE.lastIndex = 0;
+  let m;
+  while ((m = COMBINED_RE.exec(text)) !== null) {
+    let matchedItem = null;
+    for (let i = 0; i < MATCH_ITEMS.length; i++) {
+      if (m[i + 1] !== undefined) { matchedItem = MATCH_ITEMS[i]; break; }
+    }
+    if (!matchedItem) continue;
+    html += esc(text.slice(lastIdx, m.index));
+    const g = GLOSSARY_MAP[matchedItem.id];
+    if (!seen.has(g.id)) { seen.add(g.id); orderedIds.push(g.id); }
+    html += `<button type="button" class="inline-term" data-term="${esc(g.id)}" data-pkey="${esc(pkey)}" title="点击查看「${esc(g.name)} (${esc(g.en)})」解释">${esc(m[0])}</button>`;
+    lastIdx = m.index + m[0].length;
+  }
+  html += esc(text.slice(lastIdx));
+  return { html, termIds: orderedIds };
+}
+
+const DOCS = [
+  {
+    id:'s01', group:'step', ord:'01', short:'构思', sub:'定目标与边界',
+    kicker:'项目七步 · 第 01 步',
+    title:'构思', subtitle:'定痛点与第一版 MVP 边界',
+    lead:'说清现状、最费事的步骤和预期改善。第一版只选一个从头跑通的核心场景，主动砍掉次要功能。',
+    contentHtml:`
+      <div class="prose">
+        <p>构思阶段不急着写代码，先把“解决什么痛点”和“本轮明确不做什么”框死，防止后面越做越散。</p>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>角色</th><th>核心职责</th></tr></thead>
+        <tbody>
+          <tr><th>你（项目负责人）</th><td>定义痛点与 MVP 边界、拍板方案、亲自试用验收。</td></tr>
+          <tr><th>Agent（施工队）</th><td>调研对比、写代码与测试、交叉评审、维护 Git 档案与回执。</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'01-1 · 定义痛点、核心流程与第一版 MVP 边界（先不写代码）',
+        when:'刚有想法、还没决定第一版做多大时',
+        target:'讨论/规划对话（网页或本地 AI 均可）',
+        text:`我现在用【当前做法】完成【具体事情】，最费事的是【具体步骤】。
+请先帮我找出真正要解决的问题，再给出：
+1. 一句话项目目标；
+2. 第一版 MVP 的核心使用场景（Use Case）与极简用户流程（User Flow，只保留一条从头跑到尾的主链路）；
+3. 本轮明确不做的事（Non-goals）。
+请指出你替我做了哪些假设。先不要写代码，也不要建仓库。`
+      },
+      {
+        name:'01-2 · 拆解异常场景与失败边界',
+        when:'核心主流程定下来后，防止后面开发漏掉报错提示与数据保护',
+        target:'同一讨论对话（紧接 01-1）',
+        text:`围绕刚才定好的 MVP 核心流程，请帮我补全“如果出意外怎么办”：
+1. 列出 3–5 个最容易遇到的边界情况（Edge Case，如空文件、格式不对、断网、重复点击）；
+2. 说明每种情况应该给用户什么清晰提示，且绝不能损坏原有数据；
+3. 把这些处理方式压缩成 3 条我能亲手点出来的验收标准（Acceptance Criteria）。
+先不写代码。`
+      }
+    ],
+    terms:['mvp','use-case','user-flow','non-goals','edge-case','acceptance'],
+    notes:[
+      {type:'gate',title:'本步完成标志',text:'一句话能说清省了哪一步，并列出了本轮不做的清单。'},
+      {type:'warn',title:'探索期不建仓',text:'还没拍板立项前，所有讨论留在对话里即可，不必急着建 GitHub 仓库。'}
+    ]
+  },
+  {
+    id:'s02', group:'step', ord:'02', short:'调研', sub:'选最省心方案',
+    kicker:'项目七步 · 第 02 步',
+    title:'调研', subtitle:'查现成开源轮子，再决定是否自建',
+    lead:'用同一个真实任务对比现成工具 / 开源改造 / 自建三种路线，把安装、维护、协议和换机成本算进去。',
+    contentHtml:`
+      <div class="prose">
+        <p>现成工具已经能解决痛点时，调研就可以直接结束。决定自建前，针对最大的技术疑点先做 10 分钟小实验（PoC），确认走得通再落盘文档。</p>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'02-1 · 先查 GitHub 开源轮子，输出调研报告',
+        when:'立项前判断“值不值得自己写”，避免重复造轮子',
+        target:'带联网搜索能力的讨论对话（紧接 01）',
+        text:`请联网查【项目目标】的官方资料、同类软件和 GitHub 开源项目，并附出处链接。
+以【我的设备和当前做法】为比较基准（Baseline），对比“直接用现成工具 / 基于开源改造 / 从零自建”三种路线：
+1. 列出各自的推荐理由、技术栈（Tech Stack）、开源协议（License）、长期维护取舍（Trade-off）与放弃自建的条件；
+2. 严格区分哪些是文档说法、哪些是实测结果、哪些只是推测；
+3. 整理成简明结论，准备落盘到 docs/research.md。先不要写业务代码。`
+      },
+      {
+        name:'02-2 · 深挖 API 与依赖风险，做 10 分钟 PoC 最小验证',
+        when:'选定路线后，担心核心依赖停更、API 收费或换机难装时',
+        target:'同一讨论对话（紧接 02-1）',
+        text:`针对我们选定的【方案名称】，请检查 3 个落地风险：
+1. 关键外部依赖（Dependency）最近是否仍在维护，涉及的第三方 API 是否有调用限额、收费或隐私风险；
+2. 换一台电脑重装运行环境需要几步；
+3. 针对最大的技术疑点，帮我设计并跑一个 10 分钟内的概念验证（PoC），只验证这一个难点是否跑得通，并给我实测结论。`
+      }
+    ],
+    terms:['baseline','tech-stack','license','trade-off','dependency','api','poc','research-md'],
+    notes:[
+      {type:'gate',title:'本步完成标志',text:'选型理由与放弃项清晰落盘到 docs/research.md（或并入 README.md）。'},
+      {type:'info',title:'进阶：双 Agent 盲测提案',text:'方案分歧大时，让两个独立 Agent 各自提案，用同一批真实样例实测关键差异。'}
+    ]
+  },
+  {
+    id:'s03', group:'step', ord:'03', short:'规格', sub:'落盘施工合同',
+    kicker:'项目七步 · 第 03 步',
+    title:'规格', subtitle:'写清 SPEC.md、AGENTS.md 与数据结构再开工',
+    lead:'把功能范围、数据结构、严禁改动的保留项和验收步骤落盘成一页文档，防止长对话跑偏。',
+    contentHtml:`
+      <div class="prose">
+        <p>验收标准写成“操作 → 预期结果”（如“筛出 3 条点导出，结果恰好 3 条且原有提示语不变”），避免模糊形容词。需求极短时可直接写进 <code>README.md</code>。</p>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'03-1 · 生成一页施工合同（SPEC.md 与 AGENTS.md）',
+        when:'方案拍板后、写第一行代码前',
+        target:'同一讨论对话（紧接 02 调研结论）',
+        text:`把刚才确认的决定整理成一页开发任务书（SPEC.md），并按需生成一份简短的 AGENTS.md（长期有效的协作规范），写清：
+1. 目标、允许改动的范围（Scope）、严禁改动的保留项（界面/文案/旧行为）；
+2. 运行环境、数据结构（Data Schema）与本地存放位置，以及 .gitignore 必须屏蔽的目录和 .env 密钥；
+3. 正常场景、边界情况（Edge Case）、旧功能保护各至少一条“操作 → 预期结果”的验收标准（Acceptance Criteria）；
+4. 把整个开发过程按先后顺序拆成 3–5 个可独立验证的小任务清单（Task 1 / Task 2 / ...），方便我后面一步步交给你做。
+标出所有待确认项，先不写代码。`
+      },
+      {
+        name:'03-2 · 开工前反向挑刺（防上下文腐化与跑偏）',
+        when:'SPEC.md 写完后，开工前最后一道防跑偏闸门',
+        target:'同一讨论对话（或把 SPEC.md 贴给新对话反向挑刺）',
+        text:`请对照我的原始目标，以挑刺者的视角逐项审查这份 SPEC.md（如有界面请先给文字/草图 Prototype 原型确认布局）：
+1. 列出：已经一致、你自行假设、存在逻辑冲突、以及遗漏边界的地方；
+2. 尤其检查有没有超出 Scope 多塞功能，或顺手改变现有旧行为；
+3. 标出哪些关键规则必须固化进文档，防止后面长对话发生上下文腐化（Context Rot）。
+只把影响成本、数据安全或操作手感的决策交给我拍板，确认后再开工。`
+      }
+    ],
+    terms:['spec','agents-md','scope','schema','prototype','context-rot'],
+    notes:[
+      {type:'gate',title:'本步完成标志',text:'没看过聊天记录的新 Agent 读完 SPEC.md，能准确复述“改什么、保留什么、怎么验”。'},
+      {type:'warn',title:'单任务单对话',text:'一个独立小功能开一个干净的新对话，避免上下文腐化。'}
+    ]
+  },
+  {
+    id:'s04', group:'step', ord:'04', short:'开发', sub:'建仓、实现与重构',
+    kicker:'项目七步 · 第 04 步',
+    title:'开发', subtitle:'建仓、小步实现、交卷自查与安全重构',
+    lead:'一次只做一个独立小模块；涉及外部接口先用 Mock 隔离，写完先跑通测试并自我复核，代码臃肿时做安全重构。',
+    contentHtml:`
+      <div class="prose">
+        <p>需要多机接力就立项推私有仓库；想先本地试跑就先 Commit，满意后再首次 Push。提交说明带前缀：<code>docs:</code> 文档、<code>feat:</code> 新功能、<code>fix:</code> 修 Bug、<code>refactor:</code> 重构、<code>chore:</code> 杂项。</p>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>仓库顶层文件</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><th>README.md</th><td>目标、范围、取舍；能跑后补启动与测试命令。</td></tr>
+          <tr><th>.gitignore</th><td>屏蔽依赖包、缓存、真实数据和 .env（立项必须明确创建）。</td></tr>
+          <tr><th>SPEC.md（按需）</th><td>操作流程、保留项与验收标准。</td></tr>
+          <tr><th>AGENTS.md（按需）</th><td>长期有效的开发规则，换新 Agent 时优先阅读。</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'04-0 · 开工前本机环境与 GitHub 连通体检（切到本地编程 Agent 第一步）',
+        when:'SPEC 确认完、刚打开本地编程 Agent（如 Cursor / Claude Code 等）准备建仓前',
+        target:'本地编程 Agent（新对话，能操作你电脑的终端与文件夹）',
+        text:`我准备在本地电脑开始开发这个项目，打算把代码放在【你想放的文件夹路径，例如 D:\\Projects\\项目名】，并同步到我的 GitHub 账号【你的用户名】。
+在建仓和写代码之前，请先帮我做一次本机环境体检：
+1. 检查本机是否已安装 Git、所需运行环境（按 SPEC.md 要求）以及 GitHub 登录状态（CLI / SSH / Token）；
+2. 如果缺少任何工具或尚未登录 GitHub，请给我最省事的一步步安装或登录指引；
+3. 确认目标文件夹是否为空，避免覆盖已有项目。
+体检全部通过后再告诉我，先不要建仓也不要写代码。`
+      },
+      {
+        name:'04-1 · 初始化仓库、配 .gitignore 并首次推送',
+        when:'04-0 环境体检通过后，立项开工、第一次建 GitHub 私有仓库时',
+        target:'本地编程 Agent（紧接 04-0 同对话）',
+        text:`请核对【项目目录】和【GitHub 账号/仓库名】。全新项目才初始化 Git 并创建私有 Repository，如已有仓库先核实归属与历史，不重复创建。
+将目标、范围和验收写入 README.md，按需拆出 SPEC.md 与 AGENTS.md，配好 .gitignore（屏蔽依赖包、缓存、真实数据和 .env 密钥），生成不含真实密码的 .env.example，并保留依赖锁文件（Lockfile）。
+用 "docs: 初始化项目调研与规格文档" 只提交核查过的立项文件并 Commit、Push 到 main 分支，返回仓库链接、可见性和文件清单。不发布、不部署。`
+      },
+      {
+        name:'04-2 · 按任务清单小步开发（含分支分流、Mock 与单元测试）',
+        when:'按 SPEC.md 里的 Task 清单逐个实现功能时',
+        target:'本地开发 Agent（每做一个新的独立 Task 可开新对话）',
+        text:`请核对当前 Branch 与本地未保存的工作，先阅读 README.md、SPEC.md 和 AGENTS.md。
+【分支分流：若这是从 0 到 1 的首版 MVP，可直接留在 main 分支开发；若已有可用版本、现在要加新功能或大改，请先基于 main 新建一条开发分支（例如 feat/任务名）再动手。】
+本轮只做 SPEC.md 任务清单里的【Task 编号，如 Task 1】，严禁顺手重构或改动其他无关模块。
+开发时请：
+1. 若涉及外部 API 或真实写入，先用 Mock 模拟数据或 Dry Run 试运行模式验证逻辑，避免污染真实数据；
+2. 同步补充核心逻辑的单元测试（Unit Test）并全部跑通；
+完成后给我本地启动方法、试用步骤、自动化测试结果与手工未验证项。先不 Commit、不 Push。`
+      },
+      {
+        name:'04-3 · 交卷前开发 Agent 自我复核清单（不把半成品丢给你）',
+        when:'开发 Agent 说“写完了”，在你亲自试用或提 PR 之前',
+        target:'当前本地开发 Agent（同对话）',
+        text:`在交给我试用之前，请你先做一遍完整的交卷自查（Self-Review）：
+1. 逐条对照 SPEC.md 的验收标准，标出每条是“已自测通过 / 仅代码检查 / 尚未验证”；
+2. 运行项目的代码规范检查（Lint）和全部现有测试，贴出真实执行结果（不要口头说通过）；
+3. 检查本次 Diff 与改动文件清单，确认没有误改旧文案、没有遗留调试日志、也没有把缓存或 .env 放进暂存区。
+自查全部通过后，再做成一次本地 Commit 并给我提交号（Commit Hash）。`
+      },
+      {
+        name:'04-4 ·【安全重构】代码变乱时只整理结构、严禁改外部行为',
+        when:'连续迭代几轮后觉得代码臃肿、容易改一处坏一片时',
+        target:'本地开发 Agent（建议开干净新对话）',
+        text:`请只对【指定模块或文件】做一次安全重构（Refactor），提高可读性并消除重复代码：
+1. 严格遵守“只改内部结构，绝不改变任何外部功能、接口或界面文案”；
+2. 重构前先跑一遍现有回归测试（Regression Test）确认基线全绿；
+3. 重构完成后重跑全部测试，用 Diff 给我简述整理了什么，单独做一次 refactor: 开头的本地 Commit。`
+      }
+    ],
+    terms:['git','repository','main','branch','gitignore','lockfile','mock','dry-run','unit-test','lint','self-review','refactor'],
+    notes:[
+      {type:'warn',title:'上下文变乱立刻重开',text:'Agent 开始反复改错或遗忘规则时，直接开新对话让它读 SPEC.md 和最新提交接手。'},
+      {type:'warn',title:'.gitignore 铁律',text:'不会自动移除已被 Git 跟踪的历史文件；误提交过密钥需清理历史并立即轮换。'}
+    ]
+  },
+  {
+    id:'s05', group:'step', ord:'05', short:'审查', sub:'多 Agent 评审合并',
+    kicker:'项目七步 · 第 05 步',
+    title:'审查', subtitle:'多 Agent 交叉评审、自动补测再合并',
+    lead:'别等到自己点半天才发现低级 Bug。PR 出来后先让独立 Agent 审 Diff 与安全隐患、测试 Agent 补回归与端到端用例，全绿后再试用合并。',
+    contentHtml:`
+      <div class="prose">
+        <p>开发 Agent 容易对自己的代码产生盲区。新开一个没有历史包袱的 Agent（或换另一款模型）做只读评审和自动补测，能提前拦住绝大多数边界 Bug。</p>
+      </div>
+      <div class="widget" id="branchWidget">
+        <div class="widget-title">快速判断：这次改动要不要开分支走 PR？</div>
+        <div class="widget-sub">点击当前场景查看推荐做法：</div>
+        <div class="choice-grid">
+          <button class="choice-btn active" type="button" data-b="mvp">从 0 到 1 搭第一版 MVP</button>
+          <button class="choice-btn" type="button" data-b="tiny">改文档、错别字或 3 行小修</button>
+          <button class="choice-btn" type="button" data-b="feat">已有可用版，要加较大功能或重构</button>
+          <button class="choice-btn" type="button" data-b="exp">已有成熟发布版，要加独立/可丢弃功能</button>
+        </div>
+        <div class="advice-box" id="branchAdvice"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'05-1 · 从开发分支发起结构化 PR（暂不合并）',
+        when:'开发分支自测通过、准备进入评审时（若首版 MVP 直接在 main 开发则跳过本条，直接跑 05-2）',
+        target:'本地开发 Agent',
+        text:`请把当前开发 Branch 推送（Push）到 GitHub，并向 main 分支发起一个 Pull Request (PR)。
+PR 说明请用通俗中文按固定结构写清：
+1. 本次改动目标与核心文件清单；
+2. 实测通过的场景、自动化测试结果与未验证项；
+3. 是否涉及 Data Schema 数据结构、依赖或配置变化；
+4. 如对应待办单，写上 Closes #【Issue编号】。
+给我 PR 链接和最新提交号（Commit Hash），暂不合并。`
+      },
+      {
+        name:'05-2 ·【多 Agent 交叉评审】请第三方/独立 Agent 只读审 PR 与安全隐患',
+        when:'PR 创建后（或首版 MVP 写完自查后），挑出开发 Agent 自己的盲区',
+        target:'新开独立 Agent 对话（只读；网页版换模型时可先让开发 Agent 导出 git diff 贴过来）',
+        text:`请你扮演严格的代码审查员（Code Review），不要修改任何代码（只读审查）。
+请对照 SPEC.md 完整阅读【PR 链接 / 当前分支相对 main 的 git diff】，并注明你看到的最新提交号，重点揪出开发 Agent 容易忽略的问题：
+1. 逻辑漏洞、Edge Case 异常输入崩溃、竞态或数据覆盖风险；
+2. 安全审计（Security）隐患：硬编码密钥、越权访问、路径穿越、未转义输入；
+3. 遗漏 SPEC 验收项、越界改动无关代码、或破坏旧功能/旧文案的地方。
+请按【阻断合并（必须修）/ 建议优化（可选）/ 疑问确认】分级输出，每条给出具体文件名、行号与复现思路。`
+      },
+      {
+        name:'05-3 ·【测试 Agent 专攻】只写边界、回归与端到端测试，不改业务代码',
+        when:'想在自己亲手试用前，让测试 Agent 把各种刁钻边界先自动测一遍',
+        target:'新开独立测试 Agent 对话（本地终端可跑测试）',
+        text:`请你扮演独立测试工程师，严禁修改业务源码，只针对本次 PR 改动编写和运行自动化测试：
+1. 覆盖正常主流程（含关键 E2E Test 端到端测试）、Edge Case 极值（空值、超长输入、非法格式、重复触发）和错误恢复；
+2. 专门为容易被这次改动波及的旧功能补上回归测试（Regression Test）；
+3. 运行全部测试并对照 GitHub Checks / Actions 贴出真实通过/失败日志；如果测出 Bug，直接列出最小复现步骤与失败断言，不要擅自改业务代码去迁就测试。`
+      },
+      {
+        name:'05-4 · 把评审与测试阻断项交回开发 Agent 修复（暂不合并）',
+        when:'独立评审（05-2）或测试 Agent（05-3）揪出问题后',
+        target:'回到原本地开发 Agent 对话',
+        text:`独立评审与测试 Agent 针对当前分支指出了以下问题，请你逐条修复：
+【直接粘贴 05-2 / 05-3 输出的阻断项清单，或我的试用反馈】
+要求：
+1. 只修清单里的问题，不要顺手改动无关模块；
+2. 全部修完后重跑所有单元测试与回归测试（Regression Test），推送到当前开发分支并确认 GitHub Checks 全绿；
+3. 回复我每条的修改说明以及最新的 7 位提交号（Commit Hash）。暂不合并 PR，等我确认。`
+      },
+      {
+        name:'05-5 · 试用通过后单独授权合并 PR 并删临时分支',
+        when:'你已核对最新提交号并亲自试用通过，准备正式合入 main 时',
+        target:'本地开发 Agent',
+        text:`我已验收【PR 链接】的【上一步回执的 7 位提交号，记不清直接写“最新提交”】。
+请确认：
+1. 远端 PR 最新提交仍是该提交且 GitHub Checks 已全部绿灯；
+2. 合并不会自动触发线上发版或部署（若会触发请先停下说明）。
+确认无误后，将 PR 合并（Merge，若提交较碎可用 Squash Merge 压成一条清晰提交）到 main，顺手删除临时分支（Delete Branch），返回主线最新提交链接。`
+      }
+    ],
+    terms:['pr','diff','code-review','security','e2e-test','regression','merge','squash-merge'],
+    notes:[
+      {type:'warn',title:'Push ≠ Merge',text:'推送存档和合并主线是两道权限；没确认最新提交号前，不让 Agent 擅自 Merge。'},
+      {type:'gate',title:'多 Agent 评审黄金法则',text:'写代码的 Agent 和审代码的 Agent 拆成两个独立对话，效果远好于让同一个对话自夸。'}
+    ]
+  },
+  {
+    id:'s06', group:'step', ord:'06', short:'发布', sub:'发版与部署',
+    kicker:'项目七步 · 第 06 步',
+    title:'发布', subtitle:'Tag / Release / Deploy 分开授权',
+    lead:'攒够稳定成果再封版。打标签、建下载页、先预发再生产部署分步独立授权，防误触发自动上线。',
+    contentHtml:`
+      <div class="prose">
+        <p>版本号采用三段式（SemVer：<code>v大.中.小</code>）。先确认仓库里有没有配置自动部署脚本，再决定是否打 Tag。</p>
+      </div>
+      <div class="widget" id="semverWidget">
+        <div class="widget-title">版本号速算器（SemVer）</div>
+        <div class="widget-sub">点击本次改动类型，查看版本号如何递增：</div>
+        <div class="semver-row">
+          <div class="semver-badge" id="svNum">v1.0.0</div>
+          <div class="btn-row">
+            <button class="mini-btn" type="button" data-sv="patch">+ 修 Bug (末位)</button>
+            <button class="mini-btn" type="button" data-sv="minor">+ 新功能 (中间位)</button>
+            <button class="mini-btn" type="button" data-sv="major">+ 不兼容大改 (首位)</button>
+            <button class="mini-btn" type="button" data-sv="reset">重置 v1.0.0</button>
+          </div>
+        </div>
+        <div class="advice-box" id="svNote">当前为首版稳定正式版 v1.0.0（早期打磨阶段用 v0.x.y）。</div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'06-1 · 发版前体检、构建产物、打 Tag 并创建 Release',
+        when:'main 分支稳定、准备正式封版存档并生成更新日志时',
+        target:'本地开发 Agent',
+        text:`当前 main 分支的【上一步回执的 7 位提交号，记不清直接写“最新提交”】已测稳。请执行发版前检查与 Release 创建：
+1. 检查 .github/workflows/，确认打 Tag 或发 Release 是否会自动触发 GitHub Actions 线上部署；若会自动部署，先停下告诉我；
+2. 清理遗留调试代码，按 SemVer 核对配置文件版本号与 Lockfile 依赖锁文件，并在本地验证构建产物（Build / Artifact）；
+3. 梳理从上一个版本到现在的全部改动，写一份面向用户的简明中文更新日志（Changelog）；
+4. 打上【v1.0.0】的 Tag 并创建 GitHub Release（桌面/打包软件请附上已验证的安装包）。
+给我发行页链接，不要部署。`
+      },
+      {
+        name:'06-2 · 独立授权部署（先预发再生产，带迁移演练与冒烟测试）',
+        when:'仅限网站/云端服务上线时使用；纯本地自用或桌面打包小工具做到 06-1 发布安装包即可，直接跳过本条',
+        target:'本地开发 Agent',
+        text:`请将【版本号】部署（Deploy）到目标环境（如具备条件，先上预发环境 Staging 验证，再上生产环境 Production）：
+1. 先备份现有真实数据和配置文件；若涉及数据库迁移（Migration），先在副本演练升级与回滚（Rollback），不具备恢复条件先停下；
+2. 保留现有端口、证书及其他服务，不要顺手改无关配置；
+3. 部署完成后核对线上运行版本号，跑一遍核心流程的冒烟测试（Smoke Test）并给我实测结果。`
+      }
+    ],
+    terms:['semver','tag','release','build','changelog','deploy','staging','production','migration','rollback','smoke-test','actions'],
+    notes:[
+      {type:'warn',title:'防自动上线踩坑',text:'合并 PR 或打 Tag 前，先让 Agent 检查 .github/workflows/ 是否绑定了自动部署。'},
+      {type:'warn',title:'数据库升级先演练',text:'回退代码不会自动回退数据库结构；涉及改表前必须在副本先演练升级与恢复。'}
+    ]
+  },
+  {
+    id:'s07', group:'step', ord:'07', short:'迭代', sub:'排错与独立分支',
+    kicker:'项目七步 · 第 07 步',
+    title:'迭代', subtitle:'排错防复发、多 Agent 复核与独立实验分支',
+    lead:'回归排错坚持“贴日志堆栈诊断 → 红转绿补回归测试 → 独立 Agent 复核”；成熟版试加独立功能走隔离分支，三条去向随时拍板。',
+    contentHtml:`
+      <div class="prose">
+        <div class="sub-h">一、排错防复发闭环</div>
+        <p>Bug 与新想法随手记进 GitHub Issues（只用标题 + 描述 + <code>bug</code>/<code>enhancement</code> 标签）。修 Bug 严禁盲改：先贴报错堆栈推理根因 → 先写一条会失败的回归测试再修复 → 请独立 Agent 复核补丁是否治标不治本。</p>
+        <div class="sub-h">二、从已发布成熟版开“独立实验分支”</div>
+        <p>基于已发布 Tag（如 <code>v1.0.0</code>）切出 <code>exp/新功能</code> 分支，所有推送只走该分支，绝不碰 <code>main</code> 和旧 Tag。需同机并行运行主版与实验版时，用 <strong>Git Worktree</strong> 检出独立目录并配独立测试数据库。</p>
+      </div>
+      <div class="widget" id="exitWidget">
+        <div class="widget-title">独立实验分支 · 三条标准去向</div>
+        <div class="widget-sub">点击你拍板的最终决定，查看规范操作与对主线的影响：</div>
+        <div class="choice-grid cols3">
+          <button class="choice-btn active" type="button" data-e="drop">1. 整个丢弃</button>
+          <button class="choice-btn" type="button" data-e="indie">2. 长期独立成版</button>
+          <button class="choice-btn" type="button" data-e="merge">3. 改主意合回主线</button>
+        </div>
+        <div class="advice-box" id="exitAdvice"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'07-1 · 只记 GitHub Issue，先不动代码',
+        when:'日常使用发现 Bug 或冒出新想法、暂时不想打断手头任务时',
+        target:'本地开发 Agent（或已连 GitHub 的对话）',
+        text:`请把【现象或改进建议】记录为 GitHub Issue，打上 bug 或 enhancement 标签，写清最小复现步骤（Minimal Repro）、预期结果和实际结果。如果仓库里已有相同主题就补充到原 Issue 的 Comment 里。去掉敏感信息，给我 Issue 链接，先不改代码。`
+      },
+      {
+        name:'07-2 ·【先诊断再动刀】按报错堆栈排查 Bug 或评估 Hotfix（禁止盲改）',
+        when:'遇到报错或线上突发故障，防止 Agent 瞎猜乱改把代码越改越乱',
+        target:'本地开发 Agent（新对话效果更好）',
+        text:`针对 GitHub Issue #【编号】（报错日志与堆栈 Log / Stack Trace 如下：【粘贴控制台/终端报错】），请先遵守 Reason First 原则，不要修改任何代码：
+1. 列出 3 个最可能的根本原因（Root Cause）及各自证据；
+2. 给出定位真因的最小复现（Minimal Repro）与排查步骤；
+3. 给出改动面最小的修复方案（如属线上紧急故障，请按 Hotfix 最小止血思路评估），并说明可能影响哪些相邻功能。
+等我确认方案后，再在任务分支动手修复。`
+      },
+      {
+        name:'07-3 ·【防反复复发】红转绿修复 Bug 并强制补回归测试',
+        when:'诊断方案已确认、尤其遇到“反复出现”的回归 Bug 时',
+        target:'本地开发 Agent（紧接 07-2 诊断结果）',
+        text:`按刚才确认的方案在任务分支修复 Issue #【编号】，必须严格执行“红 → 绿”回归防护：
+1. 先写一条能稳定复现该 Bug 的自动化回归测试（Regression Test），运行并确认它当前确实失败（证明测试有效）；
+2. 再修改业务代码，使这条新测试和项目原有全部测试都通过；
+3. 贴出修复前失败、修复后全部通过的测试输出，以及改动文件清单。
+提交说明写 fix: ... 并在 PR 中关联 Closes #【编号】。`
+      },
+      {
+        name:'07-4 ·【多 Agent 复核补丁】请独立 Agent 检查是否治标不治本',
+        when:'修完棘手 Bug 或连续改了几轮后，防止“修好 B 却弄坏 A”',
+        target:'新开独立 Agent 对话（只读复核）',
+        text:`请作为一个独立、没参与过刚才修改的审查 Agent（Code Review），只读检查这次针对 Issue #【编号】的修复 Diff（提交号：【提交号】），不要改代码：
+1. 这次修改是解决了根本原因（Root Cause），还是只是绕过了表象（治标不治本）？
+2. 改动是否可能引发连锁副作用（Side Effect），波及哪些旧功能或数据状态？
+3. 附带的回归测试（Regression Test）是否真的覆盖了关键边界，有没有偷懒放水？
+按“必须返工 / 可接受”给出明确结论。`
+      },
+      {
+        name:'07-5 ·【独立实验分支 · 启动】从成熟版切出隔离分支（带 Worktree 与数据隔离）',
+        when:'已有稳定发布版（如 v1.0.0），想试加独立大功能、绝不能影响主线时',
+        target:'本地开发 Agent',
+        text:`不要改动当前 main 分支和已发布的【v1.0.0】Tag 标签。
+请基于【v1.0.0 / main】新建一条独立实验分支（Branch，例如 exp/新功能名）；如果我需要在同一台电脑上同时运行主版和实验版，请用 Git Worktree 把它检出到旁边的独立目录。
+请为实验分支配置独立的测试数据目录和独立测试数据库，绝不要读写主版本的真实数据。完成后 Push 到远端同名分支，绝不合并到 main。`
+      },
+      {
+        name:'07-6 ·【独立实验分支 · 阶段评估】请独立 Agent 评估合并或独立风险',
+        when:'实验分支跑了一段时间，纠结该“丢弃 / 独立成版 / 合回主线”时',
+        target:'新开独立 Agent 对话（只读评估）',
+        text:`请只读对比当前实验分支【分支名】与主线 main 的全部 Diff 差异，不要修改代码，帮我做去向决策：
+1. 列出两条线分叉后的核心差异、改动文件重叠处和潜在合并冲突（Merge Conflict）；
+2. 如果合回 main，对主线旧功能、配置和 Data Schema 数据库结构的破坏风险有多大；
+3. 如果长期作为独立衍生版维护，后续同步主线 Bug 修复的维护成本高不高。
+用通俗结论给我建议，由我拍板选哪条出口。`
+      },
+      {
+        name:'07-7 ·【实验分支去向 A】彻底丢弃该分支（不动主线）',
+        when:'决定放弃该实验方案、彻底清理不留脏记录时',
+        target:'本地开发 Agent',
+        text:`我决定放弃【分支名】这个实验方案。
+请先核对当前已切回 main 分支、且该分支里没有我需要保留的文档或数据；确认无误后，安全删除本地的【分支名】（及对应的 Git Worktree 目录，如有）和 GitHub 远端【分支名】。
+完成后确认 main 分支和已发布的 Tag 完好无损。`
+      },
+      {
+        name:'07-8 ·【实验分支去向 B】长期独立成版（Pre-release / Cherry-pick）',
+        when:'决定把实验分支作为长期独立衍生版维护、不合并回 main 时',
+        target:'本地开发 Agent',
+        text:`【分支名】将作为独立衍生版长期维护，不合并回 main。请按我本次需要执行对应操作（发版或同步修复二选一）：
+- 发衍生版：请基于当前分支的【最新提交号】打上带后缀的 Tag（例如 v1.0.0-plus.1）并创建勾选 Pre-release 的 GitHub Release，写清它与主线版本的区别；
+- 同步主线修复：请只把 main 分支的修复提交【提交号】用 Cherry-pick 精准同步到当前分支并跑回归测试（Regression Test），不要混入主线其他改动。`
+      },
+      {
+        name:'07-9 ·【实验分支去向 C】改变主意合回主线（先评冲突再提 PR）',
+        when:'实验功能验证成功、决定正式并入 main 主版本时',
+        target:'本地开发 Agent',
+        text:`我决定把实验分支【分支名】正式合回主线 main。
+请先把 main 最新改动同步进来评估 Merge Conflict 合并冲突，解决后从【分支名】向 main 发起 Pull Request (PR)，并按 05 审查流程做独立 Agent 交叉评审与全量回归测试（Regression Test）。全部绿灯后给我 PR 链接和最新提交号，等我确认再授权 Merge。`
+      }
+    ],
+    terms:['issues','closes','stack-trace','minimal-repro','reason-first','hotfix','side-effect','worktree','cherry-pick','prerelease'],
+    notes:[
+      {type:'warn',title:'绝不共用主版真实数据库',text:'实验分支改表结构可能损坏主版 .sqlite，务必用独立测试数据目录。'},
+      {type:'warn',title:'绝不移动旧 Tag 或改默认分支',text:'衍生版打新后缀 Tag 前确认不会误触发正式上线；始终保留 main 为默认分支。'}
+    ]
+  },
+  {
+    id:'qa', group:'quick', ord:'A', short:'收工存档', sub:'提交与回执',
+    kicker:'操作速查 · A',
+    title:'收工存档', subtitle:'上传范围、四项回执与安全回滚',
+    lead:'完成独立改动即 Commit；离开当前电脑、换 Agent 或需审查即 Push。每次存档核对四项回执。',
+    contentHtml:`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>核对项</th><th>必须看到的回执</th></tr></thead>
+        <tbody>
+          <tr><th>位置</th><td>仓库名、分支名、可点开的 GitHub 提交链接。</td></tr>
+          <tr><th>改动清单</th><td>实际增删改文件，以及已排除的缓存与密钥。</td></tr>
+          <tr><th>验证状态</th><td>本机与远端提交号一致；明确列出已测与未测项。</td></tr>
+          <tr><th>交接提醒</th><td>本机需自行备份的独有数据/密钥与下一步。</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'A-1 · 收工安全存档并推送到 GitHub',
+        when:'阶段完成、下班前、或准备换一台电脑继续前',
+        target:'本地开发 Agent',
+        text:`我准备收工了，请在【账号/仓库】的【分支】保存【本轮任务】。
+1. 先核对工作目录、远端、分支及未推送内容，检查 Push 是否会触发自动上线；
+2. 检查 Stage 暂存清单与 Tracked / Ignored 状态，确认只提交本轮源码、测试、必要文档、Lockfile 依赖锁文件与 .env.example，严禁混入依赖包、缓存、真实数据和 .env 密钥；
+3. 若混入无关改动、敏感信息、或两边各有新提交，先停下说明；
+4. 确认无误后按独立目的 Commit 并 Push 到上述分支，给我可打开的提交链接、改动清单、实测/未测项、以及本机需单独备份的内容。不合并、不发版、不部署。`
+      },
+      {
+        name:'A-2 · 改坏了先评估安全回滚（git revert）',
+        when:'某次提交把功能改坏，想安全退回上一正常状态且不破坏历史时',
+        target:'本地开发 Agent',
+        text:`请对比当前版本与【上次正常版本的 Commit Hash / Tag】，定位引起问题的具体提交。
+评估能否用 git revert 生成反向提交单独撤销它，完成安全回滚（Rollback），并说明对后续改动和本地数据库的影响。只给恢复方案，先不要执行重置或强推。`
+      }
+    ],
+    terms:['stage','file-states','commit','push','revert','rollback'],
+    notes:[
+      {type:'warn',title:'Push 会带出历史提交',text:'旧 Commit 若曾混入密钥，Push 仍会泄露；公开仓库的开发分支同样对所有人可见。'}
+    ]
+  },
+  {
+    id:'qb', group:'quick', ord:'B', short:'换机续做', sub:'家机与公司机',
+    kicker:'操作速查 · B',
+    title:'换机续做', subtitle:'家机 ↔ 公司机无缝接力清单',
+    lead:'出发前带走四样东西：仓库地址、分支名、提交链接、.env 密钥备份。坚持“收工 Push、开工 Pull”。',
+    contentHtml:`
+      <div class="widget" id="chkWidget">
+        <div class="widget-title">换机交接打勾清单</div>
+        <div class="widget-sub" id="chkStatus">已完成 0 / 4 步</div>
+        <div class="prog-bar"><div class="prog-fill" id="chkFill" style="width:0%"></div></div>
+        <div id="chkList"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'B-1 · 换电脑后从已验版本继续（Clone / Pull 接手）',
+        when:'换到公司机或家机，准备无缝接手继续开发时',
+        target:'新电脑上的本地开发 Agent',
+        text:`请帮我接手【仓库地址】的【分支名】，以【提交链接】为准：
+1. 若本机还没有副本，Clone 到新目录并切换到该分支；若已有目录，先检查本地独有改动再 Fetch，仅确认安全时快进 Pull 更新；若两边都改过，先列差异，绝不覆盖；
+2. 按项目说明安装运行环境和依赖，告诉我需要对照 .env.example 补充哪些本地 .env 密钥名称；
+3. 用测试数据复测【关键步骤】，回报目录、分支、提交号与结果。先不开发、不推送。`
+      },
+      {
+        name:'B-2 · 两台电脑对不上 · 只查不覆盖',
+        when:'忘记 Push 或两边都改过、出现冲突提醒时',
+        target:'当前电脑的本地开发 Agent',
+        text:`请核实【本地目录】和【远端分支】，仅执行 Fetch 获取远端记录，不要合并。
+分开列出：本地未提交、仅本地提交、仅远端提交、本地 Stash、以及可能产生 Merge Conflict 的文件，给我保留双方成果的安全方案。绝不要重置（reset --hard）、强推或覆盖。`
+      }
+    ],
+    terms:['clone','fetch-pull','stash','merge-conflict','env-example','env-file'],
+    notes:[
+      {type:'info',title:'换机跑不通先查 4 处',text:'同一提交换机跑不通，优先排查：运行环境版本、依赖锁文件、本地 .env 密钥与测试数据。'}
+    ]
+  },
+  {
+    id:'qc', group:'quick', ord:'C', short:'看懂 GitHub', sub:'页面目录',
+    kicker:'操作速查 · C',
+    title:'看懂 GitHub', subtitle:'三步定位与网页入口对照',
+    lead:'进仓库先看三处：左上角账号/项目名与 Public/Private → 分支下拉菜单（别看错分支）→ Commits 最新提交号。',
+    contentHtml:`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>网页入口</th><th>能查什么</th><th>对应哪一步的提示词</th></tr></thead>
+        <tbody>
+          <tr><th>Code · 分支菜单</th><td>当前分支目录结构</td><td>04-1 建仓 · 07-5 独立分支</td></tr>
+          <tr><th>README</th><td>项目说明、安装与运行命令</td><td>04-1 · B-1 换机试跑</td></tr>
+          <tr><th>Commits</th><td>所选分支历史与每次 Diff</td><td>A-1 核对上传 · A-2 Revert</td></tr>
+          <tr><th>Issues</th><td>Open 待办 / Closed 已结案</td><td>07-1 记单 · 07-3 自动关单</td></tr>
+          <tr><th>Pull requests</th><td>来源/目标分支、讨论与改动文件</td><td>05-1 提 PR · 05-2 多 Agent 评审</td></tr>
+          <tr><th>Checks / Actions</th><td>自动脚本检查日志</td><td>05-3 回归测试 · 06-1 防自动部署</td></tr>
+          <tr><th>Tags / Releases</th><td>版本标签、日志与安装包附件</td><td>06-1 正式版 · 07-7 Pre-release</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'C-1 · 让 Agent 用人话解读当前仓库全局状态',
+        when:'隔几天没看项目，或打开仓库看不懂目录、分支与待办状态时',
+        target:'本地开发 Agent（只读）',
+        text:`请只读查看【GitHub 仓库（Repository）】的【分支（Branch）】。
+1. 按实际目录给我一张中文对照表：路径、用途、谁生成的、属于源码还是运行数据、是否受 Git 管理；
+2. 汇总当前有哪些活跃 Branch、未关闭的 Issues、待审 PR、最近一次 GitHub Actions 检查状态和最新 Release；
+3. 告诉我怎么启动、怎么跑测试。不要做任何修改。`
+      }
+    ],
+    terms:['repository','readme','branch','issues','pr','actions','release'],
+    notes:[
+      {type:'gate',title:'10 秒验证是否上传成功',text:'打开仓库 → 切到交接分支 → 点 Commits，核对最上面一条的提交号和时间。Windows 用户也可装 GitHub Desktop。'}
+    ]
+  },
+  {
+    id:'qd', group:'quick', ord:'D', short:'文件去留', sub:'红绿灯速查',
+    kicker:'操作速查 · D',
+    title:'文件去留', subtitle:'本地三类资产红绿灯（高对比色弱友好）',
+    lead:'项目文件夹里的东西永远只分三类：青浅亮绿（安全可删）、暖琥珀黄（推完再删）、深暗红（严禁上传且删前必备份）。',
+    contentHtml:`
+      <div class="widget" id="assetWidget">
+        <div class="widget-title">本地文件去留速查器</div>
+        <div class="widget-sub">按明暗高对比灯号筛选，或输入文件名（如 .env、node_modules、sqlite）：</div>
+        <div class="filter-bar">
+          <button class="f-btn active" type="button" data-lvl="all">全部</button>
+          <button class="f-btn" type="button" data-lvl="green">✓ 绿灯 · 随时可删</button>
+          <button class="f-btn" type="button" data-lvl="amber">▲ 黄灯 · 推完再删</button>
+          <button class="f-btn" type="button" data-lvl="red">✕ 红灯 · 严禁误删</button>
+          <input class="search-in" id="assetSearch" type="search" placeholder="搜索文件名或目录…">
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>灯号</th><th>典型文件 / 目录</th><th>进 GitHub？</th><th>本地处理</th></tr></thead>
+          <tbody id="assetRows"></tbody>
+        </table></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'D-1 · 本地目录红绿灯体检与安全清理',
+        when:'想腾硬盘空间，或怀疑 Agent 留了一堆缓存垃圾时',
+        target:'本地开发 Agent（先盘点后确认）',
+        text:`我想清理【项目路径】占用的磁盘空间，请只读盘点当前目录：
+1. 列出属于绿灯（被 .gitignore 屏蔽、可随时删除并重建）的缓存与依赖包及其大小；
+2. 核对所有黄灯核心源码、分支、标签和本地 Stash 是否都已 Push 到 GitHub；
+3. 明确指出哪些红灯文件（.env、本地数据库及 SQLite WAL 配套文件、.git）需要做好 Backup 备份、绝不能误删。
+不要显示密钥内容，在我确认前不要执行任何删除或移动操作。`
+      }
+    ],
+    terms:['gitignore','lockfile','stash','env-file','sqlite-wal','backup'],
+    notes:[
+      {type:'warn',title:'删旧目录安全网',text:'准备删除旧电脑上的整个项目目录前，先在新电脑 Clone 并成功跑通，再删旧机目录。'},
+      {type:'warn',title:'绝不手删 .git 与 -wal',text:'根目录 .git/ 存着完整本地历史；SQLite 的 -wal/-shm 交给数据库自己清理。'}
+    ]
+  },
+  {
+    id:'qe', group:'quick', ord:'E', short:'术语速查', sub:'中英对照',
+    kicker:'操作速查 · E',
+    title:'术语速查', subtitle:'全书常用开发与 GitHub 术语总表',
+    lead:'提示词顶部和正文里任意高亮术语点击后都会跳到这里精准定位；查完点顶部或右下角返回按钮，立刻回到刚才那条提示词。',
+    contentHtml:`
+      <div id="returnBarSlot"></div>
+      <div class="widget" id="glossaryWidget" style="margin-top:0">
+        <div class="widget-title">全书术语检索（共 ${GLOSSARY.length} 条中英对照）</div>
+        <div class="widget-sub">按使用阶段筛选，或输入中英文关键词（如 PR、Branch、Mock、Worktree、回归）：</div>
+        <div class="filter-bar">
+          <button class="f-btn active" type="button" data-gcat="all">全部</button>
+          <button class="f-btn" type="button" data-gcat="plan">产品与规格</button>
+          <button class="f-btn" type="button" data-gcat="git">Git 本地管理</button>
+          <button class="f-btn" type="button" data-gcat="gh">GitHub 协作与发版</button>
+          <button class="f-btn" type="button" data-gcat="qa">测试、排错与数据</button>
+          <input class="search-in" id="glossarySearch" type="search" placeholder="搜索术语或中文解释…">
+        </div>
+        <div class="term-grid" id="glossaryGrid"></div>
+      </div>
+    `,
+    prompts:[],
+    terms:[],
+    notes:[
+      {type:'gate',title:'寓教于提示词',text:'无需死记硬背。每条提示词顶部已列出其中出现的所有中英术语，正文里每次出现也都高亮可点，反复遇见自然就懂。'}
+    ]
+  }
+];
+
+const ASSETS = [
+  {lvl:'green',label:'✓ 绿灯 · 可删',files:'node_modules/、.venv/、venv/',gh:'绝不提交',local:'随时可删，按依赖清单一键重装'},
+  {lvl:'green',label:'✓ 绿灯 · 可删',files:'__pycache__/、.pytest_cache/、.cache/、tmp/、*.log、Thumbs.db、.DS_Store',gh:'绝不提交',local:'随时可删，无独有内容'},
+  {lvl:'green',label:'✓ 绿灯 · 可删',files:'dist/、build/、.next/',gh:'不入源码（安装包附 Release）',local:'未运行依赖且可重建时随时可删'},
+  {lvl:'amber',label:'▲ 黄灯 · 先推',files:'src/、app/、tests/、assets/、scripts/、migrations/',gh:'必须提交',local:'确认已 Push 后才可删本地'},
+  {lvl:'amber',label:'▲ 黄灯 · 先推',files:'README.md、SPEC.md、AGENTS.md、docs/',gh:'必须提交',local:'确认已 Push 后才可删本地'},
+  {lvl:'amber',label:'▲ 黄灯 · 先推',files:'package.json、package-lock.json、requirements.txt、pyproject.toml、.gitignore、.env.example',gh:'必须提交',local:'确认已 Push 后才可删本地'},
+  {lvl:'red',label:'✕ 红灯 · 必保',files:'.env、.env.local、*.key、*.pem',gh:'严禁上传',local:'删前必须自行备份到密码管理器'},
+  {lvl:'red',label:'✕ 红灯 · 必保',files:'*.sqlite、*.sqlite3、*.db、data/、uploads/',gh:'严禁上传',local:'删前独立备份并验证可恢复'},
+  {lvl:'red',label:'✕ 红灯 · 必保',files:'*-wal、*-shm、*-journal',gh:'严禁上传',local:'绝不手删，交给数据库管理'},
+  {lvl:'red',label:'✕ 红灯 · 必保',files:'.git/（根目录隐藏目录）',gh:'Git 自动同步',local:'除非删整个项目，否则绝不单独删'}
+];
+
+const BRANCH_TIPS = {
+  mvp:'<strong>直接改 main</strong>：从 0 到 1 搭首版 MVP 时没有线上包袱，小步 Commit 即可，别把流程搞重。',
+  tiny:'<strong>直接改 main</strong>：改文档、错别字或 3 行以内小修，确认没有自动上线风险时直接提交主线。',
+  feat:'<strong>开新分支 → 提 PR → 多 Agent 评审</strong>：切出 feat/功能名，提 PR 后用 05-2 和 05-3 让独立 Agent 交叉评审并补测试，全绿后再 Merge。',
+  exp:'<strong>走“07 迭代 · 独立实验分支”</strong>：从已发布 Tag 切出 exp/功能名，独立测试库隔离，未来可丢弃、可独立发 Pre-release、也可合并。'
+};
+
+const EXIT_TIPS = {
+  drop:'<strong>整条丢弃（零影响）</strong>：切回 main，确认无要留的文档后，安全删除本地分支（及 Worktree 目录）与远端分支，主线与旧 Tag 完好无损。',
+  indie:'<strong>长期独立成版（零影响）</strong>：留在该分支发带后缀 Tag（如 v1.0.0-plus.1）+ 勾选 Pre-release；主线修基础 Bug 时用 Cherry-pick 单挑同步。',
+  merge:'<strong>改变主意合回主线</strong>：先用 07-6 请独立 Agent 评估冲突和破坏风险，再提 PR 按 05 审查流程做交叉评审与全量回归测试后 Merge。'
+};
+
+const CHK_ITEMS = [
+  '电脑 A 收工：执行 A-1 收工存档，核对 GitHub 远端提交号一致；新增密钥存入密码管理器。',
+  '电脑 B 首次接手：Clone 到空目录并切同一分支，装依赖、对照 .env.example 补 .env 并试跑。',
+  '电脑 B 已有目录：先查本地未提交改动，再 Fetch / Pull；两边都改过绝不覆盖。',
+  '回到电脑 A：同样“收工 Push、开工 Pull”，避免两机同时改同一分支。'
+];
+
+let state = {
+  docId: 's01',
+  tab: 'all',
+  sv: [1,0,0],
+  assetLvl: 'all',
+  assetQ: '',
+  glossaryCat: 'all',
+  glossaryQ: '',
+  highlightTermId: null,
+  highlightPromptKey: null,
+  returnFrom: null,
+  chk: [false,false,false,false]
+};
+
+try {
+  const savedChk = JSON.parse(localStorage.getItem('ac_chk') || 'null');
+  if (Array.isArray(savedChk) && savedChk.length === 4) state.chk = savedChk;
+} catch(e){}
+
+function buildNav(){
+  const mkSide = d => `<button class="side-btn${d.id===state.docId?' active':''}" type="button" data-doc="${d.id}">
+    <span class="num">${d.ord}</span><span>${d.short}</span><span class="sub">${d.sub}</span>
+  </button>`;
+  const steps = DOCS.filter(d=>d.group==='step');
+  const quicks = DOCS.filter(d=>d.group==='quick');
+  document.getElementById('navSteps').innerHTML = steps.map(mkSide).join('');
+  document.getElementById('navQuick').innerHTML = quicks.map(mkSide).join('');
+  document.getElementById('drawerSteps').innerHTML = steps.map(mkSide).join('');
+  document.getElementById('drawerQuick').innerHTML = quicks.map(mkSide).join('');
+
+  const mkPill = d => `<button class="strip-pill${d.id===state.docId?' active':''}" type="button" data-doc="${d.id}"><span>${d.ord}</span>${d.short}</button>`;
+  document.getElementById('mobileStrip').innerHTML = steps.map(mkPill).join('') + '<span class="strip-sep"></span>' + quicks.map(mkPill).join('');
+}
+
+function renderPrompts(doc){
+  return doc.prompts.map((p,idx)=>{
+    const pkey = `${doc.id}-${idx}`;
+    const analyzed = analyzePrompt(p.text, pkey);
+    const topChips = analyzed.termIds.map(tid => {
+      const g = GLOSSARY_MAP[tid];
+      return `<button class="p-tag" type="button" data-term="${esc(g.id)}" data-pkey="${esc(pkey)}" title="点击跳转到术语速查查看「${esc(g.name)}」解释">${esc(g.name)} <span class="en-part">${esc(g.en)}</span></button>`;
+    }).join('');
+    return `
+      <div class="prompt-card" id="pcard-${esc(pkey)}">
+        <div class="prompt-head">
+          <div class="prompt-meta">
+            <div class="prompt-name">${esc(p.name)}</div>
+            <div class="prompt-when">何时用：${esc(p.when)}</div>
+            ${p.target?`<div class="prompt-target">发给谁：${esc(p.target)}</div>`:''}
+            ${topChips?`<div class="prompt-terms-label">本条提示词出现的术语（点任意术语跳去查解释，正文中同样可点）：</div><div class="prompt-tags">${topChips}</div>`:''}
+          </div>
+          <button class="copy-btn" type="button" data-copy="${esc(doc.id)}:${idx}">复制提示词</button>
+        </div>
+        <div class="prompt-text">${analyzed.html}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTerms(doc){
+  const list = (doc.terms || []).map(tid => GLOSSARY_MAP[tid]).filter(Boolean);
+  return `<div class="term-grid">${list.map(t=>`
+    <div class="term-card">
+      <div>
+        <div class="term-top"><span class="term-name">${esc(t.name)}</span><span class="term-en">${esc(t.en)}</span></div>
+        <div class="term-desc">${esc(t.desc)}</div>
+      </div>
+      ${t.url?`<div class="term-link"><span style="color:var(--muted)">参考文档</span><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.urlText)} ↗</a></div>`:''}
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderNotes(doc){
+  return doc.notes.map(n=>`
+    <div class="note-box ${n.type==='warn'?'warn':n.type==='gate'?'gate':''}">
+      <b>${esc(n.title)}</b>${esc(n.text)}
+    </div>
+  `).join('');
+}
+
+function updateFloatBack(){
+  const fb = document.getElementById('floatBackBtn');
+  if (state.docId === 'qe' && state.returnFrom) {
+    const fromDoc = DOCS.find(d=>d.id===state.returnFrom.docId);
+    fb.textContent = fromDoc ? `← 返回 ${fromDoc.ord} ${fromDoc.short}（原提示词）` : '← 返回原提示词';
+    fb.classList.add('show');
+  } else {
+    fb.classList.remove('show');
+  }
+}
+
+function returnToSourcePrompt(){
+  if (!state.returnFrom) return;
+  const rf = state.returnFrom;
+  state.returnFrom = null;
+  state.docId = rf.docId;
+  state.tab = rf.tab || 'all';
+  state.highlightPromptKey = rf.promptKey || null;
+  try{ history.replaceState({docId:rf.docId,tab:state.tab},'','#'+rf.docId); }catch(e){}
+  renderStage();
+}
+
+function renderStage(){
+  const idx = DOCS.findIndex(d=>d.id===state.docId);
+  const doc = DOCS[idx] || DOCS[0];
+  const prev = DOCS[idx-1];
+  const next = DOCS[idx+1];
+
+  const tabs = [{id:'all',label:'全景'}];
+  if (doc.prompts.length) tabs.push({id:'prompts',label:'提示词主线',count:doc.prompts.length});
+  tabs.push({id:'content',label:doc.id==='qe'?'术语总表':'手册内容'});
+  if (doc.terms.length) tabs.push({id:'terms',label:'本步术语',count:doc.terms.length});
+  if (doc.notes.length) tabs.push({id:'notes',label:'注意事项',count:doc.notes.length});
+  if (!tabs.some(t=>t.id===state.tab)) state.tab = 'all';
+
+  let body = '';
+  if (state.tab === 'all' || state.tab === 'content') {
+    body += `<section class="block"><div class="block-title">${doc.id==='qe'?'全书术语对照':'手册内容'}</div>${doc.contentHtml}</section>`;
+  }
+  if (doc.prompts.length && (state.tab === 'all' || state.tab === 'prompts')) {
+    body += `<section class="block"><div class="block-title">提示词主线（复制即用 · 顶部与正文高亮术语均可点击跳转）</div>${renderPrompts(doc)}</section>`;
+  }
+  if (doc.terms.length && (state.tab === 'all' || state.tab === 'terms')) {
+    body += `<section class="block"><div class="block-title">本步核心术语</div>${renderTerms(doc)}</section>`;
+  }
+  if (doc.notes.length && (state.tab === 'all' || state.tab === 'notes')) {
+    body += `<section class="block"><div class="block-title">注意事项</div>${renderNotes(doc)}</section>`;
+  }
+
+  document.getElementById('stageCard').innerHTML = `
+    <div class="card-head">
+      <div class="step-kicker">
+        <span class="kicker-badge${doc.group==='quick'?' quick':''}">${esc(doc.kicker)}</span>
+        <span class="step-counter">${idx+1} / ${DOCS.length}</span>
+      </div>
+      <h1 class="card-title">
+        <span class="ord${doc.group==='quick'?' quick':''}">${esc(doc.ord)}</span>
+        <span>${esc(doc.title)}</span>
+        <small>${esc(doc.subtitle)}</small>
+      </h1>
+      <p class="card-lead">${esc(doc.lead)}</p>
+      <div class="tabs-bar" role="tablist">
+        ${tabs.map(t=>`<button class="tab-btn${state.tab===t.id?' active':''}" type="button" role="tab" aria-selected="${state.tab===t.id}" data-tab="${t.id}">
+          ${t.label}${t.count!==undefined?`<span class="tab-count">${t.count}</span>`:''}
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="card-body">${body}</div>
+    <div class="card-foot">
+      <button class="nav-step-btn" type="button" ${prev?`data-doc="${prev.id}"`:'disabled'}>← ${prev?`${prev.ord} ${prev.short}`:'已是首步'}</button>
+      <button class="nav-step-btn primary" type="button" ${next?`data-doc="${next.id}"`:'disabled'}>${next?`${next.ord} ${next.short}`:'已是末页'} →</button>
+    </div>
+  `;
+
+  initWidgets();
+  buildNav();
+  updateFloatBack();
+  const activePill = document.querySelector('.strip-pill.active');
+  if (activePill) activePill.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+
+  if (state.highlightPromptKey) {
+    const pk = state.highlightPromptKey;
+    state.highlightPromptKey = null;
+    requestAnimationFrame(()=>{
+      const pEl = document.getElementById('pcard-' + pk);
+      if (pEl) {
+        pEl.scrollIntoView({behavior:'smooth',block:'center'});
+        pEl.classList.add('card-flash');
+        setTimeout(()=>pEl.classList.remove('card-flash'), 2000);
+      }
+    });
+  }
+}
+
+function initWidgets(){
+  const bw = document.getElementById('branchWidget');
+  if (bw) {
+    const adv = document.getElementById('branchAdvice');
+    adv.innerHTML = BRANCH_TIPS.mvp;
+    bw.querySelectorAll('.choice-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        bw.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        adv.innerHTML = BRANCH_TIPS[btn.dataset.b];
+      });
+    });
+  }
+
+  const sv = document.getElementById('semverWidget');
+  if (sv) {
+    const numEl = document.getElementById('svNum');
+    const noteEl = document.getElementById('svNote');
+    const upd = msg => { numEl.textContent = 'v' + state.sv.join('.'); if (msg) noteEl.textContent = msg; };
+    upd();
+    sv.querySelectorAll('[data-sv]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const k = btn.dataset.sv;
+        if (k==='patch'){ state.sv[2]++; upd('纯修 Bug 或微调，完全向下兼容 → 末位 +1。'); }
+        if (k==='minor'){ state.sv[1]++; state.sv[2]=0; upd('新增向下兼容的新功能 → 中间位 +1，末位归零。'); }
+        if (k==='major'){ state.sv[0]++; state.sv[1]=0; state.sv[2]=0; upd('不兼容旧版的大改版 → 首位 +1，后两位归零。'); }
+        if (k==='reset'){ state.sv=[1,0,0]; upd('已重置为首版稳定正式版 v1.0.0。'); }
+      });
+    });
+  }
+
+  const ew = document.getElementById('exitWidget');
+  if (ew) {
+    const adv = document.getElementById('exitAdvice');
+    adv.innerHTML = EXIT_TIPS.drop;
+    ew.querySelectorAll('.choice-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        ew.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        adv.innerHTML = EXIT_TIPS[btn.dataset.e];
+      });
+    });
+  }
+
+  const cw = document.getElementById('chkWidget');
+  if (cw) {
+    const listEl = document.getElementById('chkList');
+    const renderChk = ()=>{
+      const done = state.chk.filter(Boolean).length;
+      document.getElementById('chkStatus').textContent = `已完成 ${done} / ${CHK_ITEMS.length} 步`;
+      document.getElementById('chkFill').style.width = (done/CHK_ITEMS.length*100) + '%';
+      listEl.innerHTML = CHK_ITEMS.map((t,i)=>`
+        <label class="chk-item${state.chk[i]?' done':''}">
+          <input type="checkbox" data-ci="${i}" ${state.chk[i]?'checked':''}>
+          <span>${esc(t)}</span>
+        </label>
+      `).join('');
+      listEl.querySelectorAll('input').forEach(inp=>{
+        inp.addEventListener('change',()=>{
+          state.chk[Number(inp.dataset.ci)] = inp.checked;
+          try{ localStorage.setItem('ac_chk', JSON.stringify(state.chk)); }catch(e){}
+          renderChk();
+        });
+      });
+    };
+    renderChk();
+  }
+
+  const aw = document.getElementById('assetWidget');
+  if (aw) {
+    const rowsEl = document.getElementById('assetRows');
+    const qEl = document.getElementById('assetSearch');
+    qEl.value = state.assetQ;
+    const renderRows = ()=>{
+      const q = state.assetQ.trim().toLowerCase();
+      const filtered = ASSETS.filter(a=>{
+        if (state.assetLvl !== 'all' && a.lvl !== state.assetLvl) return false;
+        if (q && !(a.files+a.gh+a.local).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rowsEl.innerHTML = filtered.length ? filtered.map(a=>`
+        <tr>
+          <td><span class="tl-badge tl-${a.lvl}">${esc(a.label)}</span></td>
+          <td><code>${esc(a.files)}</code></td>
+          <td>${esc(a.gh)}</td>
+          <td>${esc(a.local)}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">没有匹配项，试试搜 .env、sqlite 或 node_modules</td></tr>';
+    };
+    aw.querySelectorAll('.f-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.lvl === state.assetLvl);
+      btn.addEventListener('click',()=>{
+        state.assetLvl = btn.dataset.lvl;
+        aw.querySelectorAll('.f-btn').forEach(b=>b.classList.toggle('active', b===btn));
+        renderRows();
+      });
+    });
+    qEl.addEventListener('input',()=>{ state.assetQ = qEl.value; renderRows(); });
+    renderRows();
+  }
+
+  const gw = document.getElementById('glossaryWidget');
+  if (gw) {
+    const retSlot = document.getElementById('returnBarSlot');
+    if (retSlot && state.returnFrom) {
+      const fromDoc = DOCS.find(d=>d.id===state.returnFrom.docId);
+      if (fromDoc) {
+        retSlot.innerHTML = `<div class="return-bar">
+          <span>刚从 <strong>${esc(fromDoc.ord)} ${esc(fromDoc.short)}</strong> 的提示词跳转过来（右下角也可随时返回）</span>
+          <button class="return-btn" type="button" id="returnBackBtn">← 返回 ${esc(fromDoc.ord)} ${esc(fromDoc.short)} 原提示词</button>
+        </div>`;
+        document.getElementById('returnBackBtn').addEventListener('click', returnToSourcePrompt);
+      }
+    }
+    const gridEl = document.getElementById('glossaryGrid');
+    const gqEl = document.getElementById('glossarySearch');
+    gqEl.value = state.glossaryQ;
+    const renderGlossary = ()=>{
+      const q = state.glossaryQ.trim().toLowerCase();
+      const list = GLOSSARY.filter(g=>{
+        if (state.glossaryCat !== 'all' && g.cat !== state.glossaryCat) return false;
+        if (q && !(g.name+g.en+g.desc+g.where+g.catLabel).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      gridEl.innerHTML = list.length ? list.map(g=>`
+        <div class="term-card" id="gterm-${esc(g.id)}">
+          <div>
+            <div class="term-top">
+              <span class="term-name">${esc(g.name)}</span>
+              <span class="term-en">${esc(g.en)}</span>
+            </div>
+            <div class="term-desc">${esc(g.desc)}</div>
+          </div>
+          <div class="term-link">
+            <span class="term-cat-badge">${esc(g.where)}</span>
+            ${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.urlText)} ↗</a>`:`<span style="color:var(--muted)">${esc(g.catLabel)}</span>`}
+          </div>
+        </div>
+      `).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px">没有匹配的术语，试试清空搜索框</div>';
+    };
+    gw.querySelectorAll('[data-gcat]').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.gcat === state.glossaryCat);
+      btn.addEventListener('click',()=>{
+        state.glossaryCat = btn.dataset.gcat;
+        gw.querySelectorAll('[data-gcat]').forEach(b=>b.classList.toggle('active', b===btn));
+        renderGlossary();
+      });
+    });
+    gqEl.addEventListener('input',()=>{ state.glossaryQ = gqEl.value; renderGlossary(); });
+    renderGlossary();
+
+    if (state.highlightTermId) {
+      const targetId = state.highlightTermId;
+      state.highlightTermId = null;
+      requestAnimationFrame(()=>{
+        const el = document.getElementById('gterm-' + targetId);
+        if (el) {
+          el.scrollIntoView({behavior:'smooth',block:'center'});
+          el.classList.add('term-flash');
+          setTimeout(()=>el.classList.remove('term-flash'), 2600);
+        }
+      });
+    }
+  }
+}
+
+function goDoc(id, resetTab){
+  if (!DOCS.some(d=>d.id===id)) return;
+  if (id !== 'qe') state.returnFrom = null;
+  state.docId = id;
+  if (resetTab) state.tab = 'all';
+  try{ history.replaceState({docId:id,tab:state.tab},'','#'+id); }catch(e){}
+  renderStage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyText(text, btn){
+  const done = ()=>{
+    const orig = btn.textContent;
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent = orig; btn.classList.remove('done'); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  cb();
+}
+
+document.addEventListener('click', e=>{
+  const docBtn = e.target.closest('[data-doc]');
+  if (docBtn) {
+    goDoc(docBtn.dataset.doc, true);
+    document.getElementById('drawerMask').classList.remove('open');
+    return;
+  }
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) {
+    state.tab = tabBtn.dataset.tab;
+    renderStage();
+    return;
+  }
+  const cpBtn = e.target.closest('[data-copy]');
+  if (cpBtn) {
+    const parts = cpBtn.dataset.copy.split(':');
+    const doc = DOCS.find(d=>d.id===parts[0]);
+    const p = doc && doc.prompts[Number(parts[1])];
+    if (p) copyText(p.text, cpBtn);
+    return;
+  }
+  const termBtn = e.target.closest('[data-term]');
+  if (termBtn) {
+    const tid = termBtn.dataset.term;
+    const pkey = termBtn.dataset.pkey || null;
+    state.returnFrom = { docId: state.docId, tab: state.tab, promptKey: pkey };
+    state.glossaryCat = 'all';
+    state.glossaryQ = '';
+    state.highlightTermId = tid || null;
+    state.docId = 'qe';
+    state.tab = 'all';
+    try{ history.pushState({docId:'qe',returnFrom:state.returnFrom},'','#qe'); }catch(e){}
+    renderStage();
+  }
+});
+
+document.getElementById('floatBackBtn').addEventListener('click', returnToSourcePrompt);
+
+window.addEventListener('popstate', e=>{
+  if (state.docId === 'qe' && state.returnFrom) {
+    returnToSourcePrompt();
+    return;
+  }
+  const hash = (location.hash || '').replace('#','');
+  if (DOCS.some(d=>d.id===hash)) {
+    state.docId = hash;
+    state.tab = 'all';
+    renderStage();
+  }
+});
+
+document.getElementById('brandHome').addEventListener('click', e=>{
+  e.preventDefault();
+  goDoc('s01', true);
+});
+
+/* Theme Toggle */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '🌙 深色' : '☀️ 浅色';
+  try{ localStorage.setItem('ac_theme', t); }catch(e){}
+}
+let initTheme = 'light';
+try{
+  const saved = localStorage.getItem('ac_theme');
+  if (saved === 'dark' || saved === 'light') initTheme = saved;
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) initTheme = 'dark';
+}catch(e){}
+applyTheme(initTheme);
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* Font Size Scale: 80% - 150% in 10% steps */
+const fontSel = document.getElementById('fontSel');
+const fontDec = document.getElementById('fontDec');
+const fontInc = document.getElementById('fontInc');
+const FONT_STEPS = [80, 90, 100, 110, 120, 130, 140, 150];
+let fontPct = 100;
+
+function applyFontPct(pct){
+  const clamped = Math.max(80, Math.min(150, Math.round(pct / 10) * 10));
+  fontPct = clamped;
+  document.documentElement.style.fontSize = (16 * clamped / 100) + 'px';
+  fontSel.value = String(clamped);
+  fontDec.disabled = clamped <= 80;
+  fontInc.disabled = clamped >= 150;
+  try{ localStorage.setItem('ac_font_pct', String(clamped)); }catch(e){}
+}
+try{
+  const savedPct = Number(localStorage.getItem('ac_font_pct'));
+  if (FONT_STEPS.includes(savedPct)) fontPct = savedPct;
+}catch(e){}
+applyFontPct(fontPct);
+fontSel.addEventListener('change', ()=>applyFontPct(Number(fontSel.value)));
+fontDec.addEventListener('click', ()=>applyFontPct(fontPct - 10));
+fontInc.addEventListener('click', ()=>applyFontPct(fontPct + 10));
+
+/* Mobile Drawer */
+const drawerMask = document.getElementById('drawerMask');
+document.getElementById('menuBtn').addEventListener('click', ()=>drawerMask.classList.add('open'));
+document.getElementById('drawerClose').addEventListener('click', ()=>drawerMask.classList.remove('open'));
+drawerMask.addEventListener('click', e=>{ if (e.target === drawerMask) drawerMask.classList.remove('open'); });
+
+/* Keyboard Arrow Navigation */
+document.addEventListener('keydown', e=>{
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const idx = DOCS.findIndex(d=>d.id===state.docId);
+  if (e.key === 'ArrowRight' && idx < DOCS.length - 1) goDoc(DOCS[idx+1].id, true);
+  if (e.key === 'ArrowLeft' && idx > 0) goDoc(DOCS[idx-1].id, true);
+});
+
+const hash = (location.hash || '').replace('#','');
+if (DOCS.some(d=>d.id===hash)) state.docId = hash;
+renderStage();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟着提示词学开发 · Agentic-Player-One</title>
+<meta name="description" content="用提示词学开发，走完从想法到发布的七个步骤。Choose a bilingual GPT or Gemini guide to learning software development through AI prompts.">
+<style>
+:root{--ink:#192939;--paper:#f8f8f2;--muted:#52616d;--edge:#d3d9d6;--green:#116b56;--purple:#634aa1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #bb5500;outline-offset:4px}a:hover{text-decoration:underline;text-underline-offset:4px}svg{display:block;flex:none}.frame{width:min(1080px,91%);margin:auto}header,footer,nav,.brand,.button,.meta,.choice,.read,.section-title,footer div{display:flex;align-items:center}header,footer,.meta,.choice,.section-title{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--edge);gap:15px}.brand{font-size:19px;letter-spacing:-.6px;font-weight:800;gap:10px}.brand svg{width:38px}nav,footer div{gap:22px}nav{font-weight:650;font-size:14px}.button{background:var(--ink);color:#fff;padding:9px 16px;gap:10px;border-radius:9px}.button:hover{background:#2e4456;text-decoration:none}.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;padding:42px 0 35px;gap:24px}.eyebrow,.stat{font:700 13px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.2px}.eyebrow{color:var(--green);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:9px;height:9px;background:#23ad83;box-shadow:3px 3px 0 var(--ink)}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.7vw,60px);line-height:1.23;margin:16px 0 12px;letter-spacing:-.045em}.hero p{font-size:17px;max-width:33em}.hero p[lang]{font-size:16px;margin-top:7px;color:var(--muted);line-height:1.5;max-width:48ch}.art{width:100%;max-width:416px;justify-self:end}.section-title{margin-bottom:16px;gap:12px}.section-title h2{font-size:21px;white-space:nowrap}.section-title span{font-size:15px;color:var(--muted);font-weight:500;margin-left:10px}.section-title:after{content:"";height:1px;background:var(--edge);flex:1}.editions{display:grid;grid-template-columns:1fr 1fr;gap:22px}article{--accent:var(--green);--shade:#e3f5ea;padding:24px 26px 20px;border:1px solid var(--edge);background:white;border-radius:17px;box-shadow:0 4px 0 #15273309;display:flex;flex-direction:column}article+article{--accent:var(--purple);--shade:#efeafa}h3{font-size:26px;display:flex;align-items:center;gap:11px;letter-spacing:-.6px}h3 svg{width:38px;padding:8px;border-radius:10px;background:var(--shade);color:var(--accent)}.stat{color:var(--accent);letter-spacing:.4px}.desc{margin:12px 0 20px;font-size:15px;flex:1}.desc span{display:block;color:var(--muted);line-height:1.45;margin-top:5px}.choice{border-top:1px solid #e3e7e3;gap:9px;padding:13px 0}.choice:last-child{padding-bottom:2px}.read{flex:1;gap:10px;font-weight:720;color:var(--accent);min-height:38px}.read span{margin-left:auto}.read small{font:600 12px/1.4 ui-monospace,monospace;padding:2px 6px;background:var(--shade);border-radius:4px}.read:hover{text-decoration:none}.read:hover span{transform:translateX(3px)}.md{font-size:14px;color:var(--muted);margin-left:10px;padding:6px 0 6px 16px;border-left:1px solid var(--edge)}.tip{font-size:14px;color:var(--muted);margin:20px 0 35px}.tip a,footer a{text-decoration:underline;text-underline-offset:3px}footer{padding:19px 0 28px;color:var(--muted);border-top:1px solid var(--edge);font-size:13px;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.hero{grid-template-columns:1.6fr 1fr}.editions{gap:12px}article{padding:18px}.md{padding-left:10px;margin-left:2px}.stat{font-size:12px}h3{font-size:23px}}
+@media(max-width:720px){.hero{display:block;padding:32px 0 26px}.art{margin:15px auto 0;width:min(72%,284px)}h1{font-size:clamp(30px,8vw,48px)}.hero p,.hero p[lang]{font-size:15px}.editions{grid-template-columns:1fr;gap:18px}.brand{font-size:16px;gap:7px}.brand svg{width:30px}nav{gap:12px}nav .button{padding:7px 11px}header{gap:8px;flex-wrap:wrap;padding:15px 0}nav>a:first-child{display:none}.section-title h2{font-size:18px}.section-title span{display:block;font-size:14px;margin:0}.read{gap:5px}.choice{gap:4px}.md{font-size:13px}.stat{letter-spacing:0}footer div{flex-wrap:wrap;gap:14px}}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#192939" rx="10"/><path d="M9 11l9 9-9 9m12-1h10" stroke="#9bebbf" fill="none" stroke-width="4"/></svg>Agentic-Player-One</div>
+<nav aria-label="Project"><a href="https://github.com/cloud-mk/agentic-player-one">GitHub ↗</a><a class="button" href="https://github.com/cloud-mk/agentic-player-one/releases/download/v1.0.0/Agentic-Player-One-v1.0.0.zip" aria-label="下载整合包 · Download ZIP v1.0.0"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 14v4h16v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>ZIP · v1.0.0</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">01 — 07 &nbsp; / &nbsp; FIELD GUIDE</div>
+<h1>跟着提示词学开发</h1>
+<p>从一句“我想……”到第一次发布。每次发一条提示词，亲手试一次结果，在用到术语的那一刻学会它。</p>
+<p lang="en">Learn software development in seven steps. Try one AI prompt at a time, check the result and learn the terms as you go.</p>
+</div>
+<svg class="art" viewBox="0 0 208 116" fill="#192939" aria-hidden="true" shape-rendering="crispEdges">
+<defs>
+<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#c3cfcb"/></pattern>
+<g id="star"><path d="M5 0h2v4h4v2H7v4H5V6H1V4h4z"/></g>
+</defs>
+<rect width="208" height="110" fill="url(#dots)"/>
+<ellipse cx="104" cy="103" rx="94" ry="7" fill="#dfe6dc"/>
+<path d="M12 99h184v2H12zM6 99h4v2H6zm192 0h5v2h-5z"/>
+<path d="M68 11h75v3h4v4h3v57h-3v4h-5v16H69V79h-7v-3h-3V17h3v-4h6z"/>
+<path d="M126 14h15v3h4v4h2v51h-3v4h-16z" fill="#92a9a4"/>
+<path d="M66 15h62v3h4v55h-4v4H66v-3h-4V19h4z" fill="#eee3c6"/>
+<path d="M66 15h62v3H66zm-4 4h4v53h-4z" fill="#fffdf4"/>
+<path d="M70 21h53v3h3v38h-3v3H70v-3h-3V24h3z" fill="#796c5a"/>
+<path d="M72 24h49v2h2v34h-2v2H72v-2h-2V26h2z" fill="#172e39"/>
+<path d="M77 34h4v3h3v3h3v4h-3v3h-3v3h-4v-4h3v-3h3v-2h-3v-3h-3zm13 13h12v3H90z" fill="#89f4bc"/>
+<path d="M106 47h3v3h-3z" fill="#ffcd52"/>
+<path d="M114 69h11v3h-11zm-45 0h5v3h-5z"/>
+<path d="M75 81h64v10H75z" fill="#a4b5aa"/>
+<path d="M74 81h55v10H74z" fill="#eee3c6"/>
+<path d="M78 85h7v2h-7zm32-1h14v3h-14z"/>
+<path d="M61 88h66v3h4v4h4v6H52v-6h4v-4h5z"/>
+<path d="M63 90h62v3h3v3h3v2H56v-2h3v-3h4z" fill="#f2e9d0"/>
+<path d="M65 93h57m-61 3h17m30 0h18" stroke="#8b968e" stroke-width="2" stroke-dasharray="3 2"/>
+<path d="M159 93h26v6h-26zm2-8h28v8h-28zm-5-9h27v9h-27z"/>
+<path d="M158 78h23v5h-23z" fill="#b397f1"/><path d="M163 87h24v4h-24z" fill="#8ae5bc"/><path d="M161 95h22v3h-22z" fill="#ffcf63"/>
+<path d="M164 39h2v37h-2zm2 2h22v4h5v4h-5v4h-5v5h-17z"/>
+<path d="M166 44h19v3h4v2h-5v3h-5v3h-13z" fill="#f9bd47"/>
+<path d="M19 78h23v6h-2v12h-3v3H22v-3h-2V84h-2v-6z"/><path d="M21 80h18v3H21zm2 5h14v10H23z" fill="#c6adfc"/>
+<path d="M29 79V58h3v9h3v-6h4v-4h8v9h-4v4h-9v5h-2v4zM28 72h-9v-4h-4v-9h8v4h5z"/>
+<path d="M18 62h4v3h4v4h-5v-3h-3zm20 1h3v-3h4v4h-4v3h-6z" fill="#5ccc98"/>
+<use href="#star" x="36" y="22" fill="#7d59b7"/><use href="#star" x="155" y="15" fill="#15966f"/><use href="#star" x="11" y="41" fill="#eba72d"/>
+<path d="M36 43h5v5h-5zM182 27h4v4h-4z" fill="#c9b2ff"/>
+</svg>
+</section>
+<div class="section-title"><h2>选择手册<span lang="en">Choose your guide</span></h2></div>
+<div class="editions">
+<article>
+<div class="meta"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7v10m3-5h4q5 0 5-5"/><circle cx="6" cy="4" r="3"/><circle cx="6" cy="20" r="3"/><circle cx="18" cy="4" r="3"/></svg>GPT</h3><div class="stat">84 PROMPTS</div></div>
+<p class="desc">一步一步跟着做。看什么时候发、怎样填、收到回复后怎么判断，再选下一步。<span lang="en">Get detailed help with what to ask, what to check in the reply and which step to take next.</span></p>
+<div class="choice"><a class="read" href="gpt/Agentic-Player-One-GPT-zh-CN.html" aria-label="阅读 GPT 中文版">简体中文 <small>HTML</small><span>→</span></a><a class="md" href="gpt/Agentic-Player-One-GPT-zh-CN.md" aria-label="GPT 中文 Markdown">Markdown</a></div>
+<div class="choice" lang="en"><a class="read" href="gpt/Agentic-Player-One-GPT-en.html" aria-label="Read GPT in English">English <small>HTML</small><span>→</span></a><a class="md" href="gpt/Agentic-Player-One-GPT-en.md" aria-label="GPT English Markdown">Markdown</a></div>
+</article>
+<article>
+<div class="meta"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Gemini</h3><div class="stat">33 PROMPTS</div></div>
+<p class="desc">用常见任务走完七步。先看开发全程，遇到换机、评审、文件去留时再翻速查。<span lang="en">Follow the shorter route through all seven stages. Look up reviews, switching computers and file cleanup as needed.</span></p>
+<div class="choice"><a class="read" href="gemini/Agentic-Player-One-Gemini-zh-CN.html" aria-label="阅读 Gemini 中文版">简体中文 <small>HTML</small><span>→</span></a><a class="md" href="gemini/Agentic-Player-One-Gemini-zh-CN.md" aria-label="Gemini 中文 Markdown">Markdown</a></div>
+<div class="choice" lang="en"><a class="read" href="gemini/Agentic-Player-One-Gemini-en.html" aria-label="Read Gemini in English">English <small>HTML</small><span>→</span></a><a class="md" href="gemini/Agentic-Player-One-Gemini-en.md" aria-label="Gemini English Markdown">Markdown</a></div>
+</article>
+</div>
+<p class="tip">下载 ZIP 后解压，打开 index.html 就能离线选读。<br><span lang="en">For offline reading, extract the ZIP and open index.html.</span></p>
+</main>
+<footer><span>© 2026 cloud-mk</span><div><a href="https://github.com/cloud-mk/agentic-player-one">GitHub</a><a href="https://github.com/cloud-mk/agentic-player-one/releases/tag/v1.0.0">Release notes</a><a href="LICENSE">MIT + NO CLAUDE</a></div></footer>
+</div>
+<script>
+if(location.protocol!=='file:'){
+ for(const a of document.querySelectorAll('a.md, a[href="LICENSE"]')){
+  a.href='https://github.com/cloud-mk/agentic-player-one/blob/main/'+a.getAttribute('href')
+ }
+}
+</script>
+</body></html>

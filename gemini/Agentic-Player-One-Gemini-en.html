@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Agentic-Player-One · Learn Dev by Prompting</title>
+<style>
+:root{
+  --paper:#f3f6fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --soft:#334155;
+  --muted:#64748b;
+  --accent:#1d4ed8;
+  --accent-hover:#1e40af;
+  --accent-ink:#ffffff;
+  --accent-bg:#dbeafe;
+  --accent-soft:#eff6ff;
+  --accent-line:#93c5fd;
+  --prompt-accent:#4338ca;
+  --prompt-bg:#eef2ff;
+  --prompt-line:#a5b4fc;
+  --amber-bg:#fef3c7;
+  --amber-tx:#92400e;
+  --amber-line:#f59e0b;
+  --line:#cbd5e1;
+  --fine:#e2e8f0;
+  --mist:#f1f5f9;
+  --spark:#fde047;
+  /* Colorblind-safe Traffic Lights: Bright Cyan-Teal (high luminance) vs Amber vs Deep Crimson (low luminance) */
+  --tl-green-badge:#5eead4;
+  --tl-green-ink:#042f2e;
+  --tl-green-bg:#ccfbf1;
+  --tl-green-border:#14b8a6;
+  --tl-amber-badge:#fde047;
+  --tl-amber-ink:#713f12;
+  --tl-amber-bg:#fef9c3;
+  --tl-amber-border:#eab308;
+  --tl-red-badge:#7f1d1d;
+  --tl-red-ink:#ffffff;
+  --tl-red-bg:#ffe4e6;
+  --tl-red-border:#991b1b;
+  --header:62px;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0b1120;
+  --card:#111827;
+  --ink:#f1f5f9;
+  --soft:#cbd5e1;
+  --muted:#94a3b8;
+  --accent:#60a5fa;
+  --accent-hover:#93c5fd;
+  --accent-ink:#0b1120;
+  --accent-bg:#172554;
+  --accent-soft:#0f1d3a;
+  --accent-line:#2563eb;
+  --prompt-accent:#a5b4fc;
+  --prompt-bg:#1e1b4b;
+  --prompt-line:#4f46e5;
+  --amber-bg:#422006;
+  --amber-tx:#fde047;
+  --amber-line:#f59e0b;
+  --line:#334155;
+  --fine:#1e293b;
+  --mist:#1e293b;
+  --spark:#fde047;
+  --tl-green-badge:#2dd4bf;
+  --tl-green-ink:#042f2e;
+  --tl-green-bg:#083344;
+  --tl-green-border:#2dd4bf;
+  --tl-amber-badge:#facc15;
+  --tl-amber-ink:#422006;
+  --tl-amber-bg:#3b2606;
+  --tl-amber-border:#eab308;
+  --tl-red-badge:#7f1d1d;
+  --tl-red-ink:#ffffff;
+  --tl-red-bg:#3b0a14;
+  --tl-red-border:#b91c1c;
+}
+html[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1rem;line-height:1.7;overflow-wrap:anywhere;
+  transition:background-color .2s ease,color .2s ease;
+}
+h1,h2,h3,h4,p,blockquote,dl,dt,dd,ul,ol{margin:0}
+a{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:.22em}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+code{font-family:var(--mono);font-size:.86rem;background:var(--mist);padding:1px 6px;border-radius:5px;color:var(--ink);border:1px solid var(--fine)}
+
+/* Header */
+.mast{
+  position:sticky;top:0;z-index:30;background:var(--card);
+  border-bottom:2px solid var(--accent-line);box-shadow:0 1px 8px rgba(15,23,42,.06);
+}
+.mast-inner{
+  max-width:1180px;margin:0 auto;padding:0 24px;min-height:var(--header);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#1d4ed8,#4338ca);color:#ffffff;
+  display:grid;place-items:center;flex:none;font:800 .86rem/1 var(--mono);
+  box-shadow:0 2px 6px rgba(29,78,216,.3);
+}
+.brand-text{min-width:0}
+.brand-title{font-size:1.14rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.brand-sub{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mast-actions{display:flex;align-items:center;gap:8px;flex:none}
+.pill-btn{
+  min-height:36px;padding:4px 12px;border-radius:9px;border:1px solid var(--line);
+  background:var(--paper);font-size:.82rem;font-weight:650;color:var(--soft);
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;
+}
+.pill-btn:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.font-ctrl{
+  display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);overflow:hidden;min-height:36px;
+}
+.font-step{
+  min-width:30px;height:34px;padding:0 7px;font-size:.82rem;font-weight:800;color:var(--soft);
+  display:inline-flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.font-step:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.font-step:disabled{opacity:.35;cursor:not-allowed}
+.font-sel{
+  border:0;border-left:1px solid var(--fine);border-right:1px solid var(--fine);
+  background:transparent;color:var(--ink);font-family:var(--mono);font-size:.8rem;font-weight:750;
+  padding:0 6px;height:34px;cursor:pointer;outline:none;
+}
+.font-sel option{background:var(--card);color:var(--ink)}
+.menu-btn{display:none}
+
+/* Mobile Step Strip */
+.mobile-strip{
+  display:none;border-top:1px solid var(--fine);background:var(--card);
+  padding:8px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.mobile-strip::-webkit-scrollbar{display:none}
+.strip-track{display:flex;gap:7px;width:max-content;align-items:center}
+.strip-sep{width:1px;height:18px;background:var(--line);margin:0 3px;flex:none}
+.strip-pill{
+  min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);font-size:.82rem;font-weight:650;color:var(--soft);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.strip-pill span{font-family:var(--mono);font-size:.76rem;opacity:.8}
+.strip-pill.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.strip-pill.active span{opacity:1}
+
+/* Layout */
+.layout{
+  max-width:1180px;margin:0 auto;padding:24px 24px 64px;
+  display:grid;grid-template-columns:264px minmax(0,1fr);gap:28px;align-items:start;
+}
+
+/* Sticky Left Sidebar */
+.sidebar{
+  position:sticky;top:calc(var(--header) + 18px);
+  max-height:calc(100vh - var(--header) - 32px);overflow-y:auto;
+  scrollbar-width:thin;padding-right:4px;
+}
+.nav-box{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;
+  box-shadow:0 2px 10px rgba(15,23,42,.04);
+}
+.nav-group-label{
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--accent);
+  padding:4px 10px 7px;text-transform:uppercase;
+}
+.nav-sep{height:1px;background:var(--fine);margin:10px 8px}
+.side-btn{
+  width:100%;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap;
+  min-height:40px;padding:7px 10px;border-radius:9px;margin:2px 0;
+  color:var(--ink);font-size:.88rem;font-weight:650;transition:all .15s;
+}
+.side-btn .num{
+  font-family:var(--mono);font-size:.76rem;font-weight:700;color:var(--muted);
+  width:24px;flex:none;text-align:center;padding:2px 0;border-radius:6px;background:var(--mist);
+}
+.side-btn .sub{font-size:.72rem;font-weight:500;color:var(--muted);margin-left:auto;white-space:nowrap}
+.side-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.side-btn.active{background:var(--accent);color:var(--accent-ink);box-shadow:0 2px 8px rgba(29,78,216,.24)}
+.side-btn.active .num{background:rgba(255,255,255,.22);color:var(--accent-ink)}
+.side-btn.active .sub{color:var(--accent-ink);opacity:.9}
+.side-tip{
+  margin-top:12px;padding:11px 13px;border-radius:12px;
+  background:var(--card);border:1px solid var(--accent-line);font-size:.78rem;color:var(--soft);line-height:1.58;
+}
+.side-tip b{color:var(--accent)}
+
+/* Right Stage Card */
+.stage{min-width:0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.06);
+}
+.card-head{
+  padding:22px 28px 0;border-bottom:1px solid var(--fine);
+  background:linear-gradient(180deg,var(--accent-soft) 0%,var(--card) 100%);
+}
+.step-kicker{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;
+}
+.kicker-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:750;
+  padding:4px 11px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+}
+.kicker-badge.quick{background:var(--amber-bg);color:var(--amber-tx);border:1px solid var(--amber-line)}
+.step-counter{font-family:var(--mono);font-size:.8rem;font-weight:700;color:var(--muted)}
+.card-title{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  font-size:clamp(1.38rem,2.4vw,1.72rem);line-height:1.3;letter-spacing:-.02em;font-weight:800;color:var(--ink);
+}
+.card-title .ord{font-family:var(--mono);font-weight:800;font-size:1.62rem;line-height:1;color:var(--accent)}
+.card-title .ord.quick{color:var(--amber-tx)}
+.card-title small{
+  font-size:.95rem;font-weight:600;line-height:1.45;color:var(--soft);
+  border-left:2px solid var(--accent-line);padding-left:12px;
+}
+.card-lead{margin-top:10px;font-size:.97rem;color:var(--soft);line-height:1.7}
+
+/* Inner Tab Switcher */
+.tabs-bar{display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{
+  position:relative;min-height:42px;padding:8px 14px 10px;font-size:.88rem;font-weight:700;
+  color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-count{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--mist);color:var(--soft);
+}
+.tab-btn.active .tab-count{background:var(--accent-bg);color:var(--accent)}
+
+/* Card Body */
+.card-body{padding:24px 28px 28px}
+.block{margin-bottom:26px}
+.block:last-child{margin-bottom:0}
+.block-title{
+  font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.block-title::after{content:"";flex:1;height:1.5px;background:var(--fine)}
+.prose p{margin-bottom:10px;color:var(--ink);font-size:.97rem;line-height:1.72}
+.prose p:last-child{margin-bottom:0}
+.sub-h{font-size:1.02rem;font-weight:800;color:var(--ink);margin:18px 0 8px}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.91rem;line-height:1.54;text-align:left}
+thead{background:var(--accent-soft);color:var(--accent);font-size:.83rem;font-weight:750}
+th,td{padding:10px 13px;border-bottom:1px solid var(--fine);vertical-align:top}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* Prompt Cards */
+.prompt-card{
+  background:var(--prompt-bg);border:1.5px solid var(--prompt-line);
+  border-left:5px solid var(--prompt-accent);border-radius:12px;
+  margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(67,56,202,.06);
+  transition:box-shadow .3s ease,border-color .3s ease;
+}
+.prompt-card:last-child{margin-bottom:0}
+.prompt-card.card-flash{box-shadow:0 0 0 4px var(--accent-line);border-color:var(--accent)}
+.prompt-head{
+  padding:12px 15px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  border-bottom:1px solid var(--prompt-line);background:rgba(255,255,255,.45);
+}
+html[data-theme="dark"] .prompt-head{background:rgba(15,23,42,.42)}
+.prompt-meta{min-width:0;flex:1}
+.prompt-name{font-size:.98rem;font-weight:800;color:var(--prompt-accent);line-height:1.4}
+.prompt-when{font-size:.84rem;color:var(--soft);margin-top:3px;line-height:1.5}
+.prompt-target{
+  display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+  padding:2px 9px;border-radius:6px;font-size:.76rem;font-weight:750;
+  background:var(--amber-bg);color:var(--amber-tx);border:1px solid var(--amber-line);
+}
+.prompt-terms-label{font-size:.74rem;font-weight:750;color:var(--muted);margin-top:8px;margin-bottom:4px}
+.prompt-tags{display:flex;flex-wrap:wrap;gap:6px}
+.p-tag{
+  font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:6px;
+  background:var(--card);color:var(--accent);border:1px solid var(--accent-line);
+  display:inline-flex;align-items:center;gap:4px;transition:all .15s;cursor:pointer;line-height:1.35;
+}
+.p-tag .en-part{font-family:var(--mono);font-size:.76rem;color:var(--prompt-accent);font-weight:750}
+.p-tag:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:translateY(-1px)}
+.p-tag:hover .en-part{color:var(--accent-ink)}
+.p-tag::after{content:"↗";font-size:.72rem;opacity:.75}
+.p-tag:hover::after{opacity:1}
+.copy-btn{
+  min-height:34px;padding:4px 13px;border-radius:8px;font-size:.82rem;font-weight:750;
+  background:var(--prompt-accent);color:#ffffff;border:1px solid var(--prompt-accent);
+  display:inline-flex;align-items:center;gap:5px;flex:none;transition:all .15s;
+}
+html[data-theme="dark"] .copy-btn{color:#0b1120}
+.copy-btn:hover{opacity:.9;transform:translateY(-1px)}
+.copy-btn.done{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.prompt-text{
+  padding:15px 16px;font-size:.95rem;line-height:1.84;color:var(--ink);
+  white-space:pre-line;user-select:text;-webkit-user-select:text;background:var(--card);
+}
+.inline-term{
+  display:inline;padding:1px 5px;margin:0 1px;border-radius:5px;
+  background:var(--accent-soft);color:var(--accent);font-weight:750;
+  border-bottom:2px solid var(--accent-line);cursor:pointer;
+  transition:all .14s;line-height:inherit;vertical-align:baseline;
+}
+.inline-term:hover{background:var(--accent);color:var(--accent-ink);border-bottom-color:var(--accent)}
+
+/* Term Cards */
+.term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term-card{
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+}
+.term-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.term-name{font-weight:800;color:var(--ink);font-size:1.02rem}
+.term-en{
+  font-family:var(--mono);font-size:.94rem;font-weight:750;color:var(--prompt-accent);
+  background:var(--prompt-bg);padding:2px 9px;border-radius:7px;border:1px solid var(--prompt-line);
+}
+.term-desc{font-size:.9rem;color:var(--soft);line-height:1.6;margin-top:4px}
+.term-link{
+  padding-top:8px;border-top:1px solid var(--fine);font-size:.8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.term-link a{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.term-link a:hover{text-decoration:underline}
+.term-card.term-flash{
+  border-color:var(--accent);box-shadow:0 0 0 3.5px var(--accent-line);background:var(--accent-soft);
+  transition:box-shadow .3s ease,background-color .3s ease;
+}
+.term-cat-badge{font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--mist);color:var(--soft)}
+
+/* Return Bar & Floating Pill */
+.return-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 15px;margin-bottom:14px;border-radius:11px;
+  background:var(--accent-soft);border:1.5px solid var(--accent-line);font-size:.88rem;color:var(--ink);
+}
+.return-btn{
+  min-height:36px;padding:4px 14px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font-size:.84rem;font-weight:750;display:inline-flex;align-items:center;gap:5px;
+}
+.return-btn:hover{background:var(--accent-hover)}
+.float-back{
+  position:fixed;right:24px;bottom:24px;z-index:45;
+  min-height:44px;padding:8px 18px;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:.9rem;font-weight:800;border:2px solid var(--card);
+  box-shadow:0 6px 20px rgba(29,78,216,.35);
+  display:none;align-items:center;gap:6px;transition:transform .15s;
+}
+.float-back.show{display:inline-flex}
+.float-back:hover{transform:translateY(-2px);background:var(--accent-hover)}
+
+/* Notes */
+.note-box{
+  padding:12px 15px;border-radius:11px;margin-bottom:10px;font-size:.92rem;line-height:1.66;
+  border-left:4px solid var(--accent);background:var(--accent-soft);color:var(--soft);
+}
+.note-box:last-child{margin-bottom:0}
+.note-box b{color:var(--ink);display:block;margin-bottom:2px;font-size:.94rem}
+.note-box.warn{border-left-color:var(--amber-line);background:var(--amber-bg);color:var(--amber-tx)}
+.note-box.warn b{color:var(--amber-tx)}
+.note-box.gate{border-left-color:var(--tl-green-border);background:var(--tl-green-bg);color:var(--ink)}
+.note-box.gate b{color:var(--tl-green-ink)}
+html[data-theme="dark"] .note-box.gate b{color:var(--tl-green-badge)}
+
+/* Widgets */
+.widget{margin-top:14px;padding:16px;border-radius:13px;border:1.5px solid var(--accent-line);background:var(--paper)}
+.widget-title{font-size:.98rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+.widget-sub{font-size:.85rem;color:var(--muted);margin-bottom:11px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice-grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice-btn{
+  text-align:left;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.87rem;font-weight:650;color:var(--soft);line-height:1.45;transition:all .15s;
+}
+.choice-btn:hover{border-color:var(--accent);color:var(--ink)}
+.choice-btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.advice-box{
+  margin-top:11px;padding:12px 14px;border-radius:10px;background:var(--card);
+  border:1.5px solid var(--accent-line);font-size:.91rem;color:var(--ink);line-height:1.66;
+}
+.semver-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.semver-badge{
+  font-family:var(--mono);font-weight:800;font-size:1.38rem;line-height:1;padding:8px 16px;border-radius:10px;
+  background:var(--ink);color:var(--spark);letter-spacing:.04em;
+}
+html[data-theme="dark"] .semver-badge{background:#020617;border:1px solid var(--accent-line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.mini-btn{
+  min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.84rem;font-weight:700;color:var(--ink);transition:all .15s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.prog-bar{height:9px;background:var(--fine);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#1d4ed8,#14b8a6);transition:width .25s ease}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:.92rem;line-height:1.58}
+.chk-item:hover{background:var(--mist)}
+.chk-item input{width:18px;height:18px;margin-top:4px;accent-color:var(--accent);flex:none}
+.chk-item.done span{text-decoration:line-through;color:var(--muted)}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.f-btn{
+  min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.83rem;font-weight:750;color:var(--soft);transition:all .15s;
+}
+.f-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.f-btn[data-lvl="green"].active{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.f-btn[data-lvl="amber"].active{background:var(--tl-amber-badge);color:var(--tl-amber-ink);border-color:var(--tl-amber-border)}
+.f-btn[data-lvl="red"].active{background:var(--tl-red-badge);color:var(--tl-red-ink);border-color:var(--tl-red-border)}
+.search-in{
+  flex:1;min-width:170px;min-height:36px;padding:5px 12px;border-radius:8px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:.88rem;font-family:inherit;
+}
+.tl-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:7px;
+  font-size:.8rem;font-weight:800;white-space:nowrap;border:1.5px solid transparent;
+}
+.tl-green{background:var(--tl-green-badge);color:var(--tl-green-ink);border-color:var(--tl-green-border)}
+.tl-amber{background:var(--tl-amber-badge);color:var(--tl-amber-ink);border-color:var(--tl-amber-border)}
+.tl-red{background:var(--tl-red-badge);color:var(--tl-red-ink);border-color:var(--tl-red-border)}
+
+/* Footer */
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 28px;border-top:1px solid var(--fine);background:var(--paper);
+}
+.nav-step-btn{
+  min-height:42px;padding:6px 15px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);font-size:.88rem;font-weight:700;color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.nav-step-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.nav-step-btn:disabled{opacity:.4;cursor:not-allowed}
+.nav-step-btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav-step-btn.primary:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-ink)}
+
+/* Drawer */
+.drawer-mask{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.52);display:none;align-items:flex-end}
+.drawer-mask.open{display:flex}
+.drawer{
+  width:100%;max-height:82vh;background:var(--card);border-radius:20px 20px 0 0;
+  padding:16px 18px 26px;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.28);
+}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.drawer-title{font-size:1.02rem;font-weight:800;color:var(--ink)}
+
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr;padding:16px 14px 64px;gap:16px}
+  .sidebar{display:none}
+  .mobile-strip{display:block}
+  .menu-btn{display:inline-flex}
+  .mast-inner{padding:0 14px}
+  .card-head{padding:18px 18px 0}
+  .card-body{padding:18px 18px 22px}
+  .card-foot{padding:14px 18px}
+  .term-grid,.choice-grid,.choice-grid.cols3{grid-template-columns:1fr}
+  .float-back{right:14px;bottom:16px}
+}
+@media(max-width:520px){
+  .brand-sub{display:none}
+  .brand-title{font-size:1rem}
+  .pill-btn{padding:4px 9px;font-size:.78rem}
+  .card-title small{border-left:0;padding-left:0;display:block;width:100%}
+  .prompt-head{flex-direction:column;align-items:stretch}
+  .copy-btn{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="#s01" id="brandHome">
+      <div class="brand-mark">P1</div>
+      <div class="brand-text">
+        <div class="brand-title">Agentic-Player-One</div>
+        <div class="brand-sub">Learn Software Dev by Prompting · Interactive Handbook</div>
+      </div>
+    </a>
+    <div class="mast-actions">
+      <button class="pill-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️ Light</button>
+      <div class="font-ctrl" role="group" aria-label="Font size scale (80% to 150%)">
+        <button class="font-step" id="fontDec" type="button" title="Decrease font (-10%)" aria-label="Decrease font">A-</button>
+        <select class="font-sel" id="fontSel" aria-label="Select font scale">
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+          <option value="100" selected>100%</option>
+          <option value="110">110%</option>
+          <option value="120">120%</option>
+          <option value="130">130%</option>
+          <option value="140">140%</option>
+          <option value="150">150%</option>
+        </select>
+        <button class="font-step" id="fontInc" type="button" title="Increase font (+10%)" aria-label="Increase font">A+</button>
+      </div>
+      <button class="pill-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰ Menu</button>
+    </div>
+  </div>
+  <nav class="mobile-strip" aria-label="Quick step navigation">
+    <div class="strip-track" id="mobileStrip"></div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Handbook navigation">
+    <div class="nav-box">
+      <div class="nav-group-label">7-Step Quest (Prompt Spine)</div>
+      <div id="navSteps"></div>
+      <div class="nav-sep"></div>
+      <div class="nav-group-label">Quick Reference</div>
+      <div id="navQuick"></div>
+    </div>
+    <div class="side-tip">
+      <b>Play to learn:</b> Every highlighted term in a prompt header or body jumps straight to the <b>Glossary</b>. Tap the floating button to jump right back. Use <code>←</code> <code>→</code> keys to flip pages.
+    </div>
+  </aside>
+
+  <main class="stage">
+    <article class="card" id="stageCard" aria-live="polite"></article>
+  </main>
+</div>
+
+<button class="float-back" id="floatBackBtn" type="button">← Back to Prompt</button>
+
+<div class="drawer-mask" id="drawerMask" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title">Jump to Step or Quick Ref</div>
+      <button class="pill-btn" id="drawerClose" type="button">Close</button>
+    </div>
+    <div class="nav-group-label">7-Step Quest</div>
+    <div id="drawerSteps"></div>
+    <div class="nav-sep"></div>
+    <div class="nav-group-label">Quick Reference</div>
+    <div id="drawerQuick"></div>
+  </div>
+</div>
+
+<script>
+const GLOSSARY = [
+  /* Product & Spec */
+  {id:'mvp',cat:'plan',catLabel:'Product & Spec',name:'Minimum Viable Product',en:'MVP',where:'01 Ideate',desc:'The leanest v1 that still completes one core workflow end-to-end.',patterns:['MVP']},
+  {id:'use-case',cat:'plan',catLabel:'Product & Spec',name:'Use Case',en:'Use Case',where:'01 Ideate',desc:'Who does what specific task under what real-world condition.',patterns:['Use Case']},
+  {id:'user-flow',cat:'plan',catLabel:'Product & Spec',name:'User Flow',en:'User Flow',where:'01 Ideate',desc:'The exact step-by-step path a user clicks through from start to finish.',patterns:['User Flow']},
+  {id:'non-goals',cat:'plan',catLabel:'Product & Spec',name:'Non-goals',en:'Non-goals',where:'01 Ideate',desc:'Features explicitly excluded from this round to stop scope creep.',patterns:['Non-goals']},
+  {id:'edge-case',cat:'plan',catLabel:'Product & Spec',name:'Edge Case',en:'Edge Case',where:'01 / 03 / 05',desc:'Unusual or tricky inputs (empty file, bad format, offline, double-click) that break naive code.',patterns:['Edge Cases','Edge Case']},
+  {id:'acceptance',cat:'plan',catLabel:'Product & Spec',name:'Acceptance Criteria',en:'Acceptance Criteria',where:'01 / 03 / 05',desc:'Clickable "Action -> Expected Result" checks that define when work is done.',patterns:['Acceptance Criteria']},
+  {id:'baseline',cat:'plan',catLabel:'Product & Spec',name:'Baseline',en:'Baseline',where:'02 Research',desc:'Your current manual steps, time cost, and failure rate used to judge if building is worth it.',patterns:['Baseline']},
+  {id:'tech-stack',cat:'plan',catLabel:'Product & Spec',name:'Tech Stack',en:'Tech Stack',where:'02 Research',desc:'The programming languages, frameworks, and tools needed to build and run the app.',patterns:['Tech Stack']},
+  {id:'license',cat:'plan',catLabel:'Product & Spec',name:'Open-Source License',en:'License',where:'02 Research',desc:'Legal rules (e.g. MIT, GPL) governing how you may reuse, modify, or distribute open-source code.',patterns:['License']},
+  {id:'trade-off',cat:'plan',catLabel:'Product & Spec',name:'Trade-off',en:'Trade-off',where:'02 Research',desc:'Weighing extra benefits against added dependencies and long-term maintenance.',patterns:['Trade-offs','Trade-off']},
+  {id:'research-md',cat:'plan',catLabel:'Product & Spec',name:'Research Doc',en:'docs/research.md',where:'02 Research',desc:'Saved notes capturing open-source comparisons, PoC findings, and why you chose a path.',patterns:['docs/research.md']},
+  {id:'dependency',cat:'plan',catLabel:'Product & Spec',name:'External Dependency',en:'Dependency',where:'02 Research',desc:'Third-party libraries or packages your project relies on; check maintenance and pricing.',patterns:['Dependencies','Dependency']},
+  {id:'api',cat:'plan',catLabel:'Product & Spec',name:'Application Interface',en:'API',where:'02 / 04',desc:'Standardized interface through which software talks to external services or tools.',patterns:['APIs','API']},
+  {id:'poc',cat:'plan',catLabel:'Product & Spec',name:'Proof of Concept',en:'PoC',where:'02 Research',desc:'A quick 10-minute experiment testing only the single riskiest technical assumption.',patterns:['PoC']},
+  {id:'spec',cat:'plan',catLabel:'Product & Spec',name:'Specification',en:'SPEC.md',where:'03 / 04 / 05',desc:'One-page contract aligning you and the agent—must-read for any fresh chat.',url:'https://github.com/github/spec-kit/blob/main/AGENTS.md',urlText:'spec-kit',patterns:['SPEC.md']},
+  {id:'agents-md',cat:'plan',catLabel:'Product & Spec',name:'Agent Playbook',en:'AGENTS.md',where:'03 / 04',desc:'Standing project rules for AI agents (protected UI, test commands, conventions).',url:'https://github.com/github/spec-kit/blob/main/AGENTS.md',urlText:'AGENTS.md',patterns:['AGENTS.md']},
+  {id:'scope',cat:'plan',catLabel:'Product & Spec',name:'Scope',en:'Scope',where:'03 Spec',desc:'Exact modules allowed to change plus protected UI, copy, and behaviors.',patterns:['Scope']},
+  {id:'schema',cat:'plan',catLabel:'Product & Spec',name:'Data Schema',en:'Data Schema',where:'03 / 05 / 07',desc:'Structure of your tables, fields, and files; changing it requires checking backward compatibility.',patterns:['Data Schema']},
+  {id:'prototype',cat:'plan',catLabel:'Product & Spec',name:'Prototype',en:'Prototype',where:'03 Spec',desc:'Quick visual or text mockup to check layout and flow before writing production code.',patterns:['Prototype']},
+  {id:'context-rot',cat:'plan',catLabel:'Product & Spec',name:'Context Rot',en:'Context Rot',where:'03 Spec',desc:'Gradual forgetting of early rules in long AI chats; prevented by SPEC.md and fresh task chats.',url:'https://github.com/liatrio-labs/spec-driven-workflow',urlText:'spec-driven',patterns:['Context Rot']},
+
+  /* Local Git */
+  {id:'git',cat:'git',catLabel:'Local Git',name:'Version Control',en:'Git',where:'04 Build',desc:'Local history engine that snapshots your code so you can always rewind safely.',url:'https://docs.github.com/en/get-started/using-git/about-git',urlText:'About Git',patterns:['Git']},
+  {id:'repository',cat:'git',catLabel:'Local Git',name:'Repository',en:'Repository',where:'04 / C',desc:'The project container holding all source files, docs, and full Git history.',url:'https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github',urlText:'Add Code',patterns:['Repository']},
+  {id:'readme',cat:'git',catLabel:'Local Git',name:'Project README',en:'README.md',where:'04 / C',desc:'Front-page guide explaining goals, setup, run commands, and tests.',patterns:['README.md']},
+  {id:'main',cat:'git',catLabel:'Local Git',name:'Main Branch',en:'main',where:'04 / 05 / 07',desc:'The stable, shippable baseline branch—keep risky experiments off it.',patterns:['main']},
+  {id:'branch',cat:'git',catLabel:'Local Git',name:'Branch',en:'Branch',where:'04 / 05 / 07',desc:'A parallel workspace forked from main (e.g. feat/export, exp/plus) so mistakes never break main.',url:'https://docs.github.com/en/get-started/using-github/github-flow',urlText:'GitHub Flow',patterns:['Branches','Branch']},
+  {id:'gitignore',cat:'git',catLabel:'Local Git',name:'Ignore Rules',en:'.gitignore',where:'04 / D',desc:'Rule file that blocks dependencies, caches, live databases, and .env secrets from Git.',url:'https://git-scm.com/docs/gitignore',urlText:'gitignore docs',patterns:['.gitignore']},
+  {id:'lockfile',cat:'git',catLabel:'Local Git',name:'Dependency Lockfile',en:'Lockfile',where:'04 / 06 / A',desc:'Pins exact package versions (e.g. package-lock.json) so another PC installs the exact same setup.',url:'https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/',urlText:'npm lockfile',patterns:['Lockfiles','Lockfile']},
+  {id:'stage',cat:'git',catLabel:'Local Git',name:'Staging Area',en:'Stage',where:'04 / A',desc:'The checklist of files you explicitly pick to bundle into the next Commit.',patterns:['Stage']},
+  {id:'commit',cat:'git',catLabel:'Local Git',name:'Commit & Hash',en:'Commit / Commit Hash',where:'04 / 05 / A',desc:'A local save point with a unique ID (Hash) used to verify uploads or roll back.',url:'https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'Pushing',patterns:['Commit Hash','Commit']},
+  {id:'push',cat:'git',catLabel:'Local Git',name:'Push',en:'Push',where:'04 / 05 / A',desc:'Uploads your local commits on a chosen branch to GitHub.',url:'https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'Pushing',patterns:['Push']},
+  {id:'file-states',cat:'git',catLabel:'Local Git',name:'Git File States',en:'Tracked / Ignored',where:'A Save',desc:'Managed by Git vs blocked by .gitignore (note: ignored folders may hold your only live database).',patterns:['Tracked / Ignored']},
+  {id:'diff',cat:'git',catLabel:'Local Git',name:'Diff',en:'Diff',where:'04 / 05 / 07',desc:'Line-by-line red/green view showing exact additions and deletions.',patterns:['git diff','Diff']},
+  {id:'squash-merge',cat:'git',catLabel:'Local Git',name:'Squash Merge',en:'Squash Merge',where:'05 Review',desc:'Combines many noisy branch commits into one clean commit on main when merging a PR.',patterns:['Squash Merge']},
+  {id:'merge',cat:'git',catLabel:'Local Git',name:'Merge',en:'Merge',where:'05 / 07',desc:'Integrates approved branch changes into the target branch (typically main).',patterns:['Merge']},
+  {id:'delete-branch',cat:'git',catLabel:'Local Git',name:'Delete Branch',en:'Delete Branch',where:'05 / 07',desc:'Removes a temporary feature or abandoned branch to keep the repo tidy.',patterns:['Delete Branch']},
+  {id:'merge-conflict',cat:'git',catLabel:'Local Git',name:'Merge Conflict',en:'Merge Conflict',where:'07 / B',desc:'Occurs when two branches or PCs edit the same lines; inspect and resolve without blind overwrites.',patterns:['Merge Conflicts','Merge Conflict']},
+  {id:'revert',cat:'git',catLabel:'Local Git',name:'Revert Commit',en:'git revert',where:'A / 07',desc:'Creates a new inverse commit that safely cancels a bad commit while preserving history.',url:'https://git-scm.com/docs/git-revert',urlText:'git-revert',patterns:['git revert']},
+  {id:'clone',cat:'git',catLabel:'Local Git',name:'Clone',en:'Clone',where:'B Switch PCs',desc:'Downloads a full repo plus Git history to a new PC (unlike Download ZIP).',url:'https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository',urlText:'Syncing',patterns:['Clone']},
+  {id:'fetch-pull',cat:'git',catLabel:'Local Git',name:'Fetch & Pull',en:'Fetch / Pull',where:'B Switch PCs',desc:'Fetch checks remote changes safely without touching local files; Pull fetches and merges them.',url:'https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository',urlText:'Syncing',patterns:['Fetch','Pull']},
+  {id:'stash',cat:'git',catLabel:'Local Git',name:'Stash',en:'Stash',where:'B / D',desc:'Temporarily shelves unfinished edits locally—normal Push does NOT upload Stashes.',patterns:['Stashes','Stash']},
+  {id:'worktree',cat:'git',catLabel:'Local Git',name:'Git Worktree',en:'Git Worktree',where:'07 Iterate',desc:'Checks out a second branch into a sibling folder so main and experimental versions run side-by-side.',patterns:['Git Worktree']},
+  {id:'cherry-pick',cat:'git',catLabel:'Local Git',name:'Cherry-pick',en:'Cherry-pick',where:'07 Iterate',desc:'Copies one specific bug-fix commit from main into an independent edition branch without mixing other changes.',patterns:['Cherry-pick']},
+
+  /* GitHub & Shipping */
+  {id:'pr',cat:'gh',catLabel:'GitHub & Shipping',name:'Pull Request',en:'Pull Request (PR)',where:'05 / 07 / C',desc:'A formal review request that bundles branch diffs, automated checks, and discussion before merging.',url:'https://docs.github.com/en/get-started/using-github/github-flow',urlText:'GitHub Flow',patterns:['Pull Request (PR)','Pull Request','PRs','PR']},
+  {id:'issues',cat:'gh',catLabel:'GitHub & Shipping',name:'GitHub Issues',en:'GitHub Issues',where:'07 / C',desc:'Cloud tracker for bugs and feature ideas, organized with bug / enhancement labels.',url:'https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues',urlText:'About Issues',patterns:['GitHub Issues','GitHub Issue','Issues','Issue']},
+  {id:'closes',cat:'gh',catLabel:'GitHub & Shipping',name:'Auto-Close Keyword',en:'Closes #',where:'05 / 07',desc:'Adding "Closes #12" in a PR automatically closes Issue #12 when merged.',url:'https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue',urlText:'Link PR',patterns:['Closes #']},
+  {id:'actions',cat:'gh',catLabel:'GitHub & Shipping',name:'Checks & Actions',en:'Checks / Actions',where:'05 / 06 / C',desc:'Automated GitHub test, build, or deploy scripts; always inspect before merging or tagging.',url:'https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows',urlText:'Triggers',patterns:['GitHub Actions','Checks / Actions','.github/workflows/','Checks','Actions']},
+  {id:'semver',cat:'gh',catLabel:'GitHub & Shipping',name:'Semantic Versioning',en:'SemVer',where:'06 Ship',desc:'vMajor.Minor.Patch: breaking change bumps Major, compatible feature bumps Minor, bug fix bumps Patch.',patterns:['SemVer']},
+  {id:'build',cat:'gh',catLabel:'GitHub & Shipping',name:'Build Artifact',en:'Build / Artifact',where:'06 Ship',desc:'Compiled installer, executable, or bundled output generated from source code.',patterns:['Build / Artifact']},
+  {id:'changelog',cat:'gh',catLabel:'GitHub & Shipping',name:'Changelog',en:'Changelog',where:'06 Ship',desc:'User-facing list of what was added, fixed, or changed in a release.',patterns:['Changelog']},
+  {id:'tag',cat:'gh',catLabel:'GitHub & Shipping',name:'Version Tag',en:'Tag',where:'06 / 07',desc:'Permanently pins a version name (e.g. v1.0.0) to a specific commit; never move old tags.',url:'https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository',urlText:'Tags',patterns:['Tags','Tag']},
+  {id:'prerelease',cat:'gh',catLabel:'GitHub & Shipping',name:'Pre-release',en:'Pre-release',where:'07 Iterate',desc:'Release flag marking an experimental or derivative edition separate from main stable releases.',url:'https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases',urlText:'Releases',patterns:['Pre-release']},
+  {id:'release',cat:'gh',catLabel:'GitHub & Shipping',name:'GitHub Release',en:'Release',where:'06 / 07 / C',desc:'Public or private download page tied to a Tag, with Changelog and binary attachments.',url:'https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases',urlText:'Releases',patterns:['GitHub Release','Release']},
+  {id:'deploy',cat:'gh',catLabel:'GitHub & Shipping',name:'Deploy',en:'Deploy',where:'06 Ship',desc:'Installs a verified release onto a live server or hosted environment.',patterns:['Deploy']},
+  {id:'staging',cat:'gh',catLabel:'GitHub & Shipping',name:'Staging Environment',en:'Staging',where:'06 Ship',desc:'Pre-launch mirror of production used to catch config or migration bugs safely.',patterns:['Staging']},
+  {id:'production',cat:'gh',catLabel:'GitHub & Shipping',name:'Production Environment',en:'Production',where:'06 Ship',desc:'The live environment real users rely on—always require backup and rollback plans.',patterns:['Production']},
+  {id:'migration',cat:'gh',catLabel:'GitHub & Shipping',name:'Database Migration',en:'Migration',where:'06 Ship',desc:'Schema update applied to a database during upgrades; always rehearse on a copy first.',patterns:['Migration']},
+  {id:'rollback',cat:'gh',catLabel:'GitHub & Shipping',name:'Rollback',en:'Rollback',where:'06 / A',desc:'Fast fallback to the previous working version if a deployment or commit breaks.',patterns:['Rollback']},
+
+  /* Testing, Debugging & Data */
+  {id:'mock',cat:'qa',catLabel:'Testing & Data',name:'Mock Data',en:'Mock',where:'04 Build',desc:'Simulated inputs or fake API responses used in tests so real accounts and data stay untouched.',patterns:['Mock']},
+  {id:'dry-run',cat:'qa',catLabel:'Testing & Data',name:'Dry Run',en:'Dry Run',where:'04 Build',desc:'Simulates what a script would do and logs it without actually writing or deleting files.',patterns:['Dry Run']},
+  {id:'unit-test',cat:'qa',catLabel:'Testing & Data',name:'Unit Test',en:'Unit Test',where:'04 Build',desc:'Fast automated check verifying a single function or small module behaves as expected.',patterns:['Unit Tests','Unit Test']},
+  {id:'e2e-test',cat:'qa',catLabel:'Testing & Data',name:'End-to-End Test',en:'E2E Test',where:'05 Review',desc:'Automated test clicking through an entire user journey from start to finish.',patterns:['E2E Tests','E2E Test']},
+  {id:'smoke-test',cat:'qa',catLabel:'Testing & Data',name:'Smoke Test',en:'Smoke Test',where:'06 Ship',desc:'Quick post-deploy sanity check on the 2–3 most vital flows to confirm nothing is dead on arrival.',patterns:['Smoke Test']},
+  {id:'lint',cat:'qa',catLabel:'Testing & Data',name:'Linter',en:'Lint',where:'04 Build',desc:'Automated static checker catching syntax mistakes, style drift, and obvious bugs.',patterns:['Lint']},
+  {id:'self-review',cat:'qa',catLabel:'Testing & Data',name:'Self-Review',en:'Self-Review',where:'04 Build',desc:'Builder agent verifies its own diff and test logs against SPEC.md before handing off.',patterns:['Self-Review']},
+  {id:'code-review',cat:'qa',catLabel:'Testing & Data',name:'Code Review',en:'Code Review',where:'05 / 07',desc:'Fresh independent agent inspects the diff read-only to catch blind spots and risks.',patterns:['Code Review']},
+  {id:'security',cat:'qa',catLabel:'Testing & Data',name:'Security Audit',en:'Security',where:'05 Review',desc:'Checks for leaked keys, auth bypasses, path traversal, or unsanitized inputs.',patterns:['Security']},
+  {id:'refactor',cat:'qa',catLabel:'Testing & Data',name:'Safe Refactor',en:'Refactor',where:'04 Build',desc:'Cleans up messy internal code structure without changing any external behavior.',patterns:['Refactor','refactor:']},
+  {id:'regression',cat:'qa',catLabel:'Testing & Data',name:'Regression Test',en:'Regression Test',where:'04 / 05 / 07',desc:'Re-tests existing core flows after changes so fixing bug B never breaks feature A.',patterns:['Regression Tests','Regression Test']},
+  {id:'stack-trace',cat:'qa',catLabel:'Testing & Data',name:'Log & Stack Trace',en:'Log / Stack Trace',where:'07 Iterate',desc:'Exact error output printed by the terminal/console—far more accurate for debugging than paraphrasing.',patterns:['Log / Stack Trace']},
+  {id:'minimal-repro',cat:'qa',catLabel:'Testing & Data',name:'Minimal Repro',en:'Minimal Repro',where:'07 Iterate',desc:'Shortest reliable steps that trigger a bug every time.',patterns:['Minimal Repro']},
+  {id:'reason-first',cat:'qa',catLabel:'Testing & Data',name:'Root Cause / Reason First',en:'Reason First',where:'07 Iterate',desc:'Diagnose root cause from logs and confirm a plan before touching a single line of code.',url:'https://github.com/tweag/agentic-coding-handbook/blob/main/WORKFLOW_DEBUG.md',urlText:'Debug guide',patterns:['Reason First','Root Causes','Root Cause']},
+  {id:'hotfix',cat:'qa',catLabel:'Testing & Data',name:'Hotfix',en:'Hotfix',where:'07 Iterate',desc:'Minimal emergency patch shipped rapidly to stop a severe live outage.',patterns:['Hotfix']},
+  {id:'side-effect',cat:'qa',catLabel:'Testing & Data',name:'Side Effect',en:'Side Effect',where:'07 Iterate',desc:'Unintended ripple impact where editing one module breaks another.',patterns:['Side Effects','Side Effect']},
+  {id:'env-example',cat:'qa',catLabel:'Testing & Data',name:'Env Template',en:'.env.example',where:'04 / A / B',desc:'Secret-free template listing required env variable names so another PC knows what to fill.',patterns:['.env.example']},
+  {id:'env-file',cat:'qa',catLabel:'Testing & Data',name:'Local Secrets File',en:'.env',where:'03 / 04 / A / B / D',desc:'Local Red-light file storing real API keys and passwords—NEVER upload to GitHub.',patterns:['.env']},
+  {id:'sqlite-wal',cat:'qa',catLabel:'Testing & Data',name:'SQLite WAL Files',en:'SQLite WAL',where:'D Cleanup',desc:'Sidecar write-ahead log files (-wal/-shm); never delete by hand—use official backup.',url:'https://www.sqlite.org/backup.html',urlText:'SQLite Backup',patterns:['SQLite WAL']},
+  {id:'backup',cat:'qa',catLabel:'Testing & Data',name:'Backup & Restore',en:'Backup',where:'D Cleanup',desc:'Exporting an independent copy of Red-light data and verifying it actually restores.',patterns:['Backup']}
+];
+
+const GLOSSARY_MAP = {};
+GLOSSARY.forEach(g => { GLOSSARY_MAP[g.id] = g; });
+
+const TERM_TOKENS = [];
+GLOSSARY.forEach(g => { (g.patterns || []).forEach(pat => TERM_TOKENS.push({ pat, id: g.id })); });
+TERM_TOKENS.sort((a,b) => b.pat.length - a.pat.length);
+
+function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function isAsciiWord(ch){ return /[A-Za-z0-9_]/.test(ch); }
+
+const MATCH_ITEMS = TERM_TOKENS.map(t => {
+  const pre = isAsciiWord(t.pat[0]) ? '(?<![A-Za-z0-9_.-])' : '';
+  const post = isAsciiWord(t.pat[t.pat.length - 1]) ? '(?![A-Za-z0-9_])' : '';
+  return { id: t.id, pat: t.pat, src: pre + escRe(t.pat) + post };
+});
+const COMBINED_RE = new RegExp(MATCH_ITEMS.map(m => '(' + m.src + ')').join('|'), 'g');
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function analyzePrompt(text, pkey){
+  const seen = new Set();
+  const orderedIds = [];
+  let html = '';
+  let lastIdx = 0;
+  COMBINED_RE.lastIndex = 0;
+  let m;
+  while ((m = COMBINED_RE.exec(text)) !== null) {
+    let matchedItem = null;
+    for (let i = 0; i < MATCH_ITEMS.length; i++) {
+      if (m[i + 1] !== undefined) { matchedItem = MATCH_ITEMS[i]; break; }
+    }
+    if (!matchedItem) continue;
+    html += esc(text.slice(lastIdx, m.index));
+    const g = GLOSSARY_MAP[matchedItem.id];
+    if (!seen.has(g.id)) { seen.add(g.id); orderedIds.push(g.id); }
+    html += `<button type="button" class="inline-term" data-term="${esc(g.id)}" data-pkey="${esc(pkey)}" title="View definition: ${esc(g.name)}${g.en && g.en.toLowerCase()!==g.name.toLowerCase() ? ' ('+esc(g.en)+')' : ''}">${esc(m[0])}</button>`;
+    lastIdx = m.index + m[0].length;
+  }
+  html += esc(text.slice(lastIdx));
+  return { html, termIds: orderedIds };
+}
+
+const DOCS = [
+  {
+    id:'s01', group:'step', ord:'01', short:'Ideate', sub:'Goal & MVP',
+    kicker:'7-Step Quest · Step 01',
+    title:'Ideate', subtitle:'Define Pain Point & First MVP Boundary',
+    lead:'State your current workflow, the biggest bottleneck, and expected win. Pick one end-to-end core flow for v1 and cut nice-to-haves.',
+    contentHtml:`
+      <div class="prose"><p>Don't touch code yet. Locking down what problem you're solving—and what you will NOT build—prevents runaway scope later.</p></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Role</th><th>Core Responsibility</th></tr></thead>
+        <tbody>
+          <tr><th>You (Project Owner)</th><td>Define pain point & MVP boundary, make trade-off calls, test and accept results.</td></tr>
+          <tr><th>Agent (Builder & Reviewer)</th><td>Research options, write code & tests, cross-review diffs, manage Git & receipts.</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'01-1 · Define Pain Point, User Flow & First MVP Boundary',
+        when:'You have an idea and haven\'t sized v1 yet',
+        target:'Planning chat (web or local AI)',
+        text:`Right now I use [current workflow] to accomplish [specific task], and the most painful step is [bottleneck].
+Before writing any code, help me pinpoint the real problem and give me:
+1. A one-sentence project goal;
+2. The core Use Case and minimal User Flow for v1 MVP (one single path working end-to-end);
+3. Explicit Non-goals we will NOT build in this round.
+List every assumption you made for me. Do not write code or create a repository yet.`
+      },
+      {
+        name:'01-2 · Map Failure Modes & Edge Cases',
+        when:'Core flow is set; prevent missing error handling later',
+        target:'Same planning chat (right after 01-1)',
+        text:`For the MVP flow we just locked in, help me cover "what if something goes wrong":
+1. List 3–5 common Edge Cases (empty files, bad formats, network drops, double-clicks);
+2. Define what clear message the user should see in each case without ever corrupting existing data;
+3. Turn these into 3 clickable Acceptance Criteria I can verify by hand.
+Do not write code yet.`
+      }
+    ],
+    terms:['mvp','use-case','user-flow','non-goals','edge-case','acceptance'],
+    notes:[
+      {type:'gate',title:'Exit Gate',text:'You can state in one sentence which step gets faster, and you have a Non-goals list.'},
+      {type:'warn',title:'No Repo During Exploration',text:'Keep early brainstorming in chat—don\'t create a GitHub repo until you commit to building.'}
+    ]
+  },
+  {
+    id:'s02', group:'step', ord:'02', short:'Research', sub:'Pick Best Path',
+    kicker:'7-Step Quest · Step 02',
+    title:'Research', subtitle:'Scout Open-Source First, Then Decide to Build',
+    lead:'Compare off-the-shelf, open-source customization, and building from scratch on the same real task—including setup, license, and maintenance.',
+    contentHtml:`<div class="prose"><p>If an existing tool already solves the problem, stop here. Before building from scratch, run a 10-minute PoC on the single biggest technical unknown.</p></div>`,
+    prompts:[
+      {
+        name:'02-1 · Scout Open-Source Alternatives & Write Research Summary',
+        when:'Before building, verify whether a ready-made solution already exists',
+        target:'Web-enabled planning chat (after 01)',
+        text:`Search official docs, existing apps, and GitHub open-source repos for [project goal], with source links.
+Using [my device & current workflow] as the Baseline, compare "Use off-the-shelf / Adapt open-source / Build from scratch":
+1. Compare recommendation rationale, Tech Stack, open-source License, long-term maintenance Trade-offs, and conditions to abandon building;
+2. Clearly separate documented claims, hands-on test results, and speculation;
+3. Summarize concisely so we can save it to docs/research.md. Do not write app code yet.`
+      },
+      {
+        name:'02-2 · Audit API/Dependency Risks & Run a 10-Minute PoC',
+        when:'You picked a path and want to check maintenance, API limits, or the riskiest hurdle',
+        target:'Same planning chat (after 02-1)',
+        text:`For our chosen [approach], check 3 practical risks:
+1. Are key external Dependencies actively maintained, and do any third-party APIs have rate limits, fees, or privacy constraints?
+2. How many steps does it take to reinstall the runtime environment on a second PC?
+3. Design and run a 10-minute PoC targeting ONLY our biggest technical unknown, and report the verified result.`
+      }
+    ],
+    terms:['baseline','tech-stack','license','trade-off','dependency','api','poc','research-md'],
+    notes:[
+      {type:'gate',title:'Exit Gate',text:'Selection rationale and rejected options are saved in docs/research.md (or README.md).'},
+      {type:'info',title:'Pro Tip: Dual-Agent Bake-Off',text:'When torn between two designs, ask two separate agents to propose solutions and test both on the same sample.'}
+    ]
+  },
+  {
+    id:'s03', group:'step', ord:'03', short:'Spec', sub:'Write Contract',
+    kicker:'7-Step Quest · Step 03',
+    title:'Spec', subtitle:'Lock Down SPEC.md, AGENTS.md & Task List',
+    lead:'Write scope, data schema, protected behaviors, clickable checks, and an ordered task list into a 1-page contract before coding.',
+    contentHtml:`<div class="prose"><p>Write every acceptance check as "Action → Expected Result" (e.g. "Filter 3 rows and click Export → CSV has exactly 3 rows and existing alert text is unchanged").</p></div>`,
+    prompts:[
+      {
+        name:'03-1 · Generate 1-Page SPEC.md, AGENTS.md & Ordered Task List',
+        when:'Approach is approved, right before writing line 1 of code',
+        target:'Same planning chat (after 02)',
+        text:`Turn our agreed decisions into a 1-page SPEC.md plus a concise AGENTS.md (standing rules for AI agents), covering:
+1. Goal, allowed Scope, and strictly protected items (UI, copy, existing behaviors);
+2. Runtime environment, Data Schema, local storage paths, and what .gitignore must block (including .env secrets);
+3. At least one clickable "Action -> Expected Result" Acceptance Criteria each for happy path, Edge Cases, and regression protection;
+4. Break the build into 3–5 ordered, independently testable tasks (Task 1 / Task 2 / ...) so I can hand them off one by one.
+Flag any open questions. Do not write code yet.`
+      },
+      {
+        name:'03-2 · Red-Team the Spec Before Coding (Prevent Context Rot)',
+        when:'Final gate after SPEC.md is drafted',
+        target:'Same chat or fresh chat (paste SPEC.md)',
+        text:`Act as a skeptical reviewer and audit this SPEC.md against my original goal (if there is a UI, sketch a quick text Prototype first):
+1. List what aligns, what you assumed silently, any contradictions, and missing edge cases;
+2. Check if anything sneaks outside Scope or accidentally alters existing behavior;
+3. Highlight critical rules that must stay in the doc to prevent Context Rot in long chats.
+Escalate only choices that impact cost, data safety, or user experience. Wait for my sign-off.`
+      }
+    ],
+    terms:['spec','agents-md','scope','schema','prototype','context-rot'],
+    notes:[
+      {type:'gate',title:'Exit Gate',text:'A brand-new agent reading only SPEC.md can accurately repeat what to build, what to protect, and how to test.'},
+      {type:'warn',title:'One Task, One Clean Chat',text:'Start a fresh chat for each independent task to prevent Context Rot.'}
+    ]
+  },
+  {
+    id:'s04', group:'step', ord:'04', short:'Build', sub:'Init, Code & Test',
+    kicker:'7-Step Quest · Step 04',
+    title:'Build', subtitle:'Env Check, Repo Init, Small Steps & Safe Refactor',
+    lead:'Check local tools first, build one Task at a time with Mock data and Unit Tests, require Self-Review before handoff, and refactor safely.',
+    contentHtml:`
+      <div class="prose"><p>Use clear commit prefixes: <code>docs:</code>, <code>feat:</code>, <code>fix:</code>, <code>refactor:</code>, <code>chore:</code>.</p></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Top-Level File</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><th>README.md</th><td>Goal, setup, run & test commands.</td></tr>
+          <tr><th>.gitignore</th><td>Blocks dependencies, caches, live DBs, and .env secrets.</td></tr>
+          <tr><th>SPEC.md</th><td>Workflow, protected items, acceptance checks, and Task list.</td></tr>
+          <tr><th>AGENTS.md</th><td>Standing engineering rules for every new agent session.</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'04-0 · Pre-Flight Local Environment & GitHub Connectivity Check',
+        when:'First step after switching to your local coding agent (Cursor, Claude Code, etc.)',
+        target:'Local coding agent (fresh chat with terminal access)',
+        text:`I'm ready to start building locally in [target folder path, e.g. D:\\Projects\\my-app] and sync to my GitHub account [username].
+Before initializing anything or writing code, run an environment check:
+1. Verify whether Git, the required runtime from SPEC.md, and GitHub authentication (CLI / SSH / Token) are installed and working;
+2. If anything is missing or not logged in, give me the simplest step-by-step setup instructions;
+3. Confirm the target folder is empty so we don't overwrite an existing project.
+Report back once everything passes. Do not init or code yet.`
+      },
+      {
+        name:'04-1 · Initialize Repo, .gitignore & First Push',
+        when:'Right after 04-0 passes',
+        target:'Local coding agent (same chat)',
+        text:`Verify [project folder] and [GitHub account/repo name]. Initialize Git and create a private Repository only if brand new; if a repo already exists, verify ownership and history first.
+Write README.md, SPEC.md, and AGENTS.md; configure .gitignore (blocking dependencies, caches, real user data, and .env secrets); create a secret-free .env.example; keep the dependency Lockfile tracked.
+Commit only the verified setup files with "docs: initialize project research and spec" and Push to main. Return the repo URL, visibility, and file list. Do not release or deploy.`
+      },
+      {
+        name:'04-2 · Build One Task at a Time (Branch Rule, Mock & Unit Tests)',
+        when:'Implementing each Task from SPEC.md',
+        target:'Local coding agent (fresh chat per independent Task)',
+        text:`Check the current Branch and any unsaved local changes, then read README.md, SPEC.md, and AGENTS.md.
+[Branch rule: If building v1 MVP from scratch, stay on main; if adding a feature or big change to a working version, create a new Branch from main (e.g. feat/task-name) first.]
+In this round, implement ONLY [Task # from SPEC.md, e.g. Task 1]. Do not touch unrelated modules.
+1. For external APIs or destructive writes, validate with Mock data or Dry Run mode first so real data stays safe;
+2. Add and pass Unit Tests for the core logic;
+Give me local run instructions, manual test steps, automated test output, and unverified items. Do not Commit or Push yet.`
+      },
+      {
+        name:'04-3 · Builder Self-Review Checklist Before Handoff',
+        when:'Builder says "done", before you test or open a PR',
+        target:'Same local coding agent',
+        text:`Before handing this to me, run a full Self-Review:
+1. Check every item in SPEC.md Acceptance Criteria and mark each as "tested & passed / code-inspected only / not yet verified";
+2. Run Lint and the entire test suite and paste the actual output (never claim "passed" without running);
+3. Inspect the Diff and changed file list to ensure no unintended copy edits, no leftover debug logs, and no caches or .env files in Stage.
+Once clean, make one local Commit and return the 7-character Commit Hash.`
+      },
+      {
+        name:'04-4 · Safe Refactor (Clean Structure Without Changing Behavior)',
+        when:'Code feels messy after several rounds and changes start causing regressions',
+        target:'Local coding agent (fresh chat)',
+        text:`Perform a safe Refactor on [target module/files] to improve clarity and remove duplication:
+1. Strictly preserve all external behavior, APIs, and UI text—internal structure only;
+2. Run existing Regression Tests before refactoring to confirm a green baseline;
+3. Re-run all tests afterward, summarize what changed via Diff, and make one standalone local Commit prefixed with refactor:.`
+      }
+    ],
+    terms:['git','repository','main','branch','gitignore','lockfile','mock','dry-run','unit-test','lint','self-review','refactor'],
+    notes:[
+      {type:'warn',title:'Restart Noisy Chats Immediately',text:'If the agent starts looping or forgetting rules, open a fresh chat and point it to SPEC.md + latest commit.'},
+      {type:'warn',title:'.gitignore Rule',text:'Ignoring a file does not erase secrets already committed earlier—clean history and rotate leaked keys immediately.'}
+    ]
+  },
+  {
+    id:'s05', group:'step', ord:'05', short:'Review', sub:'Multi-Agent QA',
+    kicker:'7-Step Quest · Step 05',
+    title:'Review', subtitle:'Multi-Agent Cross-Review, Test Agent & Merge',
+    lead:'Catch bugs before you even click the app. Run an independent read-only review agent and a test agent on the PR, fix blockers, then authorize Merge.',
+    contentHtml:`
+      <div class="prose"><p>The agent that wrote the code has blind spots. Splitting build, review, and test across fresh agent chats catches most edge-case and security issues automatically.</p></div>
+      <div class="widget" id="branchWidget">
+        <div class="widget-title">Quick Check: Should This Change Use a Branch & PR?</div>
+        <div class="widget-sub">Pick your scenario:</div>
+        <div class="choice-grid">
+          <button class="choice-btn active" type="button" data-b="mvp">Building v1 MVP from 0 to 1</button>
+          <button class="choice-btn" type="button" data-b="tiny">Docs, typo, or 3-line tweak</button>
+          <button class="choice-btn" type="button" data-b="feat">Adding a feature/refactor to working v1</button>
+          <button class="choice-btn" type="button" data-b="exp">Risky side feature on a mature release</button>
+        </div>
+        <div class="advice-box" id="branchAdvice"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'05-1 · Push Branch & Open Structured Pull Request (No Merge Yet)',
+        when:'Feature branch passes self-review (skip if v1 MVP was built directly on main)',
+        target:'Local coding agent',
+        text:`Push the current feature Branch to GitHub and open a Pull Request (PR) targeting main.
+Write the PR description in plain English:
+1. Goal and list of modified files;
+2. Tested scenarios, automated test output, and unverified items;
+3. Any Data Schema, dependency, or config changes;
+4. If linked to an issue, include Closes #[Issue number].
+Return the PR URL and latest 7-char Commit Hash. Do not merge.`
+      },
+      {
+        name:'05-2 · Multi-Agent Cross-Review (Independent Read-Only Audit)',
+        when:'Right after PR opens (or after v1 MVP self-review)',
+        target:'Fresh independent Agent chat (read-only; if using web AI, paste git diff)',
+        text:`Act as a strict Code Review auditor. Read-only—do NOT edit any code.
+Read [PR link / git diff against main] alongside SPEC.md and note the latest Commit Hash. Hunt for blind spots the builder missed:
+1. Logic bugs, Edge Case crashes, race conditions, or data-overwrite risks;
+2. Security issues: hardcoded secrets, broken auth, path traversal, unsanitized input;
+3. Missing SPEC requirements, out-of-scope edits, or broken existing UI/behavior.
+Group findings into [Blocker (must fix) / Suggestion (optional) / Question], with exact file paths, line numbers, and repro steps.`
+      },
+      {
+        name:'05-3 · Independent Test Agent (Edge Cases, Regression & E2E Only)',
+        when:'Stress-test tricky inputs automatically before you test by hand',
+        target:'Fresh Test Agent chat (with local terminal access)',
+        text:`Act as an independent QA engineer. Do NOT modify application source code—write and run automated tests for this PR only:
+1. Cover the happy path (including key E2E Tests), Edge Cases (empty, oversized, malformed, duplicate triggers), and error recovery;
+2. Add Regression Tests for existing features adjacent to these changes;
+3. Run the full suite and paste real pass/fail logs alongside GitHub Checks / Actions. If you find a bug, report minimal repro steps and failing assertions without editing app code to hide it.`
+      },
+      {
+        name:'05-4 · Hand Review Blockers Back to Builder to Fix (No Merge Yet)',
+        when:'05-2 or 05-3 surfaced blockers',
+        target:'Original local coding agent',
+        text:`The independent review and test agents flagged these issues on the current branch—fix them one by one:
+[Paste Blocker list from 05-2 / 05-3 or your manual feedback]
+Rules:
+1. Fix only the listed items; do not touch unrelated modules;
+2. Re-run all unit and Regression Tests, push to the feature branch, and confirm GitHub Checks are green;
+3. Reply with a summary of each fix and the new 7-char Commit Hash. Do not merge the PR yet.`
+      },
+      {
+        name:'05-5 · Authorize Merge & Delete Temporary Branch After Acceptance',
+        when:'You verified the latest Commit Hash and tested it yourself',
+        target:'Local coding agent',
+        text:`I have accepted [PR URL] at [7-char Commit Hash from previous receipt, or write "latest commit"].
+Confirm:
+1. The remote PR head still matches that commit and all GitHub Checks are green;
+2. Merging will NOT auto-trigger a production release or deploy (stop and tell me if it will).
+If clear, Merge into main (use Squash Merge if commits are noisy), Delete Branch for the temporary feature branch, and return the main commit URL.`
+      }
+    ],
+    terms:['pr','diff','code-review','security','e2e-test','regression','merge','squash-merge'],
+    notes:[
+      {type:'warn',title:'Push ≠ Merge',text:'Keep saving and merging separate—never let an agent merge without your sign-off on the exact Commit Hash.'},
+      {type:'gate',title:'Multi-Agent Rule',text:'Separate chats for building vs reviewing dramatically outperforms asking one agent to grade its own homework.'}
+    ]
+  },
+  {
+    id:'s06', group:'step', ord:'06', short:'Ship', sub:'Release & Deploy',
+    kicker:'7-Step Quest · Step 06',
+    title:'Ship', subtitle:'Separate Tag, Release & Deploy Approvals',
+    lead:'Cut a Release once stable progress adds up. Approve Tag, Release, and Deploy as separate steps to avoid accidental live pushes.',
+    contentHtml:`
+      <div class="prose"><p>Use Semantic Versioning (<code>vMajor.Minor.Patch</code>). Always check <code>.github/workflows/</code> for auto-deploy triggers before tagging.</p></div>
+      <div class="widget" id="semverWidget">
+        <div class="widget-title">SemVer Version Calculator</div>
+        <div class="widget-sub">Click the type of change to see how the version increments:</div>
+        <div class="semver-row">
+          <div class="semver-badge" id="svNum">v1.0.0</div>
+          <div class="btn-row">
+            <button class="mini-btn" type="button" data-sv="patch">+ Bug Fix (Patch)</button>
+            <button class="mini-btn" type="button" data-sv="minor">+ New Feature (Minor)</button>
+            <button class="mini-btn" type="button" data-sv="major">+ Breaking Change (Major)</button>
+            <button class="mini-btn" type="button" data-sv="reset">Reset v1.0.0</button>
+          </div>
+        </div>
+        <div class="advice-box" id="svNote">Starting at first stable release v1.0.0 (use v0.x.y during early polish).</div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'06-1 · Pre-Flight Check, Build Artifact, Tag & Create Release',
+        when:'main is stable and ready to package/snapshot',
+        target:'Local coding agent',
+        text:`The commit [7-char Commit Hash, or "latest commit"] on main is verified stable. Run pre-release checks and create the Release:
+1. Inspect .github/workflows/ to see if pushing a Tag or Release triggers GitHub Actions auto-deploy; if so, stop and tell me first;
+2. Remove leftover debug code, verify version numbers per SemVer and dependency Lockfiles, and verify the local Build / Artifact;
+3. Write a concise user-facing Changelog covering everything since the last release;
+4. Create Tag [v1.0.0] and publish a GitHub Release (attach verified installers/binaries if applicable).
+Return the Release URL. Do not deploy.`
+      },
+      {
+        name:'06-2 · Authorize Deployment (Staging → Production, Migration & Smoke Test)',
+        when:'Web apps / cloud servers ONLY (for local scripts or desktop tools, stop at 06-1 and skip)',
+        target:'Local coding agent',
+        text:`Deploy [version tag] to the target environment (verify on Staging first if available, then Production):
+1. Back up live data and config first; if a database Migration is involved, rehearse upgrade and Rollback on a copy—stop if recovery isn't verified;
+2. Preserve existing ports, TLS certs, and neighboring services;
+3. After deploy, verify the running version, execute a Smoke Test on core flows, and report real results.`
+      }
+    ],
+    terms:['semver','tag','release','build','changelog','deploy','staging','production','migration','rollback','smoke-test','actions'],
+    notes:[
+      {type:'warn',title:'Check Auto-Deploy First',text:'Always inspect .github/workflows/ before merging or tagging so you don\'t ship unverified code.'},
+      {type:'warn',title:'Rehearse DB Migrations',text:'Rolling back code does not undo database schema changes—test migrations on a copy first.'}
+    ]
+  },
+  {
+    id:'s07', group:'step', ord:'07', short:'Iterate', sub:'Debug & Exp Branch',
+    kicker:'7-Step Quest · Step 07',
+    title:'Iterate', subtitle:'Reason-First Triage, Regression Fixes & Experimental Branches',
+    lead:'Debug with stack traces, lock every fix with a Red → Green regression test + independent patch review, and isolate risky side features on an experimental branch.',
+    contentHtml:`
+      <div class="prose">
+        <div class="sub-h">1. Regression-Proof Debugging Loop</div>
+        <p>Log issues lightly in GitHub Issues (<code>bug</code>/<code>enhancement</code>). Never blind-edit: paste stack trace → diagnose root cause → write a failing regression test first → fix → independent patch review.</p>
+        <div class="sub-h">2. Isolated Experimental Branch From a Mature Release</div>
+        <p>Fork <code>exp/feature</code> off a published Tag (e.g. <code>v1.0.0</code>). Never touch <code>main</code> or old Tags. Use <strong>Git Worktree</strong> + a separate test DB to run both side-by-side.</p>
+      </div>
+      <div class="widget" id="exitWidget">
+        <div class="widget-title">Experimental Branch · 3 Clean Exits</div>
+        <div class="widget-sub">Click your final decision to see the exact workflow and impact on main:</div>
+        <div class="choice-grid cols3">
+          <button class="choice-btn active" type="button" data-e="drop">1. Discard Completely</button>
+          <button class="choice-btn" type="button" data-e="indie">2. Long-Lived Edition</button>
+          <button class="choice-btn" type="button" data-e="merge">3. Merge Into Main</button>
+        </div>
+        <div class="advice-box" id="exitAdvice"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'07-1 · Log a GitHub Issue Only (Do Not Touch Code)',
+        when:'You spot a bug or idea and don\'t want to interrupt current work',
+        target:'Local coding agent (or GitHub-connected chat)',
+        text:`Log [symptom or idea] as a GitHub Issue with a bug or enhancement label, including Minimal Repro steps, expected behavior, and actual behavior. If a matching Issue already exists, add a comment instead. Strip any secrets, return the Issue URL, and do not edit code.`
+      },
+      {
+        name:'07-2 · Reason-First Diagnosis From Stack Trace (or Hotfix)',
+        when:'You hit an error or live outage—stop guesswork edits',
+        target:'Local coding agent (fresh chat preferred)',
+        text:`For GitHub Issue #[number] (Log / Stack Trace: [paste terminal/console error]), follow Reason First—do NOT modify any code yet:
+1. List the 3 most likely Root Causes with supporting evidence;
+2. Give Minimal Repro and diagnostic steps to confirm the true cause;
+3. Propose the smallest safe fix (if this is an urgent live outage, scope it as a minimal Hotfix) and list adjacent features that could be affected.
+Wait for my confirmation before editing on a task branch.`
+      },
+      {
+        name:'07-3 · Red-to-Green Fix With Mandatory Regression Test',
+        when:'Diagnosis is confirmed—especially for recurring bugs',
+        target:'Local coding agent (after 07-2)',
+        text:`Fix Issue #[number] on a task branch using strict Red -> Green regression protection:
+1. Write an automated Regression Test that reproduces the bug and run it to confirm it FAILS first (proving the test works);
+2. Implement the fix so both the new test and the entire existing suite pass;
+3. Paste before/after test logs and the changed file list.
+Prefix the commit with fix: and link Closes #[number] in the PR.`
+      },
+      {
+        name:'07-4 · Independent Agent Patch Review (Catch Band-Aid Fixes)',
+        when:'After fixing a tricky bug or several edit rounds',
+        target:'Fresh independent Agent chat (read-only)',
+        text:`Act as an independent Code Review agent who did not write this patch. Read-only inspect the fix Diff for Issue #[number] (Commit: [hash]):
+1. Does this fix the actual Root Cause, or merely mask the symptom?
+2. Could it trigger Side Effects in adjacent features or stored data?
+3. Does the attached Regression Test genuinely cover the key edge case?
+Conclude clearly: "Needs rework" or "Acceptable".`
+      },
+      {
+        name:'07-5 · Start an Isolated Experimental Branch From a Mature Release',
+        when:'Adding a big side feature to a stable release without risking main',
+        target:'Local coding agent',
+        text:`Do NOT modify main or the published [v1.0.0] Tag.
+Create an isolated experimental Branch [e.g. exp/feature-name] based on [v1.0.0 / main] (if I need to run the stable and experimental versions side-by-side on this PC, check it out into a sibling folder using Git Worktree).
+Configure a separate test data folder and test database—never read or write the main version's live data. Push to the remote branch of the same name; never merge into main.`
+      },
+      {
+        name:'07-6 · Independent Risk Audit Before Deciding Branch Exit',
+        when:'Deciding whether to drop, keep independent, or merge the experimental branch',
+        target:'Fresh independent Agent chat (read-only)',
+        text:`Read-only compare experimental branch [branch-name] against main using Diff (do not edit code) to help me pick an exit:
+1. Summarize key divergences, overlapping files, and potential Merge Conflicts;
+2. Estimate risk to main's existing features, config, and Data Schema if merged;
+3. Estimate maintenance effort if kept as a long-lived independent edition syncing main bug fixes.
+Give a plain-English recommendation; I will make the call.`
+      },
+      {
+        name:'07-7 · Experimental Branch Exit A: Discard Completely',
+        when:'Abandoning the experiment with zero impact on main',
+        target:'Local coding agent',
+        text:`I am discarding the experimental branch [branch-name].
+Confirm we are back on main and no needed docs or data remain in that branch; then safely delete the local [branch-name] (and its Git Worktree folder, if any) plus the remote [branch-name] on GitHub.
+Confirm main and all published Tags remain untouched.`
+      },
+      {
+        name:'07-8 · Experimental Branch Exit B: Long-Lived Independent Edition',
+        when:'Keeping the branch as a separate edition (Pre-release / Cherry-pick)',
+        target:'Local coding agent',
+        text:`[branch-name] will be maintained as an independent edition and NOT merged into main. Execute whichever option I need right now:
+- Cut an edition release: Tag [latest commit] with a suffix like [v1.0.0-plus.1] and publish a GitHub Release marked Pre-release, noting how it differs from main;
+- Sync a main bug fix: Cherry-pick ONLY main commit [commit hash] into this branch and run Regression Tests without pulling in other main changes.`
+      },
+      {
+        name:'07-9 · Experimental Branch Exit C: Merge Back Into Main via PR',
+        when:'Experiment succeeded and you want it merged into main',
+        target:'Local coding agent',
+        text:`I've decided to merge [branch-name] back into main.
+Sync the latest main to evaluate and resolve any Merge Conflicts, open a Pull Request (PR) from [branch-name] to main, and run full Regression Tests plus Step 05 independent review. Return the PR URL and latest commit hash; wait for my sign-off before Merge.`
+      }
+    ],
+    terms:['issues','closes','stack-trace','minimal-repro','reason-first','hotfix','side-effect','worktree','cherry-pick','prerelease'],
+    notes:[
+      {type:'warn',title:'Never Share Live Databases',text:'Experimental schema edits can corrupt main\'s .sqlite—always point to a separate test DB.'},
+      {type:'warn',title:'Never Move Published Tags',text:'Keep main as the default branch and never overwrite existing release Tags.'}
+    ]
+  },
+  {
+    id:'qa', group:'quick', ord:'A', short:'Save Work', sub:'Commit & Receipt',
+    kicker:'Quick Reference · A',
+    title:'Save Work', subtitle:'End-of-Day Push, 4-Point Receipt & Safe Revert',
+    lead:'Commit each independent milestone; Push before leaving your PC, switching agents, or reviewing. Always verify the 4-point receipt.',
+    contentHtml:`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Receipt Item</th><th>Must Include</th></tr></thead>
+        <tbody>
+          <tr><th>Location</th><td>Repo name, branch name, clickable GitHub commit URL.</td></tr>
+          <tr><th>File List</th><td>Added/modified/deleted files plus excluded caches & secrets.</td></tr>
+          <tr><th>Verification</th><td>Local & remote hashes match; explicit tested vs untested list.</td></tr>
+          <tr><th>Handoff Note</th><td>Local-only files/secrets to back up yourself + next step.</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'A-1 · Safe End-of-Day Commit & Push (4-Point Receipt)',
+        when:'Done for the day, switching PCs, or before review',
+        target:'Local coding agent',
+        text:`I'm wrapping up—save [this round's work] to [account/repo] on [branch].
+1. Check working directory, remote, branch, unpushed commits, and whether Push triggers auto-deploy;
+2. Verify Stage and Tracked / Ignored status: include only source, tests, docs, Lockfile, and .env.example—NEVER dependencies, caches, real user data, or .env secrets;
+3. Stop and report if unrelated edits, secrets, or diverged histories appear;
+4. Otherwise Commit cleanly and Push to that branch. Return the clickable commit URL, file list, tested/untested items, and any local-only files I must back up myself. No merge, release, or deploy.`
+      },
+      {
+        name:'A-2 · Evaluate Safe Rollback via git revert',
+        when:'A commit broke something and you want to undo it safely',
+        target:'Local coding agent',
+        text:`Compare the current state against [last known good Commit Hash / Tag] to pinpoint the offending commit.
+Evaluate whether git revert can cleanly undo it as a safe Rollback, and explain any impact on later commits or local databases. Propose the plan only—do not reset or force-push.`
+      }
+    ],
+    terms:['stage','file-states','commit','push','revert','rollback'],
+    notes:[{type:'warn',title:'Push Sends Prior Commits Too',text:'A secret left in an older local commit still leaks when pushed; public-repo branches are also public.'}]
+  },
+  {
+    id:'qb', group:'quick', ord:'B', short:'Switch PCs', sub:'Home ↔ Work',
+    kicker:'Quick Reference · B',
+    title:'Switch PCs', subtitle:'Home ↔ Work Seamless Handoff Checklist',
+    lead:'Bring 4 things when switching machines: repo URL, branch name, commit link, and your .env secret backup. Push at stop, Pull at start.',
+    contentHtml:`
+      <div class="widget" id="chkWidget">
+        <div class="widget-title">Multi-PC Handoff Checklist</div>
+        <div class="widget-sub" id="chkStatus">Completed 0 / 4 steps</div>
+        <div class="prog-bar"><div class="prog-fill" id="chkFill" style="width:0%"></div></div>
+        <div id="chkList"></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'B-1 · Resume From Verified Commit on Another PC (Clone / Pull)',
+        when:'Continuing work on a second computer',
+        target:'Local coding agent on the new PC',
+        text:`Help me resume [repo URL] on [branch] at [commit URL]:
+1. If not on this PC yet, Clone into a fresh folder and check out that branch; if already present, check local changes first, Fetch, and fast-forward Pull only if clean—never overwrite if both sides changed;
+2. Install runtime and dependencies per README, and list which .env keys I need to fill from .env.example;
+3. Re-test [key step] with test data and report folder, branch, commit hash, and result. Do not code or push yet.`
+      },
+      {
+        name:'B-2 · Two PCs Out of Sync (Inspect Only, Never Overwrite)',
+        when:'Forgot to push or edited on both computers',
+        target:'Local coding agent',
+        text:`Inspect [local folder] and [remote branch] using Fetch only—do not merge.
+List separately: uncommitted local edits, local-only commits, remote-only commits, local Stashes, and likely Merge Conflict files. Give me a safe plan to preserve both sides. Never run reset --hard, force-push, or overwrite.`
+      }
+    ],
+    terms:['clone','fetch-pull','stash','merge-conflict','env-example','env-file'],
+    notes:[{type:'info',title:'Runs on PC A, Fails on PC B?',text:'Check 4 spots first: runtime version, dependency lockfile, local .env secrets, and test data.'}]
+  },
+  {
+    id:'qc', group:'quick', ord:'C', short:'Read GitHub', sub:'Page Map',
+    kicker:'Quick Reference · C',
+    title:'Read GitHub', subtitle:'3-Point Check & Web UI Map',
+    lead:'Check 3 spots when opening any repo: top-left owner/repo & Public/Private → Branch dropdown → Commits latest hash.',
+    contentHtml:`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>GitHub Tab</th><th>What It Shows</th><th>Linked Prompts</th></tr></thead>
+        <tbody>
+          <tr><th>Code · Branch Menu</th><td>Files on the selected branch</td><td>04-1 Init · 07-5 Exp Branch</td></tr>
+          <tr><th>README</th><td>Setup, run & test commands</td><td>04-1 · B-1 Resume</td></tr>
+          <tr><th>Commits</th><td>Branch history & line-by-line Diff</td><td>A-1 Verify · A-2 Revert</td></tr>
+          <tr><th>Issues</th><td>Open bugs/ideas vs Closed</td><td>07-1 Log · 07-3 Auto-close</td></tr>
+          <tr><th>Pull requests</th><td>Branch diffs, reviews & merges</td><td>05-1 Open · 05-2 Cross-Review</td></tr>
+          <tr><th>Checks / Actions</th><td>Automated test & deploy logs</td><td>05-3 QA · 06-1 Auto-deploy</td></tr>
+          <tr><th>Tags / Releases</th><td>Version tags, changelogs & binaries</td><td>06-1 Stable · 07-8 Pre-release</td></tr>
+        </tbody>
+      </table></div>
+    `,
+    prompts:[
+      {
+        name:'C-1 · Plain-English Repo Status Briefing',
+        when:'Returning after a break or orienting yourself in a repo',
+        target:'Local coding agent (read-only)',
+        text:`Read-only inspect [GitHub Repository] on [Branch]:
+1. Give me a plain-English table of the directory tree: path, purpose, source vs runtime data, and whether Git tracks it;
+2. Summarize active Branches, open Issues, open PRs, latest GitHub Actions status, and latest Release;
+3. Tell me how to run the app and test suite. Do not modify anything.`
+      }
+    ],
+    terms:['repository','readme','branch','issues','pr','actions','release'],
+    notes:[{type:'gate',title:'10-Second Upload Check',text:'Open repo → pick your branch → click Commits → verify the top commit hash & timestamp.'}]
+  },
+  {
+    id:'qd', group:'quick', ord:'D', short:'File Cleanup', sub:'Traffic Lights',
+    kicker:'Quick Reference · D',
+    title:'File Cleanup', subtitle:'Local 3-Tier Traffic Lights (Colorblind-Safe)',
+    lead:'Every item in a project folder falls into 3 tiers: Bright Cyan-Teal (safe to delete), Warm Amber (push first), Deep Crimson (back up & never leak).',
+    contentHtml:`
+      <div class="widget" id="assetWidget">
+        <div class="widget-title">Local File Safety Filter</div>
+        <div class="widget-sub">Filter by high-contrast tier or search a filename (e.g. .env, node_modules, sqlite):</div>
+        <div class="filter-bar">
+          <button class="f-btn active" type="button" data-lvl="all">All</button>
+          <button class="f-btn" type="button" data-lvl="green">✓ Green · Delete Anytime</button>
+          <button class="f-btn" type="button" data-lvl="amber">▲ Amber · Push First</button>
+          <button class="f-btn" type="button" data-lvl="red">✕ Red · Back Up & Protect</button>
+          <input class="search-in" id="assetSearch" type="search" placeholder="Search filename or folder…">
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Tier</th><th>Typical Files / Folders</th><th>Push to GitHub?</th><th>Local Action</th></tr></thead>
+          <tbody id="assetRows"></tbody>
+        </table></div>
+      </div>
+    `,
+    prompts:[
+      {
+        name:'D-1 · Traffic-Light Disk Audit & Safe Cleanup',
+        when:'Freeing disk space or checking for leftover agent caches',
+        target:'Local coding agent (audit before deleting)',
+        text:`I want to reclaim disk space in [project folder]. Run a read-only audit first:
+1. List Green-light caches and dependency folders (blocked by .gitignore, safe to delete and reinstall) with sizes;
+2. Verify all Amber-light source files, branches, tags, and local Stashes are pushed to GitHub;
+3. Explicitly flag Red-light files (.env, local databases & SQLite WAL sidecar files, .git) that need Backup and must never be deleted.
+Do not print secret values, and do not delete or move anything until I confirm.`
+      }
+    ],
+    terms:['gitignore','lockfile','stash','env-file','sqlite-wal','backup'],
+    notes:[
+      {type:'warn',title:'Safe Old-Folder Removal',text:'Clone and run the project on your new PC before deleting the old folder.'},
+      {type:'warn',title:'Never Hand-Delete .git or -wal',text:'.git/ holds your full local history; let SQLite manage -wal/-shm files.'}
+    ]
+  },
+  {
+    id:'qe', group:'quick', ord:'E', short:'Glossary', sub:'All Terms',
+    kicker:'Quick Reference · E',
+    title:'Glossary', subtitle:'Complete Dev & GitHub Term Directory',
+    lead:'Every highlighted term in any prompt header or body jumps straight here. Click the top banner, floating button, or browser Back to return.',
+    contentHtml:`
+      <div id="returnBarSlot"></div>
+      <div class="widget" id="glossaryWidget" style="margin-top:0">
+        <div class="widget-title">Search All ${GLOSSARY.length} Terms</div>
+        <div class="widget-sub">Filter by phase or search any keyword (e.g. PR, Branch, Mock, Worktree, Regression):</div>
+        <div class="filter-bar">
+          <button class="f-btn active" type="button" data-gcat="all">All</button>
+          <button class="f-btn" type="button" data-gcat="plan">Product & Spec</button>
+          <button class="f-btn" type="button" data-gcat="git">Local Git</button>
+          <button class="f-btn" type="button" data-gcat="gh">GitHub & Shipping</button>
+          <button class="f-btn" type="button" data-gcat="qa">Testing & Data</button>
+          <input class="search-in" id="glossarySearch" type="search" placeholder="Search term or explanation…">
+        </div>
+        <div class="term-grid" id="glossaryGrid"></div>
+      </div>
+    `,
+    prompts:[],
+    terms:[],
+    notes:[{type:'gate',title:'Learn in Context',text:'Skip rote memorization—follow Steps 01–07 and click highlighted terms whenever you encounter them.'}]
+  }
+];
+
+const ASSETS = [
+  {lvl:'green',label:'✓ Green · Safe',files:'node_modules/, .venv/, venv/',gh:'Never commit',local:'Delete anytime; reinstall from lockfile'},
+  {lvl:'green',label:'✓ Green · Safe',files:'__pycache__/, .pytest_cache/, .cache/, tmp/, *.log, Thumbs.db, .DS_Store',gh:'Never commit',local:'Delete anytime; pure cache'},
+  {lvl:'green',label:'✓ Green · Safe',files:'dist/, build/, .next/',gh:'Not in source (attach to Release)',local:'Delete anytime if rebuildable'},
+  {lvl:'amber',label:'▲ Amber · Push',files:'src/, app/, tests/, assets/, scripts/, migrations/',gh:'Must commit',local:'Delete locally only after verified Push'},
+  {lvl:'amber',label:'▲ Amber · Push',files:'README.md, SPEC.md, AGENTS.md, docs/',gh:'Must commit',local:'Delete locally only after verified Push'},
+  {lvl:'amber',label:'▲ Amber · Push',files:'package.json, package-lock.json, requirements.txt, pyproject.toml, .gitignore, .env.example',gh:'Must commit',local:'Delete locally only after verified Push'},
+  {lvl:'red',label:'✕ Red · Protect',files:'.env, .env.local, *.key, *.pem',gh:'NEVER upload',local:'Back up to password manager before deleting'},
+  {lvl:'red',label:'✕ Red · Protect',files:'*.sqlite, *.sqlite3, *.db, data/, uploads/',gh:'NEVER upload',local:'Back up separately and verify restore'},
+  {lvl:'red',label:'✕ Red · Protect',files:'*-wal, *-shm, *-journal',gh:'NEVER upload',local:'Never hand-delete; managed by database'},
+  {lvl:'red',label:'✕ Red · Protect',files:'.git/ (hidden root folder)',gh:'Synced via Git',local:'Never delete alone unless removing entire project'}
+];
+
+const BRANCH_TIPS = {
+  mvp:'<strong>Stay on main</strong>: Building v1 MVP from scratch has no live users yet—small commits on main keep momentum high.',
+  tiny:'<strong>Stay on main</strong>: Docs, typos, or 3-line tweaks can go straight to main when no auto-deploy is attached.',
+  feat:'<strong>Branch → PR → Multi-Agent Review</strong>: Fork feat/name, open a PR, run 05-2 cross-review + 05-3 test agent, then Merge.',
+  exp:'<strong>Use 07 Iterate · Experimental Branch</strong>: Fork exp/name from a release Tag with a separate test DB; drop, keep independent, or merge anytime.'
+};
+
+const EXIT_TIPS = {
+  drop:'<strong>Discard Completely (Zero Impact)</strong>: Switch to main, confirm no needed docs remain, delete local branch (+ Worktree) and remote branch. Main & Tags stay untouched.',
+  indie:'<strong>Long-Lived Edition (Zero Impact)</strong>: Stay on the branch, publish suffixed Tags (v1.0.0-plus.1) marked Pre-release, and Cherry-pick main bug fixes selectively.',
+  merge:'<strong>Merge Back Into Main</strong>: Run 07-6 risk audit first, resolve conflicts, open a PR, pass Step 05 multi-agent review & full regression tests, then Merge.'
+};
+
+const CHK_ITEMS = [
+  'PC A Wrap-up: Run A-1 Save Work, verify GitHub commit hash matches, sync new secrets to password manager.',
+  'PC B First Time: Clone to a clean folder, check out same branch, install deps, fill .env from .env.example, test.',
+  'PC B Existing Folder: Check local uncommitted edits first, then Fetch / Pull—never overwrite diverged work.',
+  'Back on PC A: Same habit—Push at stop, Pull at start; never edit the same branch on two PCs simultaneously.'
+];
+
+let state = {
+  docId:'s01', tab:'all', sv:[1,0,0], assetLvl:'all', assetQ:'',
+  glossaryCat:'all', glossaryQ:'', highlightTermId:null, highlightPromptKey:null, returnFrom:null,
+  chk:[false,false,false,false]
+};
+
+try {
+  const savedChk = JSON.parse(localStorage.getItem('ap1_chk') || 'null');
+  if (Array.isArray(savedChk) && savedChk.length === 4) state.chk = savedChk;
+} catch(e){}
+
+function buildNav(){
+  const mkSide = d => `<button class="side-btn${d.id===state.docId?' active':''}" type="button" data-doc="${d.id}">
+    <span class="num">${d.ord}</span><span>${d.short}</span><span class="sub">${d.sub}</span>
+  </button>`;
+  const steps = DOCS.filter(d=>d.group==='step');
+  const quicks = DOCS.filter(d=>d.group==='quick');
+  document.getElementById('navSteps').innerHTML = steps.map(mkSide).join('');
+  document.getElementById('navQuick').innerHTML = quicks.map(mkSide).join('');
+  document.getElementById('drawerSteps').innerHTML = steps.map(mkSide).join('');
+  document.getElementById('drawerQuick').innerHTML = quicks.map(mkSide).join('');
+
+  const mkPill = d => `<button class="strip-pill${d.id===state.docId?' active':''}" type="button" data-doc="${d.id}"><span>${d.ord}</span>${d.short}</button>`;
+  document.getElementById('mobileStrip').innerHTML = steps.map(mkPill).join('') + '<span class="strip-sep"></span>' + quicks.map(mkPill).join('');
+}
+
+function renderPrompts(doc){
+  return doc.prompts.map((p,idx)=>{
+    const pkey = `${doc.id}-${idx}`;
+    const analyzed = analyzePrompt(p.text, pkey);
+    const topChips = analyzed.termIds.map(tid => {
+      const g = GLOSSARY_MAP[tid];
+      return `<button class="p-tag" type="button" data-term="${esc(g.id)}" data-pkey="${esc(pkey)}" title="View glossary definition for ${esc(g.name)}">${esc(g.name)}${g.en && g.en.toLowerCase()!==g.name.toLowerCase() ? ' <span class="en-part">'+esc(g.en)+'</span>' : ''}</button>`;
+    }).join('');
+    return `
+      <div class="prompt-card" id="pcard-${esc(pkey)}">
+        <div class="prompt-head">
+          <div class="prompt-meta">
+            <div class="prompt-name">${esc(p.name)}</div>
+            <div class="prompt-when">When: ${esc(p.when)}</div>
+            ${p.target?`<div class="prompt-target">Send to: ${esc(p.target)}</div>`:''}
+            ${topChips?`<div class="prompt-terms-label">Terms in this prompt (click any tag here or highlighted term below):</div><div class="prompt-tags">${topChips}</div>`:''}
+          </div>
+          <button class="copy-btn" type="button" data-copy="${esc(doc.id)}:${idx}">Copy Prompt</button>
+        </div>
+        <div class="prompt-text">${analyzed.html}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTerms(doc){
+  const list = (doc.terms || []).map(tid => GLOSSARY_MAP[tid]).filter(Boolean);
+  return `<div class="term-grid">${list.map(t=>`
+    <div class="term-card">
+      <div>
+        <div class="term-top"><span class="term-name">${esc(t.name)}</span>${t.en && t.en.toLowerCase()!==t.name.toLowerCase() ? `<span class="term-en">${esc(t.en)}</span>` : ''}</div>
+        <div class="term-desc">${esc(t.desc)}</div>
+      </div>
+      ${t.url?`<div class="term-link"><span style="color:var(--muted)">Official Docs</span><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.urlText)} ↗</a></div>`:''}
+    </div>
+  `).join('')}</div>`;
+}
+
+function renderNotes(doc){
+  return doc.notes.map(n=>`<div class="note-box ${n.type==='warn'?'warn':n.type==='gate'?'gate':''}"><b>${esc(n.title)}</b>${esc(n.text)}</div>`).join('');
+}
+
+function updateFloatBack(){
+  const fb = document.getElementById('floatBackBtn');
+  if (state.docId === 'qe' && state.returnFrom) {
+    const fromDoc = DOCS.find(d=>d.id===state.returnFrom.docId);
+    fb.textContent = fromDoc ? `← Back to ${fromDoc.ord} ${fromDoc.short}` : '← Back to Prompt';
+    fb.classList.add('show');
+  } else {
+    fb.classList.remove('show');
+  }
+}
+
+function returnToSourcePrompt(){
+  if (!state.returnFrom) return;
+  const rf = state.returnFrom;
+  state.returnFrom = null;
+  state.docId = rf.docId;
+  state.tab = rf.tab || 'all';
+  state.highlightPromptKey = rf.promptKey || null;
+  try{ history.replaceState({docId:rf.docId,tab:state.tab},'','#'+rf.docId); }catch(e){}
+  renderStage();
+}
+
+function renderStage(){
+  const idx = DOCS.findIndex(d=>d.id===state.docId);
+  const doc = DOCS[idx] || DOCS[0];
+  const prev = DOCS[idx-1];
+  const next = DOCS[idx+1];
+
+  const tabs = [{id:'all',label:'All'}];
+  if (doc.prompts.length) tabs.push({id:'prompts',label:'Prompt Spine',count:doc.prompts.length});
+  tabs.push({id:'content',label:doc.id==='qe'?'Directory':'Guide'});
+  if (doc.terms.length) tabs.push({id:'terms',label:'Terms',count:doc.terms.length});
+  if (doc.notes.length) tabs.push({id:'notes',label:'Notes',count:doc.notes.length});
+  if (!tabs.some(t=>t.id===state.tab)) state.tab = 'all';
+
+  let body = '';
+  if (state.tab === 'all' || state.tab === 'content') {
+    body += `<section class="block"><div class="block-title">${doc.id==='qe'?'Glossary Directory':'Guide'}</div>${doc.contentHtml}</section>`;
+  }
+  if (doc.prompts.length && (state.tab === 'all' || state.tab === 'prompts')) {
+    body += `<section class="block"><div class="block-title">Prompt Spine (Copy Ready · Click Any Highlighted Term)</div>${renderPrompts(doc)}</section>`;
+  }
+  if (doc.terms.length && (state.tab === 'all' || state.tab === 'terms')) {
+    body += `<section class="block"><div class="block-title">Key Terms</div>${renderTerms(doc)}</section>`;
+  }
+  if (doc.notes.length && (state.tab === 'all' || state.tab === 'notes')) {
+    body += `<section class="block"><div class="block-title">Watch Out</div>${renderNotes(doc)}</section>`;
+  }
+
+  document.getElementById('stageCard').innerHTML = `
+    <div class="card-head">
+      <div class="step-kicker">
+        <span class="kicker-badge${doc.group==='quick'?' quick':''}">${esc(doc.kicker)}</span>
+        <span class="step-counter">${idx+1} / ${DOCS.length}</span>
+      </div>
+      <h1 class="card-title">
+        <span class="ord${doc.group==='quick'?' quick':''}">${esc(doc.ord)}</span>
+        <span>${esc(doc.title)}</span>
+        <small>${esc(doc.subtitle)}</small>
+      </h1>
+      <p class="card-lead">${esc(doc.lead)}</p>
+      <div class="tabs-bar" role="tablist">
+        ${tabs.map(t=>`<button class="tab-btn${state.tab===t.id?' active':''}" type="button" role="tab" aria-selected="${state.tab===t.id}" data-tab="${t.id}">
+          ${t.label}${t.count!==undefined?`<span class="tab-count">${t.count}</span>`:''}
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="card-body">${body}</div>
+    <div class="card-foot">
+      <button class="nav-step-btn" type="button" ${prev?`data-doc="${prev.id}"`:'disabled'}>← ${prev?`${prev.ord} ${prev.short}`:'Start'}</button>
+      <button class="nav-step-btn primary" type="button" ${next?`data-doc="${next.id}"`:'disabled'}>${next?`${next.ord} ${next.short}`:'End'} →</button>
+    </div>
+  `;
+
+  initWidgets();
+  buildNav();
+  updateFloatBack();
+  const activePill = document.querySelector('.strip-pill.active');
+  if (activePill) activePill.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+
+  if (state.highlightPromptKey) {
+    const pk = state.highlightPromptKey;
+    state.highlightPromptKey = null;
+    requestAnimationFrame(()=>{
+      const pEl = document.getElementById('pcard-' + pk);
+      if (pEl) {
+        pEl.scrollIntoView({behavior:'smooth',block:'center'});
+        pEl.classList.add('card-flash');
+        setTimeout(()=>pEl.classList.remove('card-flash'), 2000);
+      }
+    });
+  }
+}
+
+function initWidgets(){
+  const bw = document.getElementById('branchWidget');
+  if (bw) {
+    const adv = document.getElementById('branchAdvice');
+    adv.innerHTML = BRANCH_TIPS.mvp;
+    bw.querySelectorAll('.choice-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        bw.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        adv.innerHTML = BRANCH_TIPS[btn.dataset.b];
+      });
+    });
+  }
+  const sv = document.getElementById('semverWidget');
+  if (sv) {
+    const numEl = document.getElementById('svNum');
+    const noteEl = document.getElementById('svNote');
+    const upd = msg => { numEl.textContent = 'v' + state.sv.join('.'); if (msg) noteEl.textContent = msg; };
+    upd();
+    sv.querySelectorAll('[data-sv]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const k = btn.dataset.sv;
+        if (k==='patch'){ state.sv[2]++; upd('Bug fix or minor tweak, backward compatible -> bump Patch.'); }
+        if (k==='minor'){ state.sv[1]++; state.sv[2]=0; upd('New backward-compatible feature -> bump Minor, reset Patch.'); }
+        if (k==='major'){ state.sv[0]++; state.sv[1]=0; state.sv[2]=0; upd('Breaking change -> bump Major, reset Minor & Patch.'); }
+        if (k==='reset'){ state.sv=[1,0,0]; upd('Reset to first stable release v1.0.0.'); }
+      });
+    });
+  }
+  const ew = document.getElementById('exitWidget');
+  if (ew) {
+    const adv = document.getElementById('exitAdvice');
+    adv.innerHTML = EXIT_TIPS.drop;
+    ew.querySelectorAll('.choice-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        ew.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        adv.innerHTML = EXIT_TIPS[btn.dataset.e];
+      });
+    });
+  }
+  const cw = document.getElementById('chkWidget');
+  if (cw) {
+    const listEl = document.getElementById('chkList');
+    const renderChk = ()=>{
+      const done = state.chk.filter(Boolean).length;
+      document.getElementById('chkStatus').textContent = `Completed ${done} / ${CHK_ITEMS.length} steps`;
+      document.getElementById('chkFill').style.width = (done/CHK_ITEMS.length*100) + '%';
+      listEl.innerHTML = CHK_ITEMS.map((t,i)=>`
+        <label class="chk-item${state.chk[i]?' done':''}">
+          <input type="checkbox" data-ci="${i}" ${state.chk[i]?'checked':''}>
+          <span>${esc(t)}</span>
+        </label>
+      `).join('');
+      listEl.querySelectorAll('input').forEach(inp=>{
+        inp.addEventListener('change',()=>{
+          state.chk[Number(inp.dataset.ci)] = inp.checked;
+          try{ localStorage.setItem('ap1_chk', JSON.stringify(state.chk)); }catch(e){}
+          renderChk();
+        });
+      });
+    };
+    renderChk();
+  }
+  const aw = document.getElementById('assetWidget');
+  if (aw) {
+    const rowsEl = document.getElementById('assetRows');
+    const qEl = document.getElementById('assetSearch');
+    qEl.value = state.assetQ;
+    const renderRows = ()=>{
+      const q = state.assetQ.trim().toLowerCase();
+      const filtered = ASSETS.filter(a=>{
+        if (state.assetLvl !== 'all' && a.lvl !== state.assetLvl) return false;
+        if (q && !(a.files+a.gh+a.local).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      rowsEl.innerHTML = filtered.length ? filtered.map(a=>`
+        <tr>
+          <td><span class="tl-badge tl-${a.lvl}">${esc(a.label)}</span></td>
+          <td><code>${esc(a.files)}</code></td>
+          <td>${esc(a.gh)}</td>
+          <td>${esc(a.local)}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">No match—try .env, sqlite, or node_modules</td></tr>';
+    };
+    aw.querySelectorAll('.f-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.lvl === state.assetLvl);
+      btn.addEventListener('click',()=>{
+        state.assetLvl = btn.dataset.lvl;
+        aw.querySelectorAll('.f-btn').forEach(b=>b.classList.toggle('active', b===btn));
+        renderRows();
+      });
+    });
+    qEl.addEventListener('input',()=>{ state.assetQ = qEl.value; renderRows(); });
+    renderRows();
+  }
+  const gw = document.getElementById('glossaryWidget');
+  if (gw) {
+    const retSlot = document.getElementById('returnBarSlot');
+    if (retSlot && state.returnFrom) {
+      const fromDoc = DOCS.find(d=>d.id===state.returnFrom.docId);
+      if (fromDoc) {
+        retSlot.innerHTML = `<div class="return-bar">
+          <span>Jumped here from <strong>${esc(fromDoc.ord)} ${esc(fromDoc.short)}</strong> (floating return button at bottom-right too)</span>
+          <button class="return-btn" type="button" id="returnBackBtn">← Back to ${esc(fromDoc.ord)} ${esc(fromDoc.short)}</button>
+        </div>`;
+        document.getElementById('returnBackBtn').addEventListener('click', returnToSourcePrompt);
+      }
+    }
+    const gridEl = document.getElementById('glossaryGrid');
+    const gqEl = document.getElementById('glossarySearch');
+    gqEl.value = state.glossaryQ;
+    const renderGlossary = ()=>{
+      const q = state.glossaryQ.trim().toLowerCase();
+      const list = GLOSSARY.filter(g=>{
+        if (state.glossaryCat !== 'all' && g.cat !== state.glossaryCat) return false;
+        if (q && !(g.name+g.en+g.desc+g.where+g.catLabel).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      gridEl.innerHTML = list.length ? list.map(g=>`
+        <div class="term-card" id="gterm-${esc(g.id)}">
+          <div>
+            <div class="term-top">
+              <span class="term-name">${esc(g.name)}</span>
+              ${g.en && g.en.toLowerCase()!==g.name.toLowerCase() ? `<span class="term-en">${esc(g.en)}</span>` : ''}
+            </div>
+            <div class="term-desc">${esc(g.desc)}</div>
+          </div>
+          <div class="term-link">
+            <span class="term-cat-badge">${esc(g.where)}</span>
+            ${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.urlText)} ↗</a>`:`<span style="color:var(--muted)">${esc(g.catLabel)}</span>`}
+          </div>
+        </div>
+      `).join('') : '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:18px">No matching terms—try clearing the search box</div>';
+    };
+    gw.querySelectorAll('[data-gcat]').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.gcat === state.glossaryCat);
+      btn.addEventListener('click',()=>{
+        state.glossaryCat = btn.dataset.gcat;
+        gw.querySelectorAll('[data-gcat]').forEach(b=>b.classList.toggle('active', b===btn));
+        renderGlossary();
+      });
+    });
+    gqEl.addEventListener('input',()=>{ state.glossaryQ = gqEl.value; renderGlossary(); });
+    renderGlossary();
+
+    if (state.highlightTermId) {
+      const targetId = state.highlightTermId;
+      state.highlightTermId = null;
+      requestAnimationFrame(()=>{
+        const el = document.getElementById('gterm-' + targetId);
+        if (el) {
+          el.scrollIntoView({behavior:'smooth',block:'center'});
+          el.classList.add('term-flash');
+          setTimeout(()=>el.classList.remove('term-flash'), 2600);
+        }
+      });
+    }
+  }
+}
+
+function goDoc(id, resetTab){
+  if (!DOCS.some(d=>d.id===id)) return;
+  if (id !== 'qe') state.returnFrom = null;
+  state.docId = id;
+  if (resetTab) state.tab = 'all';
+  try{ history.replaceState({docId:id,tab:state.tab},'','#'+id); }catch(e){}
+  renderStage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function copyText(text, btn){
+  const done = ()=>{
+    const orig = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent = orig; btn.classList.remove('done'); }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  cb();
+}
+
+document.addEventListener('click', e=>{
+  const docBtn = e.target.closest('[data-doc]');
+  if (docBtn) {
+    goDoc(docBtn.dataset.doc, true);
+    document.getElementById('drawerMask').classList.remove('open');
+    return;
+  }
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) { state.tab = tabBtn.dataset.tab; renderStage(); return; }
+  const cpBtn = e.target.closest('[data-copy]');
+  if (cpBtn) {
+    const parts = cpBtn.dataset.copy.split(':');
+    const doc = DOCS.find(d=>d.id===parts[0]);
+    const p = doc && doc.prompts[Number(parts[1])];
+    if (p) copyText(p.text, cpBtn);
+    return;
+  }
+  const termBtn = e.target.closest('[data-term]');
+  if (termBtn) {
+    const tid = termBtn.dataset.term;
+    const pkey = termBtn.dataset.pkey || null;
+    state.returnFrom = { docId: state.docId, tab: state.tab, promptKey: pkey };
+    state.glossaryCat = 'all';
+    state.glossaryQ = '';
+    state.highlightTermId = tid || null;
+    state.docId = 'qe';
+    state.tab = 'all';
+    try{ history.pushState({docId:'qe',returnFrom:state.returnFrom},'','#qe'); }catch(e){}
+    renderStage();
+  }
+});
+
+document.getElementById('floatBackBtn').addEventListener('click', returnToSourcePrompt);
+window.addEventListener('popstate', ()=>{
+  if (state.docId === 'qe' && state.returnFrom) { returnToSourcePrompt(); return; }
+  const hash = (location.hash || '').replace('#','');
+  if (DOCS.some(d=>d.id===hash)) { state.docId = hash; state.tab = 'all'; renderStage(); }
+});
+document.getElementById('brandHome').addEventListener('click', e=>{ e.preventDefault(); goDoc('s01', true); });
+
+/* Theme Toggle */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '🌙 Dark' : '☀️ Light';
+  try{ localStorage.setItem('ap1_theme', t); }catch(e){}
+}
+let initTheme = 'light';
+try{
+  const saved = localStorage.getItem('ap1_theme');
+  if (saved === 'dark' || saved === 'light') initTheme = saved;
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) initTheme = 'dark';
+}catch(e){}
+applyTheme(initTheme);
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* Font Scale: 80% - 150% in 10% steps */
+const fontSel = document.getElementById('fontSel');
+const fontDec = document.getElementById('fontDec');
+const fontInc = document.getElementById('fontInc');
+const FONT_STEPS = [80, 90, 100, 110, 120, 130, 140, 150];
+let fontPct = 100;
+function applyFontPct(pct){
+  const clamped = Math.max(80, Math.min(150, Math.round(pct / 10) * 10));
+  fontPct = clamped;
+  document.documentElement.style.fontSize = (16 * clamped / 100) + 'px';
+  fontSel.value = String(clamped);
+  fontDec.disabled = clamped <= 80;
+  fontInc.disabled = clamped >= 150;
+  try{ localStorage.setItem('ap1_font_pct', String(clamped)); }catch(e){}
+}
+try{
+  const savedPct = Number(localStorage.getItem('ap1_font_pct'));
+  if (FONT_STEPS.includes(savedPct)) fontPct = savedPct;
+}catch(e){}
+applyFontPct(fontPct);
+fontSel.addEventListener('change', ()=>applyFontPct(Number(fontSel.value)));
+fontDec.addEventListener('click', ()=>applyFontPct(fontPct - 10));
+fontInc.addEventListener('click', ()=>applyFontPct(fontPct + 10));
+
+/* Drawer & Keyboard */
+const drawerMask = document.getElementById('drawerMask');
+document.getElementById('menuBtn').addEventListener('click', ()=>drawerMask.classList.add('open'));
+document.getElementById('drawerClose').addEventListener('click', ()=>drawerMask.classList.remove('open'));
+drawerMask.addEventListener('click', e=>{ if (e.target === drawerMask) drawerMask.classList.remove('open'); });
+document.addEventListener('keydown', e=>{
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const idx = DOCS.findIndex(d=>d.id===state.docId);
+  if (e.key === 'ArrowRight' && idx < DOCS.length - 1) goDoc(DOCS[idx+1].id, true);
+  if (e.key === 'ArrowLeft' && idx > 0) goDoc(DOCS[idx-1].id, true);
+});
+
+const hash = (location.hash || '').replace('#','');
+if (DOCS.some(d=>d.id===hash)) state.docId = hash;
+renderStage();
+</script>
+</body>
+</html>
