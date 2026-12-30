@@ -1,0 +1,13 @@
+{
+  "name": "agentic-player-one-gpt-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/handbook.test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

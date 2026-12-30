@@ -6,7 +6,7 @@
 
 复制代码框中的提示词，换掉【要填的内容】。每次发一条，核对回复再继续。上传、合并、删除和发布前，先确认你愿意授权这项操作。
 
-[01 构思](#idea) · [02 调研](#research) · [03 写需求](#spec) · [04 开发](#develop) · [05 检查](#review) · [06 发布](#release) · [07 改进](#iterate) · [A 收工存档](#archive) · [B 换机续做](#resume) · [C 看懂 GitHub](#github) · [D 文件去留](#files) · [E 术语表](#glossary)
+[01 构思](#idea) · [02 调研](#research) · [03 规格](#spec) · [04 开发](#develop) · [05 审查](#review) · [06 发布](#release) · [07 迭代](#iterate) · [A 收工存档](#archive) · [B 换机续做](#resume) · [C 看懂 GitHub](#github) · [D 文件去留](#files) · [E 术语表](#glossary)
 
 ## 只在本机用
 
@@ -49,27 +49,28 @@
 [04.9查链接和分支](#where-next) · [04.7本机已有项目](#first-push) · [05.9两人说法不同](#judge) · [05.10网页仍是草稿](#ready) · [06.10下载错版](#hold-release) · [A.2换个对话](#handoff)
 
 <a id="idea"></a>
-## 01　构思　我想省掉哪一步？
+## 01　构思　你想解决什么问题，或做成什么事？
 
-先回想上次觉得麻烦的那一刻。说一件你做过的事就够了。看过助手的回答，再告诉它“对，就是这个”或“我更想解决的是……”。
+先把遇到的麻烦或刚想到的新点子告诉 AI 助手，也可以从“要是有个小工具能帮我……就好了”说起。请它复述你的目标；理解对了，就说“对，就是这样”，不对就补充“不对，其实我想的是……”，直到双方理解一致。
 
 <a id="idea-prompt"></a>
 ### 01.1 我有个想法，还不知道怎么说
 
 **什么时候用**　刚有想法时。只填两处，用你平常说话的方式写就行。
 
-**怎么填**　前一格写你想要的结果，后一格写现在必须手动做的动作。把括号也一并换掉。
+**怎么填**　第一处写希望完成的事情，第二处描述当前做法、遇到的麻烦或设想的使用场景。没有旧做法就直接写设想，把括号一起换掉。
 
 [Use Case 使用场景](#term-case) · [MVP 最小可行版本](#term-mvp)
 
 ```text
-我想【做成什么事】，现在最麻烦的是【哪一步】。
-请先用一句话复述我的使用场景。要是还不清楚，一次问我一个问题。
-如果只先做好一件事，哪一件最能帮上忙？哪些可以以后再做？用我的情况讲讲什么叫最小可行版本。
-最后给我一句能直接拿去比较不同办法的目标。先聊想法，不写程序，不建文件。
+我想【完成什么事或解决什么问题】。
+我的实际情况是【目前的做法、遇到的麻烦，或者设想的使用场景】。
+请先复述你理解的目标；不清楚的地方，一次问我一个问题。
+如果需要自己开发，第一版至少做好哪项功能就能帮上忙？哪些可以以后再做？结合我的情况，用一两句话和一个短例子解释最小可行版本（MVP）；没听懂时再换个例子。
+最后用一句完整的话概括目标，供下一步比较现成办法。先聊想法，不写程序、不创建文件。
 ```
 
-**看回复时**　看这句话有没有说中你想省掉的步骤。说对了，把这句目标带到 02.1。
+**看回复时**　看它是否理解你真正想要的结果。说对了，把这句目标带到 02.1。
 
 接下来　[01.2想想意外情况](#edge-cases) · [02.1找现成办法](#github-research) · [01.3已有项目](#existing)
 
@@ -82,7 +83,7 @@
 
 ```text
 按刚才说的做法，帮我想想最容易出错的三种边界情况。比如没填完整、连点两次，或者做到一半中断。
-每种情况都告诉我，使用者会看到什么、怎样继续、原来的东西能不能保住。
+每种情况都告诉我，使用者会看到什么、怎样继续、已经填写或保存的内容会不会丢失。
 把这些容易出错的情况写成三条验收标准，说清我怎么试、该看到什么。暂时别改程序。
 ```
 
@@ -111,7 +112,7 @@
 
 > 可以继续　你能说出第一版要帮谁做完哪件事。下一步去找现成办法。
 >
-> 先停一下　如果第一版列了很多愿望，先选出只做一件也值得的那件事。
+> 先停一下　第一版先确定一项核心功能，把它做通；其他想法先记下来，以后再考虑。
 
 <a id="research"></a>
 ## 02　调研　有更省事的办法吗？
@@ -123,12 +124,14 @@
 
 **什么时候用**　准备自己动手之前。接着上次对话时，第一处可以填“刚才说的事”。
 
-**怎么填**　第一格沿用 01.1 的最后一句。第二格写平常用的设备，系统版本不知道可以不写。
+**怎么填**　第一格沿用 [01.1](#idea-prompt) 的最后一句。第二格写平常用的设备，系统版本不知道可以不写。
 
 [GitHub 代码托管](#term-hub) · [Open Source / LICENSE 开源与许可](#term-oss) · [Read-only 只读检查](#term-safe) · [Install / Package Manager 安装与依赖管理](#term-install) · [Upload 上传文件](#term-upload)
 
 ```text
-我想【上一步那句目标】，平时用【电脑或手机，知道系统名也可以写上】。
+我的目标是：
+【上一步概括的完整目标句】
+我平时用【电脑或手机，知道系统名也可以写上】。
 先看改个设置能不能办到，再查现成工具和 GitHub 上的开源项目。最多推荐三种，告诉我哪个最省事、怎么试、是否收费、资料要不要交给别人。
 能联网就附上依据，区分你实际试过的和只读过说明的。不能联网就直说。先别安装或上传文件。
 如果都不合适，建议第一版怎么做、怎样打开、我能怎样检查结果。
@@ -143,11 +146,11 @@
 
 **什么时候用**　现成办法能解决一部分，正在犹豫要不要继续。
 
-[Baseline 比较基准](#term-base) · [Install / Package Manager 安装与依赖管理](#term-install) · [Source Code 源代码](#term-source) · [Trade-off 取舍](#term-trade) · [Tech Stack 技术栈](#term-stack)
+[Baseline 比较基准](#term-base) · [Install / Package Manager 安装与依赖管理](#term-install) · [Source Code 源代码](#term-source) · [Trade-off 取舍](#term-trade) · [Tech Stack 技术栈](#term-stack) · [Open Source / LICENSE 开源与许可](#term-oss)
 
 ```text
 请用我现在的步骤和耗时做比较基准。沿用现在的办法、改现成项目、自己从头做，各要花多少工夫？
-把能省的步骤、安装难度、费用、以后谁来维护和换电脑的麻烦写在一张表里。要借用别人的代码，也请查清允许怎么用。
+把能省的步骤、安装难度、费用、以后谁来维护和换电脑的麻烦写在一张表里。要借用别人的代码，也请查清它的使用许可（License），确认允许怎样使用、修改和分发。
 这些取舍里，哪一点最影响我？请推荐一个办法。它需要哪些工具？用我的情况讲清这套技术栈的好处和代价。先不动我的文件。
 ```
 
@@ -196,7 +199,7 @@
 > 先停一下　最关键的一步还做不到时，先找原因，再决定要不要继续投入。
 
 <a id="spec"></a>
-## 03　写需求　怎样才算做对了？
+## 03　规格　怎样才算做对了？
 
 把“要好用”改成能亲手检查的一句话，比如“我按取消，再打开，原来的内容还在”。这就叫验收标准。先说清结果，具体怎么实现交给 AI。
 
@@ -208,7 +211,7 @@
 [Prototype 原型](#term-proto)
 
 ```text
-请从我上一次操作开始问，一次只问一件事。问清我先做什么、接着看到什么、最后想得到什么。
+请帮我把需求问清楚，一次只问一个关键问题。改善已有做法时，从现在怎样操作、哪里不方便问起；如果是新想法，就从使用场景和希望得到的结果问起。
 有几种做法时，先说我用起来会有什么不同，再告诉我你推荐哪种。看不出区别时，先画个简单的文字草图给我看。
 聊完帮我整理，先不改文件。
 ```
@@ -241,7 +244,7 @@
 
 **什么时候用**　想调整界面或操作顺序，光看文字想象不出来。
 
-**怎么填**　写从哪一步开始，到哪里结束。说不清可以先发 03.1。
+**怎么填**　写从哪一步开始，到哪里结束。说不清可以先发 [03.1](#coach)。
 
 [UI / User Interface 用户界面](#term-ui) · [UX / User Experience 使用体验](#term-ux) · [Prototype 原型](#term-proto)
 
@@ -279,7 +282,7 @@
 
 **什么时候用**　准备开工，或者换了一位助手接手。
 
-**怎么填**　用 01.1 确认的目标。换了对话还要把 03.4 的草稿一起发过去。
+**怎么填**　用 [01.1](#idea-prompt) 确认的目标。换了对话还要把 [03.4](#spec-prompt) 的草稿一起发过去。
 
 [Spec / SPEC.md 任务书](#term-spec) · [AGENTS.md 协作说明](#term-rules) · [Context Rot 上下文遗漏](#term-context) · [Agent / Agentic Coding 编程助手](#term-agent) · [Read-only 只读检查](#term-safe)
 
@@ -299,9 +302,13 @@
 <a id="develop"></a>
 ## 04　开发　先做一小步，试得动再继续
 
-先选一个你能找到的空文件夹，只放这次的新项目。用助手的“打开文件夹”或“选择项目”选中它。不同工具叫法会有区别。第一次按 → → 走。 和别人协作时，新项目改从 开始。已经在本机保存的项目先用 。
+先选一个你能找到的空文件夹，只放这次的新项目。用助手的“打开文件夹”或“选择项目”选中它。不同工具叫法会有区别。第一次按 [04.1](#local-first) → [04.4](#build) → [04.5](#self-check) 走。 和别人协作时，新项目改从 [04.10](#first-access) 开始。已经在本机保存的项目先用 [04.9](#where-next)。
 
-从哪一条开始？新项目先选一种保存方式。已经在做的项目，直接从“做一个功能”开始。拿不准文件夹选对没有，先请助手只看项目目录。
+### 从哪一条开始？
+
+新项目先选一种保存方式。已经在做的项目，直接从“做一个功能”开始。拿不准文件夹选对没有，先请助手只看项目目录。
+
+[先存本机](#local-first) · [新建私有仓库](#init) · [打开旧项目](#setup) · [做一个功能](#build) · [首次上传](#first-push)
 
 <a id="local-first"></a>
 ### 04.1 新项目先在本机存个起点 · 本机保存
@@ -323,11 +330,11 @@
 接下来　[04.4做第一个功能](#build) · [04.9查项目位置](#where-next) · [04.7确定要首次上传](#first-push)
 
 <a id="init"></a>
-### 04.2 先存一份起点，再上传第一版功能 · 建仓并上传
+### 04.2 创建私有仓库，先上传任务书 · 建仓并上传
 
 **什么时候用**　新项目已确认任务书，准备从第一天就使用 GitHub。已有项目请走 04.7 或 04.9。
 
-**怎么填**　用 04.10 核对过的账号，斜线后自己取个新名字。先在助手中选好空文件夹。
+**怎么填**　用 [04.10](#first-access) 核对过的账号，斜线后自己取个新名字。先在助手中选好空文件夹。
 
 [Spec / SPEC.md 任务书](#term-spec) · [Directory / Path 目录与路径](#term-dir) · [GitHub 代码托管](#term-hub) · [Repository / Repo 仓库](#term-repo) · [Private / Public 可见性](#term-vis) · [README.md 项目说明](#term-read) · [.gitignore 忽略规则](#term-ignore) · [Commit 提交](#term-commit) · [Secret / API Key 密钥](#term-secret) · [Push 推送](#term-push) · [main / Default branch 主分支](#term-main) · [Release 发行版](#term-release) · [Commit Hash / SHA 提交号](#term-hash) · [Branch 分支](#term-branch) · [Code 仓库文件页](#term-code)
 
@@ -364,13 +371,13 @@
 
 **什么时候用**　任务书已确认，或者只想做一项说得清的小改动。
 
-**怎么填**　第一次抄 03.4 的核心操作。以后更新用 07.32 查好的起点和 03.2 确认的改动。直接写“我做……，就能得到……”。
+**怎么填**　第一次抄 [03.4](#spec-prompt) 的核心操作。以后更新用 [07.32](#update-start) 查好的起点和 [03.2](#align) 确认的改动。直接写“我做……，就能得到……”。
 
-[Spec / SPEC.md 任务书](#term-spec) · [Directory / Path 目录与路径](#term-dir) · [Git 版本管理](#term-git) · [Branch 分支](#term-branch) · [Test Data 测试数据](#term-trial) · [README.md 项目说明](#term-read) · [Local / Remote 本地与远端](#term-remote) · [Push 推送](#term-push) · [Release 发行版](#term-release) · [Source Code 源代码](#term-source) · [Run / Test 试运行与测试](#term-operate)
+[Spec / SPEC.md 任务书](#term-spec) · [Directory / Path 目录与路径](#term-dir) · [Git 版本管理](#term-git) · [Branch 分支](#term-branch) · [Test Data 测试数据](#term-trial) · [README.md 项目说明](#term-read) · [Local / Remote 本地与远端](#term-remote) · [Push 推送](#term-push) · [Release 发行版](#term-release) · [Source Code 源代码](#term-source) · [Run / Test 试运行与测试](#term-operate) · [Commit 提交](#term-commit)
 
 ```text
 请读确认过的任务书，这次只做【这次要做的一件事】。如果你看不到任务书，请先让我把它贴过来。
-请先检查工作目录，保留已有内容。用 Git 时，从约定的起点另开开发分支，告诉我分支名和起点。首次用刚保存任务书的那版，以后用更新前查好的那版。没有 Git 就在选好的项目文件夹里做。
+请先检查工作目录，保留已有内容。用 Git 时，从约定的起点另开开发分支，告诉我分支名和起点。首次用保存任务书的那次提交，以后用 07.32 核对并确认的起点提交。没有 Git 就在选好的项目文件夹里做。
 请先把这件事从头到尾做通，按约定的假数据试一遍。把打开、使用和关闭的方法写进项目说明。
 告诉我该打开哪个文件，或者你能否直接帮我启动。需要我输入指令时，写清在哪儿输入、完整指令和应该看到的结果。先在本机做，不上传、不发布。
 ```
@@ -387,7 +394,7 @@
 [Spec / SPEC.md 任务书](#term-spec) · [Self-review 开发者自查](#term-self) · [Test Data 测试数据](#term-trial) · [Regression Test 回归测试](#term-reg) · [Lint 代码检查](#term-lint) · [Run / Test 试运行与测试](#term-operate) · [Source Code 源代码](#term-source) · [Reproduction 复现](#term-repro) · [Agent / Agentic Coding 编程助手](#term-agent)
 
 ```text
-请对照任务书逐条自查，用那组假数据试一次，再试一次出错后能不能继续。
+请对照任务书逐条自查，用任务书约定的测试数据试一次，再检查约定的出错情况能否恢复；尚未约定时先说明本次采用的输入和预期结果。
 如果原本就有能用的功能，再做回归测试，确认它们没有被这次修改弄坏。新项目没有旧功能，就换一组输入再试。
 请运行项目已有的代码检查（Lint）和测试，没设置的项目标明即可。核对有没有改到无关文件。
 把结果按“实际试过、只看过代码、还没检查”分开写。失败时告诉我怎样重现，先别继续改。
@@ -415,7 +422,9 @@
 
 接下来　[04.8已建仓，上传分支](#task-push) · [04.7第一次上传](#first-push) · [06.1本机取成品](#candidate) · [04.4接着做](#build) · [04.9先查位置](#where-next)
 
-准备上传时再选先确认仓库归谁、谁能看到。历史记录里藏着的密码，也可能跟着旧提交一起传出去。
+### 准备上传时再选
+
+先确认仓库归谁、谁能看到。历史记录里藏着的密码，也可能跟着旧提交一起传出去。
 
 <a id="first-push"></a>
 ### 04.7 把已有的本机记录第一次传上去 · 首次上传
@@ -445,9 +454,9 @@
 [Version 程序版本](#term-versionid) · [Branch 分支](#term-branch) · [Push 推送](#term-push) · [Commit 提交](#term-commit) · [main / Default branch 主分支](#term-main) · [Repository / Repo 仓库](#term-repo) · [Commits / History 提交历史](#term-history) · [Actions / Workflow 自动任务](#term-actions) · [Secret / API Key 密钥](#term-secret) · [Release 发行版](#term-release) · [Deploy 部署](#term-deploy) · [Local / Remote 本地与远端](#term-remote) · [Head / Compare · Base 来源与目标](#term-pair) · [Commit Hash / SHA 提交号](#term-hash) · [Pull Request / PR 合并请求](#term-pr) · [Merge 合并](#term-merge) · [Code 仓库文件页](#term-code)
 
 ```text
-请先比对我刚试过的版本、当前分支和要上传的提交。还有改动没保存、两边各有新进度或当前就在主分支，请先停。
+请先比对我刚试过的版本、当前分支和要上传的提交。还有改动没保存、本机和远端各有新提交或当前就在主分支，请先停。
 核对仓库地址、要上传的历史和自动任务。不要带入无关修改、密钥或私人数据，不能连带发布或上线。
-请只推送这条开发分支，不覆盖远端历史。给我仓库链接、来源分支、建议的目标分支、两边的提交号和提交链接。用一句话说清“要把谁放进谁”。
+请只推送这条开发分支，不覆盖远端历史。给我仓库链接、来源分支、建议的目标分支、两边的提交号和提交链接。用一句话说清从哪条来源分支合并到哪条目标分支。
 如果已有对应的合并请求，给我原链接。不要另开、合并或邀请别人。
 ```
 
@@ -506,11 +515,15 @@
 > 先停一下　只拿到了文件名，还不知道怎么打开，先让助手陪你试通。
 
 <a id="review"></a>
-## 05　检查　我怎么知道它真的做好了？
+## 05　审查　我怎么知道它真的做好了？
 
-自己试用从 05.1 开始。准备发给其他人检查，先开请求，再把同一份材料交给两位助手。
+自己试用从 05.1 开始。准备发给其他人检查，先开请求，再把同一份材料交给两位助手。[查看协作路线](#collaboration)
 
-什么时候需要 PR？合并请求（PR）把一批准备放进另一条分支的改动集中起来，方便大家提意见。两位助手说“没问题”，是两份检查结果。GitHub 上的 Approve，是评审人提交的批准。仓库要求谁批准，就等相应的人实际操作。
+### 什么时候需要 PR？
+
+合并请求（PR）把一批准备放进另一条分支的改动集中起来，方便大家提意见。**两位助手说“没问题”**，是两份检查结果。**GitHub 上的 Approve**，是评审人提交的批准。仓库要求谁批准，就等相应的人实际操作。
+
+[05.3发起请求](#pr) · [05.2有链接了](#review-snapshot) · [05.4请两位助手](#multi) · [05.12已有两份意见](#gather) · [05.8查审批和检查](#ci)
 
 <a id="pre-user"></a>
 ### 05.1 给我一份两分钟能照着做的试用步骤
@@ -553,7 +566,7 @@
 
 **什么时候用**　两条分支都已经传到 GitHub，准备发起合并请求。
 
-**怎么填**　直接抄 04.8 的来源和目标。普通更新通常送往主分支。实验版内部的小任务走 07.23。
+**怎么填**　直接抄 [04.8](#task-push) 的来源和目标。普通更新通常送往主分支。实验版内部的小任务走 [07.23](#experiment-pr)。
 
 [Branch 分支](#term-branch) · [Pull Request / PR 合并请求](#term-pr) · [Head / Compare · Base 来源与目标](#term-pair) · [Files changed 变更文件页](#term-changed) · [Deploy 部署](#term-deploy) · [Issue / Issues 问题单](#term-issue) · [Closes #… 自动关单](#term-closes) · [Commit Hash / SHA 提交号](#term-hash) · [Code Review 独立审查](#term-review) · [Merge 合并](#term-merge) · [GitHub 代码托管](#term-hub) · [Version 程序版本](#term-versionid) · [Agent / Agentic Coding 编程助手](#term-agent)
 
@@ -568,12 +581,14 @@
 
 接下来　[05.2整理检查材料](#review-snapshot) · [05.4已有材料，交叉评审](#multi) · [05.8看网页检查](#ci) · [05.10处理草稿](#ready)
 
-需要第二双眼睛时同一份材料，分开给两位助手。能委派就用 。不能委派就把 的回复分别和 、 一起发送，最后回开发对话用 汇总。
+### 需要第二双眼睛时
+
+同一份材料，分开给两位助手。能委派就用 [05.4](#multi)。不能委派就把 [05.2](#review-snapshot) 的回复分别和 [05.5](#audit)、[05.6](#black-box) 一起发送，最后回开发对话用 [05.12](#gather) 汇总。
 
 <a id="multi"></a>
 ### 05.4 让两位助手分别查代码、试程序
 
-**什么时候用**　能调度多个助手时，把 05.2 的材料和这条一起交给负责安排的人。
+**什么时候用**　能调度多个助手时，把 05.2 的材料和这条一起交给能分派任务的 AI 助手。
 
 [Agent / Agentic Coding 编程助手](#term-agent) · [Peer Review 交叉评审](#term-peer) · [Commit Hash / SHA 提交号](#term-hash) · [Spec / SPEC.md 任务书](#term-spec) · [Source Code 源代码](#term-source) · [Version 程序版本](#term-versionid) · [Comment 评论](#term-comment) · [Approval 审批](#term-approval) · [Merge 合并](#term-merge)
 
@@ -596,6 +611,7 @@
 [Read-only 只读检查](#term-safe) · [Code Review 独立审查](#term-review) · [Commit Hash / SHA 提交号](#term-hash) · [Permissions 访问权限](#term-access) · [Spec / SPEC.md 任务书](#term-spec) · [Diff 改动对比](#term-diff) · [Run / Test 试运行与测试](#term-operate) · [Source Code 源代码](#term-source) · [Comment 评论](#term-comment)
 
 ```text
+项目与检查材料：【在此粘贴 05.2 准备的同一份材料】
 请只读审查我附上的这版。先报出你实际看到的来源和目标提交号。对不上、没有权限或材料不足就停下说明。
 请对照任务书查看改动对比（Diff），检查漏做、额外改动和可能损坏旧数据的地方。指出现有测试有没有漏掉关键条件。
 每个问题先说使用时会发生什么，再给出文件位置和最短验证步骤。分清必须修、可改进和无法判断。只看过代码的结论要标为推测。
@@ -614,6 +630,7 @@
 [Black-box Testing 黑盒测试](#term-black) · [Commit Hash / SHA 提交号](#term-hash) · [Version 程序版本](#term-versionid) · [Test Environment 隔离测试](#term-envtest) · [Test Data 测试数据](#term-trial) · [Edge Case 边界情况](#term-edge) · [Reproduction 复现](#term-repro) · [Source Code 源代码](#term-source) · [Production 正式环境](#term-live) · [Comment 评论](#term-comment)
 
 ```text
+项目与检查材料：【在此粘贴 05.2 准备的同一份材料】
 请做黑盒测试。先报出你拿到的提交号，确认是指定版本。不要看实现和第一位的结论。
 在独立测试环境按说明操作，用给定的假数据核对结果。再自己设计几组输入，试边界情况、重复操作和出错后能否继续。
 给我最短复现步骤、输入、预期和实际结果。标出没法运行或没试到的部分。只报告实际做过的检查，不改代码、不碰正式服务、不在网上留言。
@@ -642,14 +659,16 @@
 
 接下来　[07.9独立复测](#retest) · [05.8查看自动检查](#ci)
 
-意见不一致，或者准备合并时发现问题就回到。修过之后，再看最新一版。
+### 意见不一致，或者准备合并时
+
+发现问题就回到[排错与修复](#issues-flow)。修过之后，再看最新一版。
 
 <a id="ci"></a>
 ### 05.8 GitHub 到底检查了哪一版？
 
 **什么时候用**　交叉评审完成后，打开同一个请求看自动检查。
 
-**怎么填**　从 05.3 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
+**怎么填**　从 [05.3](#pr) 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
 
 [Read-only 只读检查](#term-safe) · [Pull Request / PR 合并请求](#term-pr) · [Checks / CI 自动检查](#term-checks) · [Actions / Workflow 自动任务](#term-actions) · [Repository / Repo 仓库](#term-repo) · [Required checks 必需检查](#term-required) · [Local / Remote 本地与远端](#term-remote) · [Approval 审批](#term-approval) · [Permissions 访问权限](#term-access) · [Merge 合并](#term-merge) · [Peer Review 交叉评审](#term-peer) · [Run / Test 试运行与测试](#term-operate) · [Source Code 源代码](#term-source) · [Commit 提交](#term-commit)
 
@@ -704,7 +723,7 @@
 
 **什么时候用**　你已试过 07.11 的组合结果，且清楚要把改动放到哪里。
 
-**怎么填**　链接用 05.3 的原请求。目标抄 07.11 确认的接收方。实验版内部合并用 07.25。
+**怎么填**　链接用 [05.3](#pr) 的原请求。目标抄 [07.11](#conflict) 确认的接收方。实验版内部合并用 [07.25](#experiment-merge)。
 
 [Acceptance Criteria 验收标准](#term-ac) · [Pull Request / PR 合并请求](#term-pr) · [Merge 合并](#term-merge) · [Head / Compare · Base 来源与目标](#term-pair) · [Commit Hash / SHA 提交号](#term-hash) · [Draft / Ready for review 草稿与送审](#term-draft) · [Approval 审批](#term-approval) · [Required checks 必需检查](#term-required) · [Merge Conflict 合并冲突](#term-conflict) · [Actions / Workflow 自动任务](#term-actions) · [Protected Branch 分支保护](#term-protected) · [Release 发行版](#term-release) · [Deploy 部署](#term-deploy) · [Repository / Repo 仓库](#term-repo) · [Merged 已合并](#term-merged) · [Squash and merge 压缩合并](#term-squash) · [Branch 分支](#term-branch) · [Tag 版本标签](#term-tag) · [Commit 提交](#term-commit)
 
@@ -743,7 +762,7 @@
 <a id="release"></a>
 ## 06　发布　谁能拿到这一版？
 
-如果只给自己用，走 和 就够了。想给别人下载，先确认仓库里有你试过的那版，再决定是否要打包、标记和发布。真正更新正在运行的服务，才用 06.6。 刚合并 PR，先用 找出要发布的那一版。
+如果只给自己用，走 [06.1](#candidate) 和 [06.8](#local-finish) 就够了。想给别人下载，先确认仓库里有你试过的那版，再决定是否要打包、标记和发布。真正更新正在运行的服务，才用 06.6。 刚合并 PR，先用 [06.9](#verify-main) 找出要发布的那一版。
 
 <a id="candidate"></a>
 ### 06.1 换个空文件夹，看看能不能从头打开
@@ -803,7 +822,7 @@
 
 **什么时候用**　已确认要留哪个版本标记。正式版和实验版都要先说清起点。
 
-**怎么填**　正式版抄 06.9 确认的名字和提交链接。实验版用 07.21 的链接和独立标签名。已用过的正式版标签不要复用。
+**怎么填**　正式版抄 [06.9](#verify-main) 确认的名字和提交链接。实验版用 [07.21](#branch-push) 的链接和独立标签名。已用过的正式版标签不要复用。
 
 [Tag 版本标签](#term-tag) · [Commit Hash / SHA 提交号](#term-hash) · [Commit 提交](#term-commit) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [Stable / Experimental 正式版与实验版](#term-edition) · [Merge 合并](#term-merge) · [Assets 下载附件](#term-asset) · [Release 发行版](#term-release) · [Deploy 部署](#term-deploy) · [Version 程序版本](#term-versionid) · [Push 推送](#term-push)
 
@@ -823,7 +842,7 @@
 
 **什么时候用**　已确认版本、成品和哪些人可以下载。
 
-**怎么填**　第一格原样抄 06.4 的标签名。第二格抄 06.2 试过的文件名，或写“只提供源码”。不能只填“最新版”。
+**怎么填**　第一格原样抄 [06.4](#tag) 的标签名。第二格抄 [06.2](#package) 试过的文件名，或写“只提供源码”。不能只填“最新版”。
 
 [GitHub 代码托管](#term-hub) · [Release 发行版](#term-release) · [Tag 版本标签](#term-tag) · [Assets 下载附件](#term-asset) · [Source Code 源代码](#term-source) · [Changelog 更新说明](#term-change) · [Read access 读取权限](#term-readaccess) · [Actions / Workflow 自动任务](#term-actions) · [Deploy 部署](#term-deploy) · [Repository / Repo 仓库](#term-repo) · [Permissions 访问权限](#term-access) · [Stable / Experimental 正式版与实验版](#term-edition) · [Install / Package Manager 安装与依赖管理](#term-install) · [Version 程序版本](#term-versionid) · [Private / Public 可见性](#term-vis) · [Packaging 打包](#term-pack)
 
@@ -862,7 +881,7 @@
 
 **什么时候用**　发布完成，或者想核对使用者实际拿到的版本。
 
-**怎么填**　填 06.5 的下载页链接或 06.6 更新的服务入口。不要贴带登录凭据的地址。
+**怎么填**　填 [06.5](#publish) 的下载页链接或 [06.6](#deploy) 更新的服务入口。不要贴带登录凭据的地址。
 
 [Release 发行版](#term-release) · [Production 正式环境](#term-live) · [Permissions 访问权限](#term-access) · [Assets 下载附件](#term-asset) · [Directory / Path 目录与路径](#term-dir) · [Source Code 源代码](#term-source) · [Tag 版本标签](#term-tag) · [Version 程序版本](#term-versionid) · [Run / Test 试运行与测试](#term-operate) · [Database / Uploads 运行数据](#term-data) · [Issue / Issues 问题单](#term-issue)
 
@@ -894,22 +913,22 @@
 接下来　[A.2给下次留句话](#handoff) · [07.1发现问题](#reproduce) · [03.2想改一处](#align) · [07.16想单独试新点子](#branch-new)
 
 <a id="verify-main"></a>
-### 06.9 认准合并后的正式版本
+### 06.9 确认合并后准备发布的提交
 
 **什么时候用**　正式合并完成，准备发布。先确定这次到底要交付哪一版。
 
-**怎么填**　粘贴 05.11 给出的目标分支提交链接。不是原来的 PR 地址，也不是开发分支上最后那次提交。
+**怎么填**　粘贴 [05.11](#merge) 给出的目标分支提交链接。不是原来的 PR 地址，也不是开发分支上最后那次提交。
 
-[Merge 合并](#term-merge) · [Commit Hash / SHA 提交号](#term-hash) · [Head / Compare · Base 来源与目标](#term-pair) · [Commit 提交](#term-commit) · [Stable / Experimental 正式版与实验版](#term-edition) · [main / Default branch 主分支](#term-main) · [Directory / Path 目录与路径](#term-dir) · [Version 程序版本](#term-versionid) · [Run / Test 试运行与测试](#term-operate) · [Release 发行版](#term-release) · [Changelog 更新说明](#term-change) · [Packaging 打包](#term-pack) · [Repository / Repo 仓库](#term-repo) · [Push 推送](#term-push) · [Source Code 源代码](#term-source)
+[Merge 合并](#term-merge) · [Commit Hash / SHA 提交号](#term-hash) · [Head / Compare · Base 来源与目标](#term-pair) · [Commit 提交](#term-commit) · [Stable / Experimental 正式版与实验版](#term-edition) · [main / Default branch 主分支](#term-main) · [Directory / Path 目录与路径](#term-dir) · [Version 程序版本](#term-versionid) · [Run / Test 试运行与测试](#term-operate) · [Release 发行版](#term-release) · [Changelog 更新说明](#term-change) · [Packaging 打包](#term-pack) · [Repository / Repo 仓库](#term-repo) · [Push 推送](#term-push) · [Source Code 源代码](#term-source) · [Branch 分支](#term-branch)
 
 ```text
-请从【合并后的提交链接】找到目标分支上的那次提交。先确认它是本次认可的正式版本，和刚才试合并的结果一致。主分支后来又前进了，请列出差异，不要自行换成最新的。
+请从【合并后的提交链接】找到目标分支上的那次提交。先确认它是本次核准用于发布的提交，和刚才试合并的结果一致。主分支后来又前进了，请列出差异，不要自行换成最新的。
 请在独立目录打开这次提交，再试一次关键功能。不要动我原来的目录。版本不符或测试失败就停下。
 对照上次发行版，建议这次的版本号并写一小段更新说明。首次发布就说明建议的起点。若程序里显示的版本还要改，请先告诉我，不要偷偷改完直接打包。
 给我仓库、提交号、版本号建议和实测结果。先不上传或发布。
 ```
 
-**看回复时**　先确认版本号。需要改源码或补文件，就走一轮开发和检查再回来。没有要改的，再从这个提交取成品。
+**看回复时**　先确认版本号。需要改源码或补文件，就走一轮开发和检查再回来。没有要改的，再用这个提交制作下载包或准备源码发行。
 
 接下来　[06.1独立试用](#candidate) · [06.2需制作下载包](#package) · [06.4只发源码](#tag) · [07.32要改文件](#update-start) · [07.1测试失败](#reproduce)
 
@@ -918,7 +937,7 @@
 
 **什么时候用**　发现下载错版、打不开，或预期的人没有权限。
 
-**怎么填**　填 06.5 返回的发行页链接，补一句谁遇到了什么现象。
+**怎么填**　填 [06.5](#publish) 返回的发行页链接，补一句谁遇到了什么现象。
 
 [Release 发行版](#term-release) · [Tag 版本标签](#term-tag) · [Assets 下载附件](#term-asset) · [Changelog 更新说明](#term-change) · [Private / Public 可见性](#term-vis) · [Packaging 打包](#term-pack) · [Permissions 访问权限](#term-access) · [Rollback 回退](#term-rollback) · [Patch release 修订版](#term-correction) · [Retest 复测](#term-ret) · [Source Code 源代码](#term-source) · [Acceptance Criteria 验收标准](#term-ac) · [Version 程序版本](#term-versionid)
 
@@ -937,11 +956,15 @@
 > 先停一下　安装包对不上、可能发给不该收到的人，或无法恢复数据，先解决再发布。
 
 <a id="iterate"></a>
-## 07　改进　遇到问题，还是想试新点子？
+## 07　迭代　遇到问题，还是想试新点子？
 
-做完第一版，用几天再决定。没有要改的可以。发现问题，从 查原因。只想改一点，用 。要保留旧版另做实验，再用 。 发布后要在稳定版上继续开发，先用 核对起点。
+单独使用本章或换到新对话时，先写明 GitHub 仓库地址或本机项目路径。修 Bug 走 07.1；提出功能建议可直接用 [07.2](#issue) 记录使用场景、当前不足和期望效果，先不改代码。没有 GitHub 仓库时，先请助手在对话中整理草稿，不为记建议另建仓库。
 
-出了问题，从哪一步开始查？把“我怎么做、原本以为会怎样、实际怎样”写清。报错只摘必要部分，发出前去掉个人信息、账号和密钥。
+做完第一版，用几天再决定。没有要改的可以[收工](#handoff)。发现问题，从 [07.1](#reproduce) 查原因。只想改一点，用 [03.2](#align)。要保留旧版另做实验，再用 [07.16](#branch-new)。 发布后要在稳定版上继续开发，先用 [07.32](#update-start) 核对起点。
+
+### 出了问题，从哪一步开始查？
+
+把“我怎么做、原本以为会怎样、实际怎样”写清。报错只摘必要部分，发出前去掉个人信息、账号和密钥。
 
 <a id="reproduce"></a>
 ### 07.1 先帮我找原因，别急着改
@@ -953,9 +976,10 @@
 [Test Data 测试数据](#term-trial) · [Reproduction 复现](#term-repro) · [Version 程序版本](#term-versionid) · [Bug 程序错误](#term-bug) · [Root Cause 根本原因](#term-root) · [Source Code 源代码](#term-source)
 
 ```text
-我做了【最后几步操作】，本来以为会【预期结果】，实际却【屏幕上看到的情况】。
-请先用假数据照做一次。如果能复现这个问题，找出最少要做哪几步。以前正常过，就对比上次的版本。第一次打开就失败，也请从启动步骤查起。
-这是程序错误（Bug），还是操作或设置的问题？请分开说你看见的事实和推测，告诉我怎样确认根本原因。没重现就告诉我还需要什么信息。先不改代码。
+项目：【项目名及 GitHub 仓库地址或本机项目路径】
+我正在使用【版本号；不知道就写不清楚】。我做了【最后几步操作】，本来以为会【预期结果】，实际却【屏幕上看到的情况】。
+请先核对项目和版本，用测试数据尝试复现。如果能复现，找出最少要做哪几步；以前正常过，就对比相关版本；第一次启动就失败，请从启动步骤查起。
+这是程序错误（Bug），还是操作、设置或运行环境的问题？请分开说明事实和推测，告诉我怎样确认根本原因。没复现就说明还需要什么信息。先不改代码。
 ```
 
 **看回复时**　已经找到原因并决定修，再选 07.5。问题偶尔出现就用 07.3。只是操作方法不对，请它按正确步骤带你再试一次。
@@ -967,14 +991,16 @@
 
 **什么时候用**　希望以后能找回这件事，并且同意在仓库里留下记录。
 
-**怎么填**　第一格用项目网页地址，第二格用 07.1 里的三句话。发出后仓库的读者可能看见。
+**怎么填**　填仓库地址、简短主题和详细说明。Bug 可沿用 [07.1](#reproduce) 的操作、预期与实际结果；功能建议写使用场景和期望改进。发出后仓库的读者可能看见。
 
-[Repository / Repo 仓库](#term-repo) · [Issue / Issues 问题单](#term-issue) · [Comment 评论](#term-comment) · [Source Code 源代码](#term-source) · [Release 发行版](#term-release) · [Reproduction 复现](#term-repro)
+[Repository / Repo 仓库](#term-repo) · [Issue / Issues 问题单](#term-issue) · [Comment 评论](#term-comment) · [Source Code 源代码](#term-source) · [Release 发行版](#term-release) · [Reproduction 复现](#term-repro) · [GitHub 代码托管](#term-hub) · [Tag 版本标签](#term-tag)
 
 ```text
-请在【仓库】的 Issues 里查找【问题或建议】，包括已经关闭的记录。
-找到同一个问题就只在评论里补充新信息。没找到再建一条，说明我做了什么、期待什么、实际怎样。如果是新想法，就写希望改善哪一步。
-去掉私人内容，不能确定是否适合发出时先给我看草稿。发完给我问题单（Issue）链接，告诉我以后在哪看进展。暂不改代码。
+我同意在 GitHub 仓库【仓库地址或账号名/仓库名】记录这件事。
+简短主题：【问题或建议的标题】
+详细说明：【当前版本及具体情况；Bug 写复现步骤、预期与实际结果；功能建议写使用场景、当前不足和期望效果】
+请先搜索相关 Issues，包括已经关闭的记录。已有同一主题时，只有确实有新信息才补充相关评论；没有新信息就只返回原 Issue 链接。没有同主题记录，再新建 Issue 并使用合适的 bug 或 enhancement 标签（若仓库已有）。
+去掉密码、密钥和私人资料；不能确定是否适合发出时先给我看草稿。返回 Issue 链接，告诉我以后在哪看进展。本次不改代码。
 ```
 
 **看回复时**　打开链接核对描述。修已发布的错误先用 07.1 重现，再用 07.32 确认起点。新建议可直接选起点。
@@ -1015,7 +1041,9 @@
 
 接下来　[07.5本机修复](#minimal-fix) · [05.7补测试](#external)
 
-找到了原因，再修只在本机试选第一条。已经安排在 GitHub 上一起检查，才需要后面的操作。
+### 找到了原因，再修
+
+只在本机试选第一条。已经安排在 GitHub 上一起检查，才需要后面的操作。
 
 <a id="minimal-fix"></a>
 ### 07.5 只修这个问题，并防止它再出现 · 本机修复
@@ -1039,11 +1067,12 @@
 
 **什么时候用**　问题已经重现，准备通过 GitHub 交付修复。
 
-**怎么填**　填 07.2 的链接，带上 07.1 的复现步骤和 07.32 选定的起点。
+**怎么填**　先填写项目位置及复现材料，再填 [07.2](#issue) 的 Issue 链接；材料应包括 [07.1](#reproduce) 的复现步骤和 [07.32](#update-start) 确认的起点。
 
 [Issue / Issues 问题单](#term-issue) · [Starting point 分支起点](#term-branchpoint) · [Head / Compare · Base 来源与目标](#term-pair) · [Branch 分支](#term-branch) · [Reproduction 复现](#term-repro) · [Regression Test 回归测试](#term-reg) · [Deploy 部署](#term-deploy) · [Commit 提交](#term-commit) · [Push 推送](#term-push) · [Pull Request / PR 合并请求](#term-pr) · [Commit Hash / SHA 提交号](#term-hash) · [Closes #… 自动关单](#term-closes) · [Merge 合并](#term-merge) · [Release 发行版](#term-release) · [GitHub 代码托管](#term-hub) · [Agent / Agentic Coding 编程助手](#term-agent) · [Version 程序版本](#term-versionid)
 
 ```text
+项目与复现材料：【项目名及仓库地址或本机路径；07.1 的复现步骤和 07.32 确认的起点】
 请修复【问题单链接】里已经确认的问题。先核对上一步选定的分支起点和目标分支，确认不会带入不相关的新功能。没说清就先问我。
 从这个起点另开开发分支。先重现旧问题，再修复并补回归测试。列出修前失败、修后通过的证据，检查原有功能。
 确认没有无关或私密内容、不会意外上线后，才提交并推送修复，向约定的目标分支发起合并请求。已有同一请求就沿用。
@@ -1054,14 +1083,16 @@
 
 接下来　[05.2重新走交叉评审](#review-snapshot) · [07.9先独立复测](#retest) · [05.8查网页](#ci)
 
-有人提出修改意见以后先分清哪些会影响使用，哪些只是个人偏好。每修一轮，都要认准新的提交号。
+### 有人提出修改意见以后
+
+先分清哪些会影响使用，哪些只是个人偏好。每修一轮，都要认准新的提交号。
 
 <a id="pr-comment"></a>
 ### 07.7 把讨论整理成我能判断的几件事
 
 **什么时候用**　合并请求下有很多留言，看不出先做哪件。
 
-**怎么填**　从 05.3 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
+**怎么填**　从 [05.3](#pr) 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
 
 [Read-only 只读检查](#term-safe) · [Pull Request / PR 合并请求](#term-pr) · [Conversation 讨论页](#term-conv) · [Files changed 变更文件页](#term-changed) · [Source Code 源代码](#term-source) · [Comment 评论](#term-comment)
 
@@ -1079,7 +1110,7 @@
 
 **什么时候用**　意见来自聊天或网页都可以。回到开发对话，把选定的意见一起交给它。
 
-**怎么填**　用 05.3 的链接和 05.12 或 07.7 里选好的编号。换了对话要附上每条意见的具体内容。
+**怎么填**　用 [05.3](#pr) 的链接和 [05.12](#gather) 或 [07.7](#pr-comment) 里选好的编号。换了对话要附上每条意见的具体内容。
 
 [Pull Request / PR 合并请求](#term-pr) · [Head / Compare · Base 来源与目标](#term-pair) · [Commit 提交](#term-commit) · [Reproduction 复现](#term-repro) · [Regression Test 回归测试](#term-reg) · [Run / Test 试运行与测试](#term-operate) · [Push 推送](#term-push) · [Deploy 部署](#term-deploy) · [Branch 分支](#term-branch) · [Commit Hash / SHA 提交号](#term-hash) · [Retest 复测](#term-ret) · [Comment 评论](#term-comment) · [Merge 合并](#term-merge)
 
@@ -1099,7 +1130,7 @@
 
 **什么时候用**　修过一轮，希望确认问题真的解决了。
 
-**怎么填**　贴原来失败的步骤，加上 07.8 返回的新提交链接。还没上传就用 05.2 的本机版本说明。
+**怎么填**　贴原来失败的步骤，加上 [07.8](#pr-update) 返回的新提交链接。还没上传就用 [05.2](#review-snapshot) 的本机版本说明。
 
 [Commit Hash / SHA 提交号](#term-hash) · [Code Review 独立审查](#term-review) · [Test Data 测试数据](#term-trial) · [Root Cause 根本原因](#term-root) · [Run / Test 试运行与测试](#term-operate) · [Side Effect 副作用](#term-side)
 
@@ -1118,7 +1149,7 @@
 
 **什么时候用**　准备给其他参与者一个明确答复。
 
-**怎么填**　从 05.3 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
+**怎么填**　从 [05.3](#pr) 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
 
 [Pull Request / PR 合并请求](#term-pr) · [Conversation 讨论页](#term-conv) · [Comment 评论](#term-comment) · [Retest 复测](#term-ret) · [Commit 提交](#term-commit) · [Run / Test 试运行与测试](#term-operate) · [Version 程序版本](#term-versionid)
 
@@ -1137,7 +1168,7 @@
 
 **什么时候用**　准备合并时，无论有没有冲突提示都先核对两条分支。
 
-**怎么填**　从 05.3 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
+**怎么填**　从 [05.3](#pr) 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
 
 [Pull Request / PR 合并请求](#term-pr) · [Commit Hash / SHA 提交号](#term-hash) · [Code Review 独立审查](#term-review) · [Git Worktree 独立工作目录](#term-work) · [Merge 合并](#term-merge) · [Directory / Path 目录与路径](#term-dir) · [Local / Remote 本地与远端](#term-remote) · [Merge Conflict 合并冲突](#term-conflict) · [Spec / SPEC.md 任务书](#term-spec) · [Regression Test 回归测试](#term-reg) · [Run / Test 试运行与测试](#term-operate) · [Test Environment 隔离测试](#term-envtest) · [Push 推送](#term-push) · [Branch 分支](#term-branch) · [Head / Compare · Base 来源与目标](#term-pair)
 
@@ -1152,14 +1183,16 @@
 
 接下来　[05.1亲手试合并结果](#pre-user) · [05.2两端有变化](#review-snapshot) · [07.8明确后修原分支](#pr-update) · [07.7先梳理分歧](#pr-comment)
 
-问题解决了，或者想退回去关闭问题单只改变跟踪状态。需要撤回代码时先做评估，尤其留意后来保存的新数据。
+### 问题解决了，或者想退回去
+
+关闭问题单只改变跟踪状态。需要撤回代码时先做评估，尤其留意后来保存的新数据。
 
 <a id="close"></a>
 ### 07.12 给已解决的问题补上依据，再关单 · 关闭问题单
 
 **什么时候用**　已在约定的版本上复测通过。
 
-**怎么填**　填 07.2 的原问题单链接。先确认你试过修好的那一版。
+**怎么填**　填 [07.2](#issue) 的原问题单链接。先确认你试过修好的那一版。
 
 [Issue / Issues 问题单](#term-issue) · [Retest 复测](#term-ret) · [Source Code 源代码](#term-source) · [Version 程序版本](#term-versionid) · [Release 发行版](#term-release) · [Deploy 部署](#term-deploy)
 
@@ -1215,7 +1248,7 @@
 
 **什么时候用**　已经确定要撤销哪次提交，希望先看效果。
 
-**怎么填**　用 07.14 找出的那次错误提交号。不要填最后一个正常版本的编号。
+**怎么填**　用 [07.14](#revert) 找出的那次错误提交号。不要填最后一个正常版本的编号。
 
 [Version 程序版本](#term-versionid) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [git revert 撤销提交](#term-revert) · [Commit 提交](#term-commit) · [Commits / History 提交历史](#term-history) · [Merge Conflict 合并冲突](#term-conflict) · [Test Data 测试数据](#term-trial) · [main / Default branch 主分支](#term-main) · [Push 推送](#term-push) · [Database / Uploads 运行数据](#term-data)
 
@@ -1229,18 +1262,21 @@
 
 接下来　[05.1验收效果](#pre-user) · [05.5请人复核](#audit)
 
-想试新点子，又怕影响好用的旧版从稳定版本另开一条分支，代码就可以分开改。还要检查两版会把资料写到哪里，否则试用时也可能改到正式资料。
+### 想试新点子，又怕影响好用的旧版
+
+从稳定版本另开一条分支，代码就可以分开改。还要检查两版会把资料写到哪里，否则试用时也可能改到正式资料。
 
 <a id="branch-new"></a>
 ### 07.16 从确认过的稳定版单独试新东西 · 本机建分支
 
 **什么时候用**　正式版照常用，同时想试一种新做法。
 
-**怎么填**　第一格抄 06.4 记录的标签名或对应的提交号。第二格写你想试的新变化。没有 Git 就先用 04.10 查准备条件。
+**怎么填**　先填写项目位置，再填 [06.4](#tag) 记录的稳定版标签或提交号，以及这次想试的新变化。没有 Git 就先用 [04.10](#first-access) 查准备条件。
 
-[Tag 版本标签](#term-tag) · [Commit Hash / SHA 提交号](#term-hash) · [Starting point 分支起点](#term-branchpoint) · [main / Default branch 主分支](#term-main) · [Release 发行版](#term-release) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [Git Worktree 独立工作目录](#term-work) · [Stable / Experimental 正式版与实验版](#term-edition) · [Directory / Path 目录与路径](#term-dir) · [Test Data 测试数据](#term-trial) · [Push 推送](#term-push)
+[Tag 版本标签](#term-tag) · [Commit Hash / SHA 提交号](#term-hash) · [Starting point 分支起点](#term-branchpoint) · [main / Default branch 主分支](#term-main) · [Release 发行版](#term-release) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [Git Worktree 独立工作目录](#term-work) · [Stable / Experimental 正式版与实验版](#term-edition) · [Directory / Path 目录与路径](#term-dir) · [Test Data 测试数据](#term-trial) · [Push 推送](#term-push) · [Git 版本管理](#term-git)
 
 ```text
+项目：【项目名及仓库地址或本机项目路径】
 我想从【稳定版的标签或提交号】开始试【新的想法】。先确认分支起点，保留主分支和已发布标签不变。
 请另建一条本地实验分支，告诉我分支名和实际起点。遇到同名分支或原来还有没保存的改动时先停。
 如果需要同时打开两版，请用 Git Worktree 给实验版单独的目录。两版都要查清读写的资料和连接的服务。实验只用假数据，分不开就不要启动。
@@ -1256,12 +1292,13 @@
 
 **什么时候用**　第一次在实验分支上做功能，或接着之前的实验往下做。
 
-**怎么填**　第一格写 07.16 返回的分支名。第二格只填这次想看到的变化。
+**怎么填**　先填写项目位置，再填 [07.16](#branch-new) 返回的实验分支名和这次希望看到的变化。
 
-[Branch 分支](#term-branch) · [Directory / Path 目录与路径](#term-dir) · [Test Data 测试数据](#term-trial) · [Stable / Experimental 正式版与实验版](#term-edition) · [Push 推送](#term-push) · [Merge 合并](#term-merge)
+[Branch 分支](#term-branch) · [Directory / Path 目录与路径](#term-dir) · [Test Data 测试数据](#term-trial) · [Stable / Experimental 正式版与实验版](#term-edition) · [Push 推送](#term-push) · [Merge 合并](#term-merge) · [Local / Remote 本地与远端](#term-remote)
 
 ```text
-请找到之前做【实验内容】的分支和目录，先告诉我上次做到哪一步。找不到、两边进度不同或有未保存的改动时先问我。
+项目：【项目名及仓库地址或本机项目路径】
+请找到实验分支【实验分支名】及其工作目录，先告诉我上次做到哪一步。找不到、本机与远端进度不同或有未保存的改动时先问我。
 确认用的是单独的测试数据后，只在实验版做【这次要试的变化】，完成后实际试一次，并确认正式版没被改变。
 告诉我怎么看到新效果，暂不上传或合并。
 ```
@@ -1292,11 +1329,12 @@
 
 **什么时候用**　实验版做出第一步，想知道正式用户会不会受到影响。
 
-**怎么填**　填 07.16 建立的实验分支名或 07.21 的提交链接。
+**怎么填**　先填写项目位置，再填 [07.16](#branch-new) 建立的实验分支名，或 [07.21](#branch-push) 返回的提交链接。
 
 [Read-only 只读检查](#term-safe) · [Stable / Experimental 正式版与实验版](#term-edition) · [main / Default branch 主分支](#term-main) · [Update Channel Isolation 更新渠道隔离](#term-channel) · [Release 发行版](#term-release) · [Dependency 依赖](#term-dep) · [Commit 提交](#term-commit)
 
 ```text
+项目：【项目名及仓库地址或本机项目路径】
 请只读比较【实验版】和它开始时的正式版，再看看当前主分支后来又修了什么。
 列出实验版独有的变化、还没带过来的正式修复，以及两边是否会共用资料或更新渠道。哪些地方可能影响原来的使用者？
 告诉我判断依据和安全的验证办法，不改文件、不发布。
@@ -1342,7 +1380,9 @@
 
 接下来　[07.19独立复查](#experiment-review) · [07.17继续实验](#branch-resume) · [07.22分出小任务](#experiment-child) · [07.26选去向](#branch-choice) · [A.2先收工](#handoff)
 
-实验比较大时，可以再分一小步只在实验版里改一个功能，想单独检查通过再放回来时，用下面三条。简单实验可直接。
+### 实验比较大时，可以再分一小步
+
+只在实验版里改一个功能，想单独检查通过再放回来时，用下面三条。简单实验可直接[比较去向](#branch-choice)。
 
 <a id="experiment-child"></a>
 ### 07.22 从实验版再分出一项小任务 · 本机修改
@@ -1367,7 +1407,7 @@
 
 **什么时候用**　小任务分支和实验分支都已上传，想先交给大家检查。
 
-**怎么填**　第一格是 07.22 建的小任务分支，第二格是它从哪条实验分支开始的。不要写反。
+**怎么填**　第一格是 [07.22](#experiment-child) 建的小任务分支，第二格是它从哪条实验分支开始的。不要写反。
 
 [Branch 分支](#term-branch) · [Pull Request / PR 合并请求](#term-pr) · [Head / Compare · Base 来源与目标](#term-pair) · [main / Default branch 主分支](#term-main) · [Release 发行版](#term-release) · [Commit Hash / SHA 提交号](#term-hash) · [Files changed 变更文件页](#term-changed) · [Scope 改动范围](#term-scope) · [Merge 合并](#term-merge) · [Push 推送](#term-push)
 
@@ -1386,11 +1426,12 @@
 
 **什么时候用**　主分支、实验分支和小任务分支都在，容易混淆。
 
-**怎么填**　从 05.3 的回复复制链接，或到 GitHub 的 Pull requests 打开对应请求，复制地址栏中的链接。
+**怎么填**　先填项目位置，再从 [07.23](#experiment-pr) 的回复复制实验 PR 链接，或到 GitHub 的 Pull requests 打开对应实验请求并复制链接。
 
 [Pull Request / PR 合并请求](#term-pr) · [Commit Hash / SHA 提交号](#term-hash) · [Test Environment 隔离测试](#term-envtest) · [Stable / Experimental 正式版与实验版](#term-edition) · [Merge 合并](#term-merge) · [Test Data 测试数据](#term-trial) · [Run / Test 试运行与测试](#term-operate) · [Local / Remote 本地与远端](#term-remote) · [Acceptance Criteria 验收标准](#term-ac) · [main / Default branch 主分支](#term-main) · [Branch 分支](#term-branch)
 
 ```text
+项目：【项目名及仓库地址或本机项目路径】
 请核对【合并请求链接】的来源和目标，记录两端的提交号。与上次检查不符先停。用三个独立的测试环境，分别检查正式版原有操作、实验版新增操作、合入小任务后的结果。
 用相同的假数据，写出每版应该怎样、实际怎样、哪里退步了。不能分开测试就先说明原因。
 只在本机试，给我打开组合结果的办法，方便亲自验收。不正式合并。
@@ -1405,7 +1446,7 @@
 
 **什么时候用**　试合并结果已经验收，不打算改正式版。
 
-**怎么填**　第一格是 07.23 的请求地址，第二格是接收改动的实验分支。先核对 07.24 的结果。
+**怎么填**　第一格是 [07.23](#experiment-pr) 的请求地址，第二格是接收改动的实验分支。先核对 [07.24](#experiment-compare) 的结果。
 
 [Acceptance Criteria 验收标准](#term-ac) · [Pull Request / PR 合并请求](#term-pr) · [Branch 分支](#term-branch) · [Version 程序版本](#term-versionid) · [Repository / Repo 仓库](#term-repo) · [Approval 审批](#term-approval) · [Required checks 必需检查](#term-required) · [Merge Conflict 合并冲突](#term-conflict) · [main / Default branch 主分支](#term-main) · [Release 发行版](#term-release) · [Deploy 部署](#term-deploy) · [Merge 合并](#term-merge) · [Commit Hash / SHA 提交号](#term-hash) · [Stable / Experimental 正式版与实验版](#term-edition) · [Head / Compare · Base 来源与目标](#term-pair)
 
@@ -1419,14 +1460,16 @@
 
 接下来　[07.18复测实验版](#experiment-test) · [07.26决定去向](#branch-choice) · [07.17接着做实验](#branch-resume)
 
-试完了，决定这份实验的去向可以暂时保留，等想清楚再决定。保留分支不会自动把实验版交给使用者。
+### 试完了，决定这份实验的去向
+
+可以暂时保留，等想清楚再决定。保留分支不会自动把实验版交给使用者。
 
 <a id="branch-choice"></a>
 ### 07.26 合回主线、单独维护，还是停在这里？
 
 **什么时候用**　实验已经有了结果，还不确定值不值得继续。
 
-**怎么填**　填 07.16 建立的实验分支名。拿不准用 04.9 先查，不要猜。
+**怎么填**　填 [07.16](#branch-new) 建立的实验分支名。拿不准用 [04.9](#where-next) 先查，不要猜。
 
 [Read-only 只读检查](#term-safe) · [Branch 分支](#term-branch) · [main / Default branch 主分支](#term-main) · [Merge Conflict 合并冲突](#term-conflict) · [Merge 合并](#term-merge) · [Prompt 提示词](#term-prompt)
 
@@ -1464,7 +1507,7 @@
 
 **什么时候用**　准备给愿意试用的人提供下载。先看这次发布会不会影响正式版用户。
 
-**怎么填**　填实验版专用的标签名。没有就先按 06.4 核对，别借用正式版的标签。
+**怎么填**　填实验版专用的标签名。没有就先按 [06.4](#tag) 核对，别借用正式版的标签。
 
 [Stable / Experimental 正式版与实验版](#term-edition) · [Custom Updater 程序自带的更新功能](#term-updater) · [Test Environment 隔离测试](#term-envtest) · [Version 程序版本](#term-versionid) · [Release 发行版](#term-release) · [Tag 版本标签](#term-tag) · [Assets 下载附件](#term-asset) · [GitHub 代码托管](#term-hub) · [Pre-release 预发布版](#term-pre) · [Production 正式环境](#term-live)
 
@@ -1483,12 +1526,12 @@
 
 **什么时候用**　已决定独立维护，也确定了新的私有仓库位置。
 
-**怎么填**　第一格来自 07.16，第二格填自己的账号和新的私有仓库名。想保留原来的项目不受影响，先核对目标。
+**怎么填**　第一格来自 [07.16](#branch-new)，第二格填自己的账号和新的私有仓库名。想保留原来的项目不受影响，先核对目标。
 
 [Branch 分支](#term-branch) · [Commits / History 提交历史](#term-history) · [Private / Public 可见性](#term-vis) · [Repository / Repo 仓库](#term-repo) · [Open Source / LICENSE 开源与许可](#term-oss) · [Release 发行版](#term-release) · [Configuration 配置](#term-setting) · [Database / Uploads 运行数据](#term-data) · [Test Data 测试数据](#term-trial) · [Run / Test 试运行与测试](#term-operate) · [Assets 下载附件](#term-asset) · [Deploy 部署](#term-deploy)
 
 ```text
-我同意把【实验分支】保留历史迁到【新私有仓库名】。先检查哪些历史和文件会过去，是否有别人的私密内容、许可限制或会自动运行的发布任务。目标已存在或有疑问就先停。
+我同意把【实验分支】保留历史迁到【账号名/新私有仓库名】。先检查哪些历史和文件会过去，是否有别人的私密内容、许可限制或会自动运行的发布任务。目标已存在或有疑问就先停。
 只迁移已批准的内容，不带真实配置和用户数据。完成后从新仓库另取一份，按说明用假数据试运行。
 告诉我保留了什么、哪些问题记录和下载附件还在原处。保留原仓库和分支，不上线。
 ```
@@ -1502,7 +1545,7 @@
 
 **什么时候用**　想收起或删除实验，先了解后果。
 
-**怎么填**　填 07.16 建立的实验分支名。拿不准用 04.9 先查，不要猜。
+**怎么填**　填 [07.16](#branch-new) 建立的实验分支名。拿不准用 [04.9](#where-next) 先查，不要猜。
 
 [Read-only 只读检查](#term-safe) · [Branch 分支](#term-branch) · [Tag 版本标签](#term-tag) · [Stash 临时收起](#term-stash) · [Push 推送](#term-push) · [Test Data 测试数据](#term-trial) · [Local / Remote 本地与远端](#term-remote)
 
@@ -1521,7 +1564,7 @@
 
 **什么时候用**　已经读完清单，确认没有独有内容，也确实要删除指定分支。
 
-**怎么填**　沿用 07.30 的清单，明确是仅本机、仅远端还是两边。任何一项说不准都不要发。
+**怎么填**　沿用 [07.30](#branch-retire) 的清单，明确是仅本机、仅远端还是两边。任何一项说不准都不要发。
 
 [Repository / Repo 仓库](#term-repo) · [Branch 分支](#term-branch) · [Local / Remote 本地与远端](#term-remote) · [Commit Hash / SHA 提交号](#term-hash) · [Directory / Path 目录与路径](#term-dir) · [main / Default branch 主分支](#term-main) · [Protected Branch 分支保护](#term-protected) · [Tag 版本标签](#term-tag) · [Version 程序版本](#term-versionid)
 
@@ -1540,14 +1583,19 @@
 
 **什么时候用**　发布之后又有想改的功能，或者要修只在旧版出现的问题。
 
-**怎么填**　用 06.7 实际查到的版本加一句想改什么。有问题单就贴 07.2 的链接。
+**怎么填**　填写项目仓库、[06.7](#release-check) 实际查到的使用版本、本次改动和可选 Issue 链接；不知道版本时写“不清楚”。
 
-[Issue / Issues 问题单](#term-issue) · [Version 程序版本](#term-versionid) · [Stable / Experimental 正式版与实验版](#term-edition) · [main / Default branch 主分支](#term-main) · [Starting point 分支起点](#term-branchpoint) · [Commit 提交](#term-commit) · [Release 发行版](#term-release) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [Head / Compare · Base 来源与目标](#term-pair) · [Acceptance Criteria 验收标准](#term-ac)
+[Issue / Issues 问题单](#term-issue) · [Version 程序版本](#term-versionid) · [Stable / Experimental 正式版与实验版](#term-edition) · [main / Default branch 主分支](#term-main) · [Starting point 分支起点](#term-branchpoint) · [Commit 提交](#term-commit) · [Release 发行版](#term-release) · [Local / Remote 本地与远端](#term-remote) · [Branch 分支](#term-branch) · [Head / Compare · Base 来源与目标](#term-pair) · [Acceptance Criteria 验收标准](#term-ac) · [Tag 版本标签](#term-tag) · [Commit Hash / SHA 提交号](#term-hash)
 
 ```text
-这次我想【要改的地方或问题单链接】。请先查使用者拿到的版本、上次正式版和现在的主分支，看看三者差在哪里。
-告诉我这次的分支起点应该选哪一次提交，改好后准备合到哪里。修旧版本时，特别说明会不会把还没发布的新功能也带进去。
-请检查本机是否仍在旧开发分支上，还有没有未保存的修改。给我建议的起点、目标分支和验收办法。先只查看，不动文件。
+项目：【仓库地址或账号名/仓库名】
+当前使用者拿到的版本：【版本号或发行版链接；不清楚就写不清楚】
+本次希望修改：【功能或问题】
+相关 Issue：【链接；没有就写无】
+请核对使用者实际拿到的发行版、对应标签和提交号，并与当前主分支及正在开发的分支比较，说明差别。
+建议从哪次提交开始开发、以后合并到哪条目标分支，并说明原因。只修旧版时，特别说明怎样避免把尚未发布的新功能一起带入。
+检查本机当前分支及未保存的修改，给出推荐起点、目标分支和验收办法。
+这次只核对并建议，不创建或切换分支、不修改文件、不提交、不推送。
 ```
 
 **看回复时**　一般更新可以从核对过的主分支开始。若只想修旧版，又不想带上主线新功能，先明确旧版的维护分支和发布范围，再开工。
@@ -1561,16 +1609,20 @@
 <a id="archive"></a>
 ## A　收工存档　我今天做的东西，明天还能找到吗？
 
-只在本机继续，做一次就能记下选中的改动。想换电脑，再把它上传。代码以外的真实资料、附件和密码，需要另行保管。
+只在本机继续，做一次[本机提交](#commit)就能记下选中的改动。想换电脑，再把它上传。代码以外的真实资料、附件和密码，需要另行保管。
 
-收工时问清四件事存在哪里？存进了哪些改动？哪些试过了？下次还缺哪些本机资料？让助手把这四件事说清，再关掉对话。
+### 收工时问清四件事
+
+存在哪里？存进了哪些改动？哪些试过了？下次还缺哪些本机资料？让助手把这四件事说清，再关掉对话。
+
+[只在本机留一版](#commit) · [同时上传](#push) · [只写交接说明](#handoff) · [改坏了怎么办](#revert)
 
 <a id="push"></a>
 ### A.1 今天做到这里，保存并上传 · 保存并上传
 
 **什么时候用**　确定愿意上传当前工作，并且已经约定了仓库和分支。
 
-**怎么填**　用一句话描述今天做完的事。仓库和分支没说好时先用 04.9。
+**怎么填**　用一句话描述今天做完的事。仓库和分支没说好时先用 [04.9](#where-next)。
 
 [Push 推送](#term-push) · [Branch 分支](#term-branch) · [Stage / Add 暂存](#term-stage) · [Commits / History 提交历史](#term-history) · [Run / Test 试运行与测试](#term-operate) · [Commit 提交](#term-commit) · [Deploy 部署](#term-deploy) · [Source Code 源代码](#term-source) · [Local / Remote 本地与远端](#term-remote) · [GitHub 代码托管](#term-hub) · [Commit Hash / SHA 提交号](#term-hash) · [Backup 备份](#term-savecopy) · [Merge 合并](#term-merge) · [Release 发行版](#term-release) · [Repository / Repo 仓库](#term-repo)
 
@@ -1626,7 +1678,7 @@
 
 **什么时候用**　已经拿到上次的交接说明或提交链接。
 
-**怎么填**　把 A.2 的交接说明或 A.1 的提交链接贴进来。原来的电脑还没上传时先别覆盖任何一边。
+**怎么填**　把 [A.2](#handoff) 的交接说明或 [A.1](#push) 的提交链接贴进来。原来的电脑还没上传时先别覆盖任何一边。
 
 [Handoff 交接说明](#term-handover) · [Commit Hash / SHA 提交号](#term-hash) · [Repository / Repo 仓库](#term-repo) · [Branch 分支](#term-branch) · [Version 程序版本](#term-versionid) · [Clone 克隆](#term-clone) · [Directory / Path 目录与路径](#term-dir) · [Local / Remote 本地与远端](#term-remote) · [Fetch 获取远端记录](#term-fetch) · [Pull / Fast-forward 拉取并整合](#term-pull) · [Runtime Environment 运行环境](#term-runtime) · [.env / .env.example 本机配置](#term-env) · [Secret / API Key 密钥](#term-secret) · [Test Data 测试数据](#term-trial) · [Push 推送](#term-push) · [Configuration 配置](#term-setting)
 
@@ -1645,7 +1697,7 @@
 
 **什么时候用**　想验证上传的代码能不能在新目录里独立运行。
 
-**怎么填**　填 A.1 实际核对过的提交链接，不能只贴首页。
+**怎么填**　填 [A.1](#push) 实际核对过的提交链接，不能只贴首页。
 
 [Push 推送](#term-push) · [Commit Hash / SHA 提交号](#term-hash) · [Repository / Repo 仓库](#term-repo) · [Directory / Path 目录与路径](#term-dir) · [Version 程序版本](#term-versionid) · [Secret / API Key 密钥](#term-secret) · [Database 数据库](#term-db) · [Test Data 测试数据](#term-trial) · [Source Code 源代码](#term-source) · [Configuration 配置](#term-setting)
 

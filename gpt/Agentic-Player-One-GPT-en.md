@@ -53,7 +53,7 @@ Start from a known stable revision. Verify the two copies use separate data befo
 [07.16 Start an experiment beside the stable version](#branch-new) → [07.18 Make sure the two copies cannot interfere](#experiment-test) → [07.17 Continue the experiment](#branch-resume) → [05.1 Try it yourself in two minutes](#pre-user) → [04.6 Save the work you accepted](#commit) → [07.19 Ask another agent to inspect the experiment](#experiment-review) → [07.21 Keep the experiment on GitHub](#branch-push) → [07.26 Decide what happens to the experiment](#branch-choice)
 
 <a id="idea"></a>
-## 01 · Find the idea
+## 01 · Ideate
 
 **What would you like to make easier?**
 
@@ -123,7 +123,7 @@ Keep this read-only.
 **Pause if needed** If the list keeps growing, pick the one result worth having on its own.
 
 <a id="research"></a>
-## 02 · Explore options
+## 02 · Research
 
 **Could something simpler work?**
 
@@ -208,7 +208,7 @@ Show the result, limitations and any temporary files left behind.
 **Pause if needed** If you already have what you need, you can stop here.
 
 <a id="spec"></a>
-## 03 · Agree on a plan
+## 03 · Specify
 
 **How will you know it works?**
 
@@ -315,7 +315,7 @@ Do not edit files.
 **Pause if needed** If two people could read a requirement differently, ask for a concrete example.
 
 <a id="develop"></a>
-## 04 · Make a first version
+## 04 · Develop
 
 **What can you try today?**
 
@@ -541,7 +541,7 @@ Do not create anything yet.
 **Pause if needed** If you cannot name the folder or branch, use 04.9 before saving or sharing.
 
 <a id="review"></a>
-## 05 · Test and review
+## 05 · Review
 
 **How do you know it works?**
 
@@ -791,7 +791,7 @@ Do not edit, post or count either report as GitHub approval.
 **Pause if needed** If the code has changed since the review, repeat the affected checks.
 
 <a id="release"></a>
-## 06 · Share a version
+## 06 · Release
 
 **What will another person receive?**
 
@@ -995,7 +995,9 @@ Do not move a tag, remove files or change production.
 **Pause if needed** A missing file or a different revision means the trial did not cover the download.
 
 <a id="iterate"></a>
-## 07 · Improve it
+## 07 · Iterate
+
+When using this chapter on its own or in a new chat, name the repository or local project path first. For a feature request, use 07.2 to record the use case, current gap and desired result without inventing a bug. If there is no GitHub repository, ask for a draft in the chat instead of creating a repository.
 
 **A repair, an update or an experiment?**
 
@@ -1011,6 +1013,8 @@ Describe what you did and what you saw. Remove private details from any message.
 [Reproduction](#term-repro) · [Bug](#term-bug) · [Test Data](#term-trial) · [Version](#term-versionid) · [Log](#term-log) · [Run / Test](#term-operate) · [Root Cause](#term-root)
 
 ```text
+Project: [project name and GitHub repository URL or local project path]
+Current version: [version; write unknown if needed]
 I [action].
 I expected [result], but saw [actual result].
 Help me reproduce this bug safely with test data.
@@ -1029,15 +1033,15 @@ No edits yet.
 
 Use when you want a shared record. Check the repository audience first.
 
-[Repository / Repo](#term-repo) · [Issue / Issues](#term-issue) · [Version](#term-versionid) · [Secret / API Key](#term-secret)
+[Repository / Repo](#term-repo) · [Issue / Issues](#term-issue) · [Version](#term-versionid) · [Secret / API Key](#term-secret) · [GitHub](#term-hub) · [Comment](#term-comment) · [Bug](#term-bug)
 
 ```text
-In [owner/name], look for a matching issue.
-If one exists, show me the link and stop.
-Otherwise I approve opening one issue with a short title, version, steps, expected and actual results, or the improvement I want.
-Exclude secrets and private details.
-Stop if the report could expose sensitive information.
-Return its URL.
+I approve recording this in GitHub repository [repository URL or owner/name].
+Short topic: [problem or suggestion title]
+Details: [current version and context; for a bug give reproduction steps, expected and actual results; for a feature give the use case, current gap and desired result]
+Search related Issues, including closed records, before creating anything. If the same topic exists, add a relevant comment only when there is genuinely new information. With no new information, return the existing Issue link only. If there is no matching topic, open one Issue with a suitable bug or enhancement label if available.
+Exclude passwords, secrets and private details. Show me a draft first if sharing is uncertain.
+Return the Issue URL and explain how to follow progress. Do not edit code.
 ```
 
 **Look for** Keep the issue link. Agree whether “done” means merged or available to users.
@@ -1364,6 +1368,7 @@ Give an independent reviewer the stable and experimental commit IDs or a checked
 [Stable / Experimental](#term-edition) · [Starting point](#term-branchpoint) · [Diff](#term-diff) · [Test Data](#term-trial) · [Commit Hash / SHA](#term-hash)
 
 ```text
+Project: [project name and repository URL or local project path]
 Compare the experiment with its starting point.
 Review the diff for accidental access to real data, unexpected network calls and changes that could reach stable users.
 Try a safe failure using test data.
@@ -1611,19 +1616,21 @@ Verify what remains.
 ### Start the next update
 
 <a id="update-start"></a>
-### 07.32 · Start the next update · New branch
+### 07.32 · Start the next update · Read-only
 
-Start with the release users actually have. Use 07.1 first for a bug.
+Fill in the project, current user version, requested change and optional Issue URL. Start with the release users actually have. Use 07.1 first for a bug.
 
-[Release](#term-release) · [Tag](#term-tag) · [Commit Hash / SHA](#term-hash) · [main / Default branch](#term-main) · [Starting point](#term-branchpoint) · [Local / Remote](#term-remote) · [Branch](#term-branch)
+[Release](#term-release) · [Tag](#term-tag) · [Commit Hash / SHA](#term-hash) · [main / Default branch](#term-main) · [Starting point](#term-branchpoint) · [Local / Remote](#term-remote) · [Branch](#term-branch) · [Version](#term-versionid) · [Issue / Issues](#term-issue) · [Commit](#term-commit) · [Acceptance Criteria](#term-ac) · [Read-only](#term-safe)
 
 ```text
-Find the release users have, its tag and commit ID.
-Compare that point with the current default branch and open work.
-Recommend a starting point for [one fix or improvement].
-Explain what else would ship.
-Once I confirm it, create a separate local branch for this task and report its name.
-Keep the old release intact.
+Project: [repository URL or owner/name]
+Current user version: [version or release URL; write unknown if needed]
+Requested change: [one fix or improvement]
+Related Issue: [URL; write none if absent]
+Verify the release users actually have, its tag and commit ID. Compare it with the current default branch and open work.
+Recommend the starting commit and eventual target branch, with reasons. For an old-version repair, explain how to avoid shipping unreleased features.
+Inspect the current local branch and unsaved changes. Report the starting point, target branch and acceptance checks.
+Keep this read-only. Do not create or switch branches, edit files, commit or push.
 ```
 
 **Look for** For a repair use 07.6. For a feature agree on the change in 03.2 and repeat the review and release steps.
