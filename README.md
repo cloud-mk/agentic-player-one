@@ -34,7 +34,7 @@
 
 | 版本 | 在线阅读 (HTML) | GitHub 阅读 (Markdown) | 适合怎么读 |
 | --- | --- | --- | --- |
-| **GPT 版**（84 条提示词） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-zh-CN.html) | [阅读原文](gpt/Agentic-Player-One-GPT-zh-CN.md) | 把每个决定拆得更细，适合边做边看“什么时候发、怎么填、看完回复怎么办”（如唠叨的母亲） |
+| **GPT 版**（按完整任务选择） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-zh-CN.html) | [阅读原文](gpt/Agentic-Player-One-GPT-zh-CN.md) | 从实际需求开始，附填法、例子、回复判断和下一步；可直接从确认意见进入开发、测试与 PR |
 | **Gemini 版**（33 条提示词） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-zh-CN.html) | [阅读原文](gemini/Agentic-Player-One-Gemini-zh-CN.md) | 用高频提示词带你先走一遍全程，附常用操作速查（如干练的父亲） |
 
 选一版就能开始，两版编号各自独立。

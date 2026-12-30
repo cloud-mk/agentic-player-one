@@ -34,14 +34,14 @@ Enjoy the journey!
 
 | Edition | Read online (HTML) | Read on GitHub (Markdown) | Best for |
 | --- | --- | --- | --- |
-| **GPT** (84 prompts) | [Read online](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-en.html) | [Read on GitHub](gpt/Agentic-Player-One-GPT-en.md) | Walking through individual decisions—what to ask, what to fill in, and how to read the reply (like a caring, nagging mom) |
+| **GPT** (choose a complete task) | [Read online](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-en.html) | [Read on GitHub](gpt/Agentic-Player-One-GPT-en.md) | Start with a real need; follow examples, filling guidance, reply checks and next steps, including an agreed plan through implementation, tests and a PR |
 | **Gemini** (33 prompts) | [Read online](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-en.html) | [Read on GitHub](gemini/Agentic-Player-One-Gemini-en.md) | Taking a shorter route through all seven stages, with quick references for common tasks (like a crisp, no-nonsense dad) |
 
 Pick either edition to get started. Each has its own numbering.
 
 ## Getting Started
 
-1. **Pick the right prompt.** For your first project, start at `01 Ideate`; if you already have a project, jump straight to the problem in front of you. You can practice the first few steps right in chat; from `04 Build` onward, your AI agent needs access to your local or cloud workspace folder and the ability to run programs.
+1. **Pick the right prompt.** For your first project, start at `01 Ideate`; if you already have a project, jump straight to the problem in front of you. You can practice the first few steps right in chat; from `04 Develop` onward, your AI agent needs access to your local or cloud workspace folder and the ability to run programs.
 2. **Rewrite the prompt template in your own words.** Replace the placeholder text inside the brackets with a clear description of your actual situation and needs.
 3. **Test, fix, and refine.** Share how the project actually behaves with your AI agent. Whenever the result doesn't match what you expected, use a prompt template to pinpoint the cause, then give clear instructions to fix, back up, and iterate in a disciplined way.
 

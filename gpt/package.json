@@ -1,0 +1,14 @@
+{
+  "name": "agentic-player-one-gpt-handbook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development-only generation and checks for the standalone GPT handbook",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/build.cjs --check",
+    "test": "node --test --test-concurrency=1 tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.55.0"
+  }
+}

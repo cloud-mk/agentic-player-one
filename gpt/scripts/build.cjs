@@ -1,0 +1,114 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { tasks, sections, terms, quick, ui, resources } = require('../src/content.cjs');
+const root = path.resolve(__dirname, '..');
+const termMap = new Map(terms.map(term => [term.id, term]));
+const token = /\{\{([a-z-]+)\|([^{}]+)\}\}/g;
+const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const plain = value => value.replace(token, (_, id, label) => label);
+const used = value => [...new Set([...value.matchAll(token)].map(match => match[1]))];
+function validate() {
+  const ids = new Set();
+  for (const item of tasks) {
+    if (ids.has(item.id)) throw new Error(`Duplicate task ${item.id}`);
+    ids.add(item.id);
+    if (!sections.some(section => section.id === item.section)) throw new Error(`Unknown section ${item.section}`);
+    for (const locale of ['zh','en']) {
+      if (!ui[locale].actions[item.action]) throw new Error(`Unknown action ${item.action}`);
+      for (const key of ['title','when','fill','example','prompt','look']) if (!item[locale][key]?.trim()) throw new Error(`Missing ${locale}.${item.id}.${key}`);
+      for (const id of used(item[locale].prompt)) if (!termMap.has(id)) throw new Error(`Unknown term ${id} in ${item.id}`);
+      if (/\{\{|\}\}/.test(plain(item[locale].prompt))) throw new Error(`Unparsed token in ${item.id}`);
+      const placeholders = item[locale].prompt.match(locale === 'zh' ? /【[^】]*】/g : /\[[^\]]*\]/g) || [];
+      if (placeholders.some(part => part.includes('{{'))) throw new Error(`Term inside a placeholder in ${item.id}`);
+    }
+    if (used(item.zh.prompt).sort().join(',') !== used(item.en.prompt).sort().join(',')) throw new Error(`Bilingual concept drift in ${item.id}`);
+  }
+  for (const item of tasks) for (const id of item.next) if (!ids.has(id)) throw new Error(`Missing next ${item.id} -> ${id}`);
+  for (const id of quick) if (!ids.has(id)) throw new Error(`Missing quick entry ${id}`);
+}
+function formatPrompt(item, locale) {
+  let index = 0;
+  const source = item[locale].prompt;
+  let result = '';
+  let cursor = 0;
+  const placeholders = value => escape(value).replace(locale === 'zh' ? /【[^】]*】/g : /\[[^\]]*\]/g, '<mark>$&</mark>');
+  for (const match of source.matchAll(token)) {
+    result += placeholders(source.slice(cursor, match.index));
+    result += `<a class="word" id="word-${item.id}-${index++}" data-term="${match[1]}" href="#term-${match[1]}">${escape(match[2])}</a>`;
+    cursor = match.index + match[0].length;
+  }
+  return result + placeholders(source.slice(cursor));
+}
+const file = (locale, ext) => `Agentic-Player-One-GPT-${locale === 'zh' ? 'zh-CN' : 'en'}.${ext}`;
+const label = (item, locale) => `${item.number} ${item[locale].title}`;
+function html(locale) {
+  const text = ui[locale];
+  const other = locale === 'zh' ? 'en' : 'zh';
+  const activeTerms = new Set(tasks.flatMap(item => used(item[locale].prompt)));
+  const glossary = terms.filter(term => activeTerms.has(term.id));
+  const data = { ui:text, terms:Object.fromEntries(glossary.map(term => [term.id, {definition:term[`${locale}Definition`]}])), tasks:Object.fromEntries(tasks.map(item => [item.id, label(item,locale)])) };
+  const body = sections.map(section => `<section class="step" id="${section.id}" tabindex="-1">
+<div class="section-heading"><span class="chapter-number">${section.number}</span><h2>${escape(section[locale])}</h2></div><p class="section-description">${escape(section[`${locale}Description`])}</p>
+${tasks.filter(item => item.section === section.id).map(item => {
+  const content = item[locale];
+  return `<article class="task" id="${item.id}" data-action="${item.action}" data-number="${item.number}" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">${item.number}</span>${escape(content.title)}</h3><span class="action">${escape(text.actions[item.action])}</span></summary><div class="task-body">
+<p class="guide when"><strong>${text.when}</strong>${escape(content.when)}</p>
+<p class="guide fill"><strong>${text.fill}</strong>${escape(content.fill)}</p>
+<p class="guide example"><strong>${text.example}</strong>${escape(content.example)}</p>
+<div class="task-tools"><div class="term-tags" aria-label="${text.terms}">${used(content.prompt).map(id => `<a class="term-tag" id="tag-${item.id}-${id}" data-term="${id}" href="#term-${id}">${escape(termMap.get(id).en)}</a>`).join('')}</div><button class="copy" data-copy="prompt-${item.id}" id="copy-${item.id}">${text.copy}</button></div>
+<blockquote class="prompt-text" id="prompt-${item.id}" tabindex="0">${formatPrompt(item,locale)}</blockquote>
+<p class="guide look"><strong>${text.look}</strong>${escape(content.look)}</p>
+<nav class="next" aria-label="${text.next}"><strong>${text.next}</strong>${item.next.map(id => { const next = tasks.find(t => t.id === id); return `<a data-context id="next-${item.id}-${id}" href="#${id}">${escape(label(next,locale))}</a>`; }).join('')}</nav>
+</div></details></article>`;
+}).join('\n')}
+</section>`).join('\n');
+  return `<!DOCTYPE html>
+<html lang="${text.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(text.subtitle)}"><title>${escape(text.title)} · GPT</title><style>${fs.readFileSync(path.join(root,'src/page.css'),'utf8')}</style></head>
+<body><a class="skip" href="#start">${text.start}</a>
+<header class="topbar"><a class="brand" href="#start">Agentic Player One <span class="muted">/ GPT</span></a><div class="controls"><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">${text.menu}</button><label>${text.font}<select id="font-size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label><button id="theme-toggle" aria-label="${text.theme}">◐</button><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language}</a><a href="${file(locale,'md')}">${text.md}</a></div></header>
+<div class="layout"><nav class="sidebar" id="sidebar" aria-label="${text.map}"><a href="#start">${text.start}</a><p class="small">${text.map}</p>${sections.map(section => `<a href="#${section.id}"><b>${section.number}</b>${escape(section[locale])}</a>`).join('')}<a href="#glossary">${text.glossary}</a></nav>
+<main><div class="legacy" id="legacy-warning" hidden tabindex="-1">${text.legacy} <a href="#start">${text.start}</a><button id="dismiss-legacy">${text.dismiss}</button></div>
+<section class="hero" id="start" tabindex="-1"><p class="eyebrow">${text.edition}</p><h1>${text.title}</h1><p class="lead">${text.subtitle}</p><p>${text.intro}</p><ol class="intro-list">${text.instructions.map(item => `<li>${escape(item)}</li>`).join('')}</ol><h2>${text.quick}</h2><div class="quick-grid">${quick.map(id => { const item=tasks.find(t=>t.id===id); return `<a class="quick-link" data-context id="quick-${id}" href="#${id}"><b>${item.number}</b><span>${escape(item[locale].title)}</span><span aria-hidden="true">→</span></a>`; }).join('')}</div><p class="scope-note">${text.scope}</p></section>
+${body}
+<section class="step" id="glossary" tabindex="-1"><h2>${text.glossary}</h2><p class="section-description">${text.glossaryIntro}</p><div class="glossary-grid">${glossary.map(term => `<article class="term-entry" id="term-${term.id}" tabindex="-1"><h3>${escape(term[locale])}${locale === 'zh' ? `<span class="term-english" lang="en">${escape(term.en)}</span>` : ''}</h3><p>${escape(term[`${locale}Definition`])}</p></article>`).join('\n')}</div></section>
+<section class="resources" id="resources" tabindex="-1"><h2>${text.resources}</h2><ul>${resources.map(([title,url])=>`<li><a href="${url}">${escape(title)}</a></li>`).join('')}</ul></section>
+<footer><p>${text.license} <a href="../LICENSE">LICENSE</a> · <a href="../TRADEMARK.md">TRADEMARK</a> · <a href="../index.html">Agentic Player One</a></p></footer></main></div>
+<aside class="tooltip" id="term-tooltip" role="tooltip" hidden><p id="tooltip-definition"></p><a id="tooltip-full" data-context href="#glossary">${text.full}</a></aside>
+<div class="source-return" id="source-return" hidden><span id="source-label"></span><button id="return-button">${text.return}</button></div><p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+<script type="application/json" id="reader-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script>${fs.readFileSync(path.join(root,'src/reader.js'),'utf8')}</script></body></html>
+`;
+}
+function markdown(locale) {
+  const text = ui[locale];
+  const other = locale === 'zh' ? 'en' : 'zh';
+  const activeTerms = new Set(tasks.flatMap(item => used(item[locale].prompt)));
+  const link = id => { const item=tasks.find(t=>t.id===id); return `[${label(item,locale)}](#${id})`; };
+  const lines = [`# ${text.title} · GPT`, '', `[${text.language}](${file(other,'md')}) · [HTML](${file(locale,'html')})`, '', text.subtitle, '', text.intro, '', ...text.instructions.map((item,index) => `${index+1}. ${item}`), '', `## ${text.quick}`, '', ...quick.map(id => `- ${link(id)}`), '', text.scope, '', `## ${text.map}`, '', ...sections.map(section=>`- [${section.number} ${section[locale]}](#${section.id})`), `- [${text.glossary}](#glossary)`, ''];
+  for (const section of sections) {
+    lines.push(`<a id="${section.id}"></a>`, '', `## ${section.number} ${section[locale]}`, '', section[`${locale}Description`], '');
+    for (const item of tasks.filter(t=>t.section===section.id)) {
+      const content = item[locale];
+      lines.push(`<a id="${item.id}"></a>`, '', `### ${label(item,locale)}`, '', `**${text.actions[item.action]}**`, '', `**${text.when}：** ${content.when}`, '', `**${text.fill}：** ${content.fill}`, '', `**${text.example}：** ${content.example}`, '', `${text.terms}：${used(content.prompt).map(id=>`[${termMap.get(id).en}](#term-${id})`).join(' · ')}`, '', '```text', plain(content.prompt), '```', '', `**${text.look}：** ${content.look}`, '', `**${text.next}：** ${item.next.map(link).join(' · ')}`, '');
+    }
+  }
+  lines.push('<a id="glossary"></a>', '', `## ${text.glossary}`, '', text.glossaryIntro, '');
+  for (const term of terms.filter(t=>activeTerms.has(t.id))) lines.push(`<a id="term-${term.id}"></a>`, '', `### ${term[locale]}${locale==='zh'?` / ${term.en}`:''}`, '', term[`${locale}Definition`], '');
+  lines.push(`## ${text.resources}`, '', ...resources.map(([title,url])=>`- [${title}](${url})`), '', `${text.license} [LICENSE](../LICENSE) · [TRADEMARK](../TRADEMARK.md)`, '');
+  return lines.join('\n');
+}
+function outputs() {
+  validate();
+  return Object.fromEntries(['zh','en'].flatMap(locale => [[file(locale,'html'),html(locale)], [file(locale,'md'),markdown(locale)]]));
+}
+if (require.main === module) {
+  let mismatch = false;
+  for (const [name,value] of Object.entries(outputs())) {
+    const target = path.join(root,name);
+    if (process.argv.includes('--check')) {
+      if (!fs.existsSync(target) || fs.readFileSync(target,'utf8') !== value) { console.error(`Out of date: ${name}`); mismatch=true; }
+    } else { fs.writeFileSync(target,value); console.log(`Generated ${name}`); }
+  }
+  if (mismatch) process.exitCode=1;
+  else if (process.argv.includes('--check')) console.log('Four handbook outputs match their source.');
+}
+module.exports = { outputs, html, markdown, plain, used, validate };
