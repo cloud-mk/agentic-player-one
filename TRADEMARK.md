@@ -6,7 +6,7 @@
 
 Agentic Player One™ 是 cloud-mk 用于标识本系列手册的名称。™ 表示品牌主张，不表示已注册。
 
-依据本项目[许可证第 4 条](LICENSE)发布或分发修改版、译本、节选改编版等衍生作品时，**须另取一个主标题**，除非事先获得 cloud-mk 的书面许可。封面、扉页、网站和发布页上使用的主标题都须符合这一要求。
+依据本项目[许可证第 2 条](LICENSE)发布或分发修改版、译本、节选改编版等衍生作品时，**须另取一个主标题**，除非事先获得 cloud-mk 的书面许可。封面、扉页、网站和发布页上使用的主标题都须符合这一要求。
 
 | 场景 | 如何使用名称 |
 | --- | --- |
@@ -21,7 +21,7 @@ Agentic Player One™ 是 cloud-mk 用于标识本系列手册的名称。™ �
 
 cloud-mk uses **Agentic Player One™** to identify this series of guides. The ™ symbol signals a brand claim and does not indicate registration.
 
-Under [Section 4 of the license](LICENSE), anyone publishing or distributing a modified or derivative edition, including a translation or abridgment, **must choose a distinct primary title** unless cloud-mk has given prior written permission. Use that title on the cover, title page, website, and release listing.
+Under [Section 2 of the license](LICENSE), anyone publishing or distributing a modified or derivative edition, including a translation or abridgment, **must choose a distinct primary title** unless cloud-mk has given prior written permission. Use that title on the cover, title page, website, and release listing.
 
 | Situation | How to use the name |
 | --- | --- |

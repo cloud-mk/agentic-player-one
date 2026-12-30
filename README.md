@@ -169,10 +169,10 @@ Extract the ZIP and open `index.html`, or open any guide’s HTML file on its ow
 
 ## License · 许可
 
-Copyright © 2026 cloud-mk · [Agentic Player One™ License 1.1](LICENSE) · [名称使用规范 / Name policy](TRADEMARK.md)
+Copyright © 2026 cloud-mk · [Agentic Player One™ License 1.2](LICENSE) · [名称使用规范 / Name policy](TRADEMARK.md)
 
-本许可保留原有的 NO CLAUDE 条款。除非事先获得 cloud-mk 的书面许可，发布或分发译本、改编版等衍生作品须另取主标题。可以在来源说明中使用原名。[v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) 仍适用其随附的 MITNC-1.0。
+除非事先获得 cloud-mk 的书面许可，发布或分发译本、改编版等衍生作品须另取主标题。可以在来源说明中使用原名。[v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) 仍适用其随附的许可。
 
-The NO CLAUDE terms remain in force. Published or distributed translations and other modified editions must have a distinct primary title unless cloud-mk gives prior written permission. You may credit the original by name. [v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) retains its original MITNC-1.0 license.
+Published or distributed translations and other modified editions must have a distinct primary title unless cloud-mk gives prior written permission. You may credit the original by name. [v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) retains its original license.
 
 书名向《头号玩家》致意。The title is a nod to *Ready Player One*.
