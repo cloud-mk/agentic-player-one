@@ -1,4 +1,4 @@
-# Agentic-Player-One
+# Agentic Player One™
 
 ## 跟着提示词学开发
 
@@ -6,7 +6,7 @@
 
 **Learn agentic coding by building software with an AI coding agent.** Prompts guide you through a real project. Technical terms and GitHub features appear when you need them. Even if you’ve never programmed, you can learn a reliable development process one conversation at a time.
 
-[中文设计理念](#设计理念) · [Read the philosophy in English](#how-we-learn) · [在线选读 / Read online](https://cloud-mk.github.io/agentic-player-one/) · [整套下载 / Download ZIP](https://github.com/cloud-mk/agentic-player-one/releases/download/v1.0.0/Agentic-Player-One-v1.0.0.zip) · [发行说明 / Release notes](https://github.com/cloud-mk/agentic-player-one/releases/tag/v1.0.0)
+[中文设计理念](#设计理念) · [Read the philosophy in English](#how-we-learn) · [在线选读 / Read online](https://cloud-mk.github.io/agentic-player-one/) · [当前整套下载 / Download main ZIP](https://github.com/cloud-mk/agentic-player-one/archive/refs/heads/main.zip) · [历史版本 / v1.0.0](https://github.com/cloud-mk/agentic-player-one/releases/tag/v1.0.0)
 
 ## 选一本开始 · Choose a guide
 
@@ -169,6 +169,10 @@ Extract the ZIP and open `index.html`, or open any guide’s HTML file on its ow
 
 ## License · 许可
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) · Copyright © 2026 cloud-mk
+Copyright © 2026 cloud-mk · [Agentic Player One™ License 1.1](LICENSE) · [名称使用规范 / Name policy](TRADEMARK.md)
+
+本许可保留原有的 NO CLAUDE 条款。除非事先获得 cloud-mk 的书面许可，发布或分发译本、改编版等衍生作品须另取主标题。可以在来源说明中使用原名。[v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) 仍适用其随附的 MITNC-1.0。
+
+The NO CLAUDE terms remain in force. Published or distributed translations and other modified editions must have a distinct primary title unless cloud-mk gives prior written permission. You may credit the original by name. [v1.0.0](https://github.com/cloud-mk/agentic-player-one/blob/v1.0.0/LICENSE) retains its original MITNC-1.0 license.
 
 书名向《头号玩家》致意。The title is a nod to *Ready Player One*.

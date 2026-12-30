@@ -1,6 +1,6 @@
 # 跟着提示词学开发
 
-**Agentic-Player-One · GPT 版**　[English](./Agentic-Player-One-GPT-en.md)
+**Agentic Player One™ · GPT 版**　[English](./Agentic-Player-One-GPT-en.md)
 
 从一句“我想……”开始，每次做一小步。先把程序做出来，亲手试过，再决定要不要给别人用。
 

@@ -1,5 +1,6 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+Agentic Player One™ License 1.1
+Based on MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-Agentic-Player-One-1.1
 
 Copyright (c) 2026 cloud-mk
 
@@ -13,12 +14,12 @@ and/or sell copies of the Work, and to permit persons to whom the Work
 is furnished to do so, subject to the following conditions:
 
 1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+   The above copyright notice, this permission notice, and Sections 2
+   and 4 shall be included in all copies or substantial portions of the
+   Work. Any redistribution, sublicense, or derivative work (including
+   trained weights, datasets, or benchmarks derived from the Work) must
+   remain subject to Sections 2 and 4. Any purported license or sublicense
+   to an Excluded Party is void.
 
 2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
    This Section 2 is a limitation on the scope of the license grant and
@@ -86,3 +87,28 @@ is furnished to do so, subject to the following conditions:
    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+4. REQUIRED RENAMING OF MODIFIED EDITIONS.
+   (a) As a condition of this license, if you publish or distribute a
+       modified version or derivative work, including a translation,
+       adaptation, or abridgment, you must give it a distinct primary
+       name unless you have prior written permission from cloud-mk.
+       This applies wherever you present the edition to readers,
+       including its cover, title page, website, and release listing.
+
+   (b) Do not use "Agentic Player One" as or within that name, with or
+       without the TM symbol. Changing case, spacing, or punctuation
+       (including hyphens), or adding a prefix, suffix, language, or
+       edition label does not satisfy the renaming requirement.
+
+   (c) You may identify the original Work accurately in attribution,
+       citations, reviews, and descriptions of its origin. Do not imply
+       that cloud-mk published, approved, or endorsed a third-party
+       edition. This license grants no right to use the project name
+       as your own brand.
+
+   (d) No renaming is required for unmodified copies, private edits, or
+       a working fork used solely for study or to propose contributions
+       to the original project. If you publish or distribute that fork
+       as a separate modified edition, the renaming requirement applies.
+       Nothing here limits uses permitted by law without this license.

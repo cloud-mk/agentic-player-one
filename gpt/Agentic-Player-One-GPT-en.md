@@ -1,4 +1,4 @@
-# Agentic-Player-One
+# Agentic Player One™
 
 **GPT edition** · [Chinese edition](./Agentic-Player-One-GPT-zh-CN.md)
 

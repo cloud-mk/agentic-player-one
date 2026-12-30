@@ -1,4 +1,4 @@
-# Agentic-Player-One
+# Agentic Player One™
 
 **Learn software development step by step by prompting AI agents.** Follow the 33 high-frequency prompts across **01–07** to ship a real project from scratch—over 85% of everyday engineering terms and GitHub workflows appear naturally right when you need them, with zero rote memorization. For daily handoffs, multi-PC syncing, reading GitHub, file cleanup, and the full glossary, jump to **Quick Ref A–E**.
 
