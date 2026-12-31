@@ -196,7 +196,7 @@ task('audit', 'review', 'inspect', ['gather','pr-update','iterate-implement'], {
   prompt: `项目与方案：【项目位置、方案及已确认目标】。
 请独立审查方案，对照 {{spec|SPEC.md}} 和 {{readme|README.md}}，检查目标、保留项、范围、关键假设及{{acceptance|验收标准}}是否清楚，指出遗漏和不必要的复杂设计。
 按必须调整、建议改进和需我决定的问题给出结论，说明依据、实际影响与推荐办法。
-本次只审方案和查阅项目，不改文件、不发表意见或执行开发。`,
+本次只审方案和查阅项目，不改文件、不在 GitHub 留言或执行开发。`,
   look: '看意见是否有依据、是否帮助缩小不确定性。方案确认后再开发；已有 PR 则转成果评审。'
 }, {
   title: 'Ask another AI to review the plan before work begins', when: 'You have a draft plan and want to find omissions or unnecessary complexity before implementation. Use the next task for a submitted PR.',
@@ -204,7 +204,7 @@ task('audit', 'review', 'inspect', ['gather','pr-update','iterate-implement'], {
   prompt: `Project and plan: [location, proposal and agreed goal].
 Review the plan independently against {{spec|SPEC.md}} and {{readme|README.md}}. Check goals, preserved behavior, scope, key assumptions and {{acceptance|acceptance criteria}}, identifying omissions and unnecessary complexity.
 Give required adjustments, suggested improvements and decisions for me, with evidence, practical effects and recommendations.
-Review the plan and inspect the project only; do not edit files, post feedback or implement.`,
+Review the plan and inspect the project only; do not edit files, post feedback on GitHub or implement.`,
   look: 'Look for evidence and useful decisions. Approve a plan before development; use the implementation review once a PR exists.'
 }),
 task('gather', 'review', 'plan', ['iterate-implement','pr-update','audit'], {

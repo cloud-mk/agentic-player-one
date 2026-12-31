@@ -197,9 +197,9 @@ task('issue', 'iterate', 'record', ['reproduce','feature-request','gather','iter
   prompt: `项目：【GitHub 仓库或本机项目位置】。
 我同意记录这件事，主题：【标题】。
 详细说明：【Bug 的操作／预期／实际，或功能／UI 的场景、当前不足与期望效果】。
-搜索已有相关{{issue|Issues}}，包括已关闭记录；同主题有新信息就用{{comment|Comment（评论）}}补充，无新信息返回原链接，没有同主题再新建，并使用已有合适标签。
-整理可复核的内容，移除私人资料与{{secret|密钥}}，回报记录链接和后续查看方法。
-本次只记录问题或建议，不改代码、推送代码或发布，发布范围不明确时先让我核对内容。`,
+已关联 GitHub 仓库时，搜索已有相关{{issue|Issues}}，包括已关闭记录；同主题有新信息就用{{comment|Comment（评论）}}补充，无新信息返回原链接，没有同主题再新建，并使用已有合适标签；没有关联 GitHub 仓库时，在本对话返回可审阅的 Issue 草稿。
+整理可复核的内容，移除私人资料与{{secret|密钥}}，回报 Issue 链接或草稿，以及后续查看方法。
+本次只记录问题或建议，不创建仓库、改代码、推送代码或发布，公开范围不明确时先让我核对内容。`,
   look: '核对真正记录了什么。Issue 表示待跟踪的事项，不表示功能已实现，也不是开工的必备前提。'
 }, {
   title: 'Record a problem, feature request or UI suggestion first', when: 'You want tracking or review without starting development. A project without GitHub can use a draft.',
@@ -207,9 +207,9 @@ task('issue', 'iterate', 'record', ['reproduce','feature-request','gather','iter
   prompt: `Project: [GitHub repository or local project location].
 I authorize recording this item. Topic: [title].
 Details: [bug steps/expected/actual, or feature/UI scenario, current gap and desired effect].
-Search related {{issue|Issues}}, including closed ones. Add a {{comment|Comment}} when the same topic has new information, return the existing URL when unchanged, or create a new record when no match exists, using suitable existing labels.
-Prepare verifiable details, remove private information and {{secret|credentials}}, and report the record URL and how to follow progress.
-Record the problem or suggestion only, without editing or pushing code or publishing a release; confirm unclear sharing scope first.`,
+When a GitHub repository is linked, search related {{issue|Issues}}, including closed ones. Add a {{comment|Comment}} when the same topic has new information, return the existing URL when unchanged, or create a new record when no match exists, using suitable existing labels. Without a linked GitHub repository, return a reviewable Issue draft in this conversation.
+Prepare verifiable details, remove private information and {{secret|credentials}}, and report the Issue URL or draft and how to follow progress.
+Record the problem or suggestion only, without creating a repository, editing or pushing code or publishing a release; confirm unclear sharing scope first.`,
   look: 'Verify the recorded content. An Issue tracks work; it does not mean implemented functionality and is not a prerequisite for development.'
 }),
 task('recovery-plan', 'iterate', 'inspect', ['execute-recovery','reproduce'], {

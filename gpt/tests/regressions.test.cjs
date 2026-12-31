@@ -72,7 +72,7 @@ test('scrolling a keyboard explanation never leaves a detached popup; large text
         assert.ok(gap <= 12, `${locale} scrolled explanation remains attached to its word`);
       }
       await page.setViewportSize({ width: 390, height: 700 });
-      await page.locator('#font-size').selectOption('200');
+      await page.locator('#font-size').selectOption('150');
       await word.hover();
       await page.waitForTimeout(120);
       const anchor = await word.boundingBox();

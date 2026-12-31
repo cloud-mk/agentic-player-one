@@ -153,13 +153,13 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
       assert.ok(page.url().endsWith('#start'));
       assert.equal(await page.locator('#legacy-warning').isVisible(),false);
     });
-    await t.test('both languages support 200% text, light/dark themes and keyboard use without horizontal overflow', async () => {
+    await t.test('both languages support 100% and 150% text, light/dark themes and keyboard use without horizontal overflow', async () => {
       for (const locale of ['zh','en']) {
         await page.goto(`${url(locale)}#iterate-implement`);
         await pause(page);
         for (const width of [1440,390]) {
           await page.setViewportSize({width,height:1000});
-          for (const size of ['150','200']) {
+          for (const size of ['100','150']) {
             await page.locator('#font-size').selectOption(size);
             for (const theme of ['light','dark']) {
               await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);

@@ -4,7 +4,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 const { openBrowser } = require('./browser.cjs');
-const { tasks, quick } = require('../src/content.cjs');
+const { tasks, quick, ui } = require('../src/content.cjs');
 const url = locale => pathToFileURL(path.resolve(__dirname, `../Agentic-Player-One-GPT-${locale === 'zh' ? 'zh-CN' : 'en'}.html`)).href;
 
 test('a submitted PR has a complete review, decision, amendment and release/save route', () => {
@@ -18,12 +18,22 @@ test('a submitted PR has a complete review, decision, amendment and release/save
     assert.match(get('iterate-review')[locale].prompt,/README.md/);
     assert.match(get('iterate-review')[locale].prompt,/SPEC.md/);
     assert.match(get('iterate-review')[locale].prompt,/Comment/);
+    assert.match(get('iterate-review')[locale].prompt,/Pull Request Review/);
+    assert.match(get('iterate-review')[locale].prompt,locale==='zh'?/其他未获授权的外部写入/:/other unauthorized external writes/);
     assert.match(get('pr-update')[locale].prompt,/SPEC.md/);
     assert.match(get('iterate-implement')[locale].prompt,/SPEC.md/);
     assert.doesNotMatch(get('iterate-review')[locale].prompt,/无写入权限|no write access|without write access/);
   }
   assert.match(get('pr-update').zh.prompt,/尚未提 PR 的只保存本机提交/);
   assert.match(get('ui-change').zh.prompt,/我确认视觉后/);
+  assert.match(get('issue').zh.prompt,/没有关联 GitHub 仓库时.*本对话.*Issue 草稿/);
+  assert.match(get('issue').en.prompt,/Without a linked GitHub repository.*Issue draft/);
+  assert.match(get('issue').zh.prompt,/回报 Issue 链接或草稿/);
+  assert.match(get('issue').en.prompt,/report the Issue URL or draft/);
+  assert.match(get('issue').zh.prompt,/不创建仓库/);
+  assert.match(get('issue').en.prompt,/without creating a repository/);
+  assert.match(get('audit').zh.prompt,/不在 GitHub 留言/);
+  assert.doesNotMatch(get('audit').zh.prompt,/不发表意见/);
 });
 
 test('public handbook content avoids personal review context and repeated weak-model prohibitions', () => {
@@ -94,7 +104,7 @@ test('mode changes keep the current task and the first pointerover opens a short
   } finally { await session.close(); }
 });
 
-test('all collapsed cards copy directly and success labels never overlap titles at 390px and 200%', {timeout:120000}, async () => {
+test('all cards separate disclosure from prompt copying at 390px and 150%', {timeout:120000}, async () => {
   const session = await openBrowser({viewport:{width:390,height:700}});
   try {
     for (const locale of ['zh','en']) {
@@ -104,7 +114,7 @@ test('all collapsed cards copy directly and success labels never overlap titles 
         Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>window.copies.push(value)}});
       });
       await page.goto(url(locale));
-      for (const size of ['80','90','110','200']) {
+      for (const size of ['80','90','100','110','125','150']) {
         await page.locator('#font-size').selectOption(size);
         await page.reload();
         assert.equal(await page.locator('#font-size').inputValue(),size);
@@ -112,14 +122,32 @@ test('all collapsed cards copy directly and success labels never overlap titles 
       for (const task of tasks) {
         const card=page.locator(`#${task.id}`);
         assert.equal(await card.locator('details').getAttribute('open'),null);
+        assert.equal(await card.locator('.copy').isVisible(),false,'collapsed cards show only the disclosure control');
+        assert.equal(await card.locator('.expand-sign').isVisible(),true);
+        await card.locator('.task-toggle').click();
+        assert.equal(await card.locator('details').evaluate(node=>node.open),true);
+        assert.equal(await card.locator('.collapse-sign').isVisible(),true);
+        const countBeforeCopy=await page.evaluate(()=>window.copies.length);
         await card.locator('.copy').click();
-        assert.equal(await card.locator('details').getAttribute('open'),null,'copy does not force expansion');
+        assert.equal(await card.locator('details').evaluate(node=>node.open),true,'copy does not toggle the card');
+        assert.equal(await card.locator('.copy').textContent(),ui[locale].copied);
         const button=await card.locator('.copy').boundingBox();
-        const title=await card.locator('.task-title').boundingBox();
-        const intersects=button.x<title.x+title.width && button.x+button.width>title.x && button.y<title.y+title.height && button.y+button.height>title.y;
-        assert.equal(intersects,false,`${locale} ${task.id} copied label overlaps title`);
+        const panel=await card.locator('.prompt-panel').boundingBox();
+        assert.ok(button.x>=panel.x && button.x+button.width<=panel.x+panel.width && button.y>=panel.y && button.y+button.height<=panel.y+panel.height,`${locale} ${task.id} copy control stays in the prompt area`);
+        assert.equal(await page.evaluate(()=>window.copies.length),countBeforeCopy+1);
+        await card.locator('.task-toggle').click();
+        assert.equal(await card.locator('details').evaluate(node=>node.open),false);
+        assert.equal(await card.locator('.copy').isVisible(),false);
+        assert.equal(await page.evaluate(()=>window.copies.length),countBeforeCopy+1,'collapsing never copies');
       }
       assert.equal(await page.evaluate(()=>window.copies.length),tasks.length);
+      const summary=page.locator('#idea-prompt summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await page.locator('#idea-prompt details').evaluate(node=>node.open),true);
+      await page.keyboard.press('Space');
+      assert.equal(await page.locator('#idea-prompt details').evaluate(node=>node.open),false);
+      assert.equal(await page.evaluate(()=>window.copies.length),tasks.length,'keyboard disclosure never copies');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
       await page.evaluate(()=>localStorage.clear());
       await page.close();

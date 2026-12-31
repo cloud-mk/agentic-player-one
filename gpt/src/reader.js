@@ -16,12 +16,13 @@
   try {
     const prefs = JSON.parse(localStorage.getItem('apo-gpt-reader') || '{}');
     if (['light','dark'].includes(prefs.theme)) selectedTheme = prefs.theme;
-    if ([80,90,100,110,125,150,200].includes(prefs.font)) setFont(prefs.font);
+    if ([80,90,100,110,125,150].includes(prefs.font) || Number.isFinite(prefs.font) && prefs.font > 150) setFont(prefs.font);
   } catch {}
   function setFont(value) {
-    root.style.setProperty('--reader-size', `${value}%`);
-    root.dataset.large = String(value >= 150);
-    document.getElementById('font-size').value = String(value);
+    const size = Number.isFinite(value) && value > 150 ? 150 : [80,90,100,110,125,150].includes(value) ? value : 100;
+    root.style.setProperty('--reader-size', `${size}%`);
+    root.dataset.large = String(size >= 150);
+    document.getElementById('font-size').value = String(size);
   }
   function savePrefs() {
     try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: selectedTheme, font: Number(document.getElementById('font-size').value) })); } catch {}
@@ -239,6 +240,10 @@
       button.focus({ preventScroll:true });
     }
     clearTimeout(copyTimers.get(button));
+    const feedback = button.closest('.prompt-panel').querySelector('.copy-feedback');
+    feedback.textContent = success ? '' : data.ui.copyFailed;
+    feedback.hidden = success;
+    if (!success) feedback.scrollIntoView({ block:'nearest', behavior:'instant' });
     status.textContent = success ? data.ui.copied : data.ui.copyFailed;
     button.textContent = success ? data.ui.copied : data.ui.copy;
     copyTimers.set(button, setTimeout(() => { button.textContent = data.ui.copy; }, 2200));

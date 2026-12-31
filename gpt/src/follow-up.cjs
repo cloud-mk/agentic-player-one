@@ -8,8 +8,8 @@ const review = task('review-pr', 'review', 'review-pr', ['gather','pr-update','p
   prompt: `请独立评审【项目／仓库】的 PR【链接】。
 结合 {{readme|README.md}}、{{spec|SPEC.md}} 和我已确认的要求【修改清单、多方讨论或相关 Issue；没有额外材料就依据项目文档】，核对最新提交与{{diff|Diff}}，逐项检查有无遗漏、理解偏差、越界改动、Bug 和旧功能退化。
 查阅源码做{{review|代码审查（Code Review）}}，结合项目用途做{{security|安全检查（Security）}}，在独立副本运行相关测试，复核原有功能的{{regression|回归测试}}和隐私、数据保护。
-按必须修、建议改进、需我决定和未验证项给出结论，附具体位置、证据与复验方法，说明是否建议合并，并以{{comment|Comment}}方式在 PR 提交评审意见。
-本次只做独立评审、隔离测试和发表 Comment，不修改实现或合并，涉及真实资料、外部写入或费用先与我确认。`,
+按必须修、建议改进、需我决定和未验证项给出结论，附具体位置、证据与复验方法，说明是否建议合并，将结论作为一条 Pull Request Review，以{{comment|Comment}}表态提交到该 PR。
+本次只做独立评审、隔离测试和提交 Comment Review，不修改实现或合并，涉及真实资料、其他未获授权的外部写入或费用先与我确认。`,
   look: '先看评审对应哪个提交、证据是什么，再决定采纳哪些。Review 的 Comment 表示提供意见，Approve 表示认可，Request changes 表示要求修改；后两种由其他有权限账号使用。评审表态不替代你的合并授权，旧行级意见可能显示 Outdated（所指代码已变化），补改后仍要复审最新提交。'
 }, {
   title: 'The PR is open. Ask another AI to review and test it',
@@ -19,8 +19,8 @@ const review = task('review-pr', 'review', 'review-pr', ['gather','pr-update','p
   prompt: `Independently review PR [URL] in [project/repository].
 Use {{readme|README.md}}, {{spec|SPEC.md}} and my approved requirements [change list, group discussion or related Issue; otherwise use project documents]. Check the latest commit and {{diff|diff}} for omissions, misinterpretation, scope expansion, bugs and regressions.
 Perform a {{review|code review}} and relevant {{security|security checks}} in context, run tests in an independent copy and check existing-behavior {{regression|regression tests}}, privacy and data preservation.
-Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the review on the PR as a {{comment|Comment}}.
-Review, test in isolation and post a Comment only, without implementation edits or merging; confirm real-record access, external writes or charges first.`,
+Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the findings as a Pull Request Review with the {{comment|Comment}} event on that PR.
+Review, test in isolation and submit a Comment Review only, without implementation edits or merging; confirm real-record access, other unauthorized external writes or charges first.`,
   look: 'Check the reviewed commit and evidence before adopting suggestions. Review Comment provides feedback, Approve signals acceptance and Request changes asks for revisions; the latter two use another permitted account. Reviews do not replace your merge authorization. Old inline comments may become Outdated when their code changes; re-review the latest commit after amendments.'
 });
 

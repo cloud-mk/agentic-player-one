@@ -327,7 +327,7 @@ Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme)
 Project and plan: [location, proposal and agreed goal].
 Review the plan independently against SPEC.md and README.md. Check goals, preserved behavior, scope, key assumptions and acceptance criteria, identifying omissions and unnecessary complexity.
 Give required adjustments, suggested improvements and decisions for me, with evidence, practical effects and recommendations.
-Review the plan and inspect the project only; do not edit files, post feedback or implement.
+Review the plan and inspect the project only; do not edit files, post feedback on GitHub or implement.
 ```
 
 **How to judge the reply:** Look for evidence and useful decisions. Approve a plan before development; use the implementation review once a PR exists.
@@ -352,8 +352,8 @@ Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec)
 Independently review PR [URL] in [project/repository].
 Use README.md, SPEC.md and my approved requirements [change list, group discussion or related Issue; otherwise use project documents]. Check the latest commit and diff for omissions, misinterpretation, scope expansion, bugs and regressions.
 Perform a code review and relevant security checks in context, run tests in an independent copy and check existing-behavior regression tests, privacy and data preservation.
-Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the review on the PR as a Comment.
-Review, test in isolation and post a Comment only, without implementation edits or merging; confirm real-record access, external writes or charges first.
+Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the findings as a Pull Request Review with the Comment event on that PR.
+Review, test in isolation and submit a Comment Review only, without implementation edits or merging; confirm real-record access, other unauthorized external writes or charges first.
 ```
 
 **How to judge the reply:** Check the reviewed commit and evidence before adopting suggestions. Review Comment provides feedback, Approve signals acceptance and Request changes asks for revisions; the latter two use another permitted account. Reviews do not replace your merge authorization. Old inline comments may become Outdated when their code changes; re-review the latest commit after amendments.
@@ -682,8 +682,8 @@ Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec)
 Independently review PR [URL] in [project/repository].
 Use README.md, SPEC.md and my approved requirements [change list, group discussion or related Issue; otherwise use project documents]. Check the latest commit and diff for omissions, misinterpretation, scope expansion, bugs and regressions.
 Perform a code review and relevant security checks in context, run tests in an independent copy and check existing-behavior regression tests, privacy and data preservation.
-Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the review on the PR as a Comment.
-Review, test in isolation and post a Comment only, without implementation edits or merging; confirm real-record access, external writes or charges first.
+Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the findings as a Pull Request Review with the Comment event on that PR.
+Review, test in isolation and submit a Comment Review only, without implementation edits or merging; confirm real-record access, other unauthorized external writes or charges first.
 ```
 
 **How to judge the reply:** Check the reviewed commit and evidence before adopting suggestions. Review Comment provides feedback, Approve signals acceptance and Request changes asks for revisions; the latter two use another permitted account. Reviews do not replace your merge authorization. Old inline comments may become Outdated when their code changes; re-review the latest commit after amendments.
@@ -735,9 +735,9 @@ Concepts used in this prompt: [Issue](#term-issue) · [Comment](#term-comment) �
 Project: [GitHub repository or local project location].
 I authorize recording this item. Topic: [title].
 Details: [bug steps/expected/actual, or feature/UI scenario, current gap and desired effect].
-Search related Issues, including closed ones. Add a Comment when the same topic has new information, return the existing URL when unchanged, or create a new record when no match exists, using suitable existing labels.
-Prepare verifiable details, remove private information and credentials, and report the record URL and how to follow progress.
-Record the problem or suggestion only, without editing or pushing code or publishing a release; confirm unclear sharing scope first.
+When a GitHub repository is linked, search related Issues, including closed ones. Add a Comment when the same topic has new information, return the existing URL when unchanged, or create a new record when no match exists, using suitable existing labels. Without a linked GitHub repository, return a reviewable Issue draft in this conversation.
+Prepare verifiable details, remove private information and credentials, and report the Issue URL or draft and how to follow progress.
+Record the problem or suggestion only, without creating a repository, editing or pushing code or publishing a release; confirm unclear sharing scope first.
 ```
 
 **How to judge the reply:** Verify the recorded content. An Issue tracks work; it does not mean implemented functionality and is not a prerequisite for development.
@@ -1203,7 +1203,7 @@ A record for a bug, request or improvement. It supports coordination but is not 
 
 ### Comment
 
-A message adding evidence, suggestions, progress or validation to an existing Issue or PR. New information on the same topic can be a comment rather than a duplicate Issue. A normal comment is not a formal PR approval or a merge.
+A message adding evidence, suggestions, progress or validation to an existing Issue or PR, instead of opening a duplicate Issue. In a Pull Request Review, Comment is also the feedback-only review event, distinct from an ordinary message. Neither approves or merges the PR.
 
 <a id="term-regression"></a>
 

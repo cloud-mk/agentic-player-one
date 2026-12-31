@@ -45,6 +45,8 @@ Pick either edition to get started. Each has its own numbering.
 2. **Rewrite the prompt template in your own words.** Replace the placeholder text inside the brackets with a clear description of your actual situation and needs.
 3. **Test, fix, and refine.** Share how the project actually behaves with your AI agent. Whenever the result doesn't match what you expected, use a prompt template to pinpoint the cause, then give clear instructions to fix, back up, and iterate in a disciplined way.
 
+**GPT HTML controls**: Use ＋/− beside a task title to expand or collapse it, then select **Copy prompt** in the prompt area. Page text size is capped at 150%. If copying fails, follow the visible instruction to copy manually or retry.
+
 **Offline reading**: Extract the ZIP and open `index.html`, or open any guide’s HTML file on its own. Use Markdown for plain-text reading and notes. External references and online AI services require a connection.
 
 ## Level Up and Take Flight
