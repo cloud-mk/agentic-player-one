@@ -43,7 +43,6 @@ function loadGeminiHtml(htmlPath) {
   const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(scriptMatch, `Missing inline <script> in ${path.basename(htmlPath)}`);
   const script = scriptMatch[1];
-  // Syntax check full inline script without executing DOM calls
   new vm.Script(script, { filename: path.basename(htmlPath) });
   const startIdx = script.indexOf('const GLOSSARY =');
   const endIdx = script.indexOf('let state = {');
@@ -160,14 +159,17 @@ async function withHeadlessBrowser(browserBin, fn) {
 
 (async () => {
   console.log('=== 1. Static & Consistency Checks ===');
-  let zh, en, zhMd, enMd;
+  let zh, en, zhMd, enMd, readme;
 
-  await check('required Gemini files exist and inline JS syntax is valid', () => {
+  await check('required Gemini files exist, inline JS syntax is valid, and #copyStatus DOM ID is unique', () => {
     for (const [k, p] of Object.entries(FILES)) assert.ok(fs.existsSync(p), `Missing ${k}: ${p}`);
     zh = loadGeminiHtml(FILES.zhHtml);
     en = loadGeminiHtml(FILES.enHtml);
     zhMd = parseMarkdownPrompts(FILES.zhMd);
     enMd = parseMarkdownPrompts(FILES.enMd);
+    readme = fs.readFileSync(FILES.readme, 'utf8');
+    assert.equal((zh.html.match(/id="copyStatus"/g) || []).length, 1, 'ZH HTML must have unique #copyStatus');
+    assert.equal((en.html.match(/id="copyStatus"/g) || []).length, 1, 'EN HTML must have unique #copyStatus');
   });
 
   await check('zero external runtime scripts, stylesheets, or font links in both HTML files', () => {
@@ -177,13 +179,13 @@ async function withHeadlessBrowser(browserBin, fn) {
     }
   });
 
-  await check('29 prompts match verbatim between HTML and Markdown in both locales, with When/Send-to metadata', () => {
+  await check('30 prompts match verbatim between HTML and Markdown in both locales, with When/Send-to metadata', () => {
     const zhPrompts = zh.DOCS.flatMap(d => d.prompts);
     const enPrompts = en.DOCS.flatMap(d => d.prompts);
-    assert.equal(zhPrompts.length, 29);
-    assert.equal(enPrompts.length, 29);
-    assert.equal(zhMd.prompts.length, 29);
-    assert.equal(enMd.prompts.length, 29);
+    assert.equal(zhPrompts.length, 30);
+    assert.equal(enPrompts.length, 30);
+    assert.equal(zhMd.prompts.length, 30);
+    assert.equal(enMd.prompts.length, 30);
     zhPrompts.forEach((p, i) => {
       assert.equal(zhMd.prompts[i].header, p.name, `ZH header mismatch at ${p.id}`);
       assert.equal(zhMd.prompts[i].text, p.text, `ZH prompt mismatch at ${p.id}`);
@@ -223,7 +225,6 @@ async function withHeadlessBrowser(browserBin, fn) {
         const pe = de.prompts[i];
         const az = zh.analyzePrompt(pz.text, `${dz.id}-${i}`);
         const ae = en.analyzePrompt(pe.text, `${de.id}-${i}`);
-        // Confirm rendered HTML has no <button class="inline-term"> inside brackets
         assert.equal(/【[^】]*<button class="inline-term"/.test(az.html), false, `ZH term button inside placeholder in ${pz.id}`);
         assert.equal(/\[[^\]]*<button class="inline-term"/.test(ae.html), false, `EN term button inside placeholder in ${pe.id}`);
         assert.deepEqual([...az.termIds].sort(), [...ae.termIds].sort(), `Bilingual term drift in ${pz.id}`);
@@ -237,38 +238,51 @@ async function withHeadlessBrowser(browserBin, fn) {
     assert.equal(usedEn.size, 45, 'Not all 45 EN glossary terms used in fixed text');
   });
 
-  await check('English Markdown & HTML contain zero full-width Chinese colons (：), and Markdown has no HTML-only hover promises', () => {
+  await check('zero full-width colons in EN, zero HTML-only promises in MD, and zero retired bloat/private phrases', () => {
     assert.equal(enMd.md.includes('：'), false, 'Found full-width Chinese colon in EN Markdown');
     assert.equal(en.html.includes('：'), false, 'Found full-width Chinese colon in EN HTML');
     assert.equal(zhMd.md.includes('悬停/聚焦即看短解，点击直达此处并支持一键返回原提示词'), false, 'Found HTML-only instruction in ZH Markdown');
     assert.equal(enMd.md.includes('click to jump here and return in one tap'), false, 'Found HTML-only instruction in EN Markdown');
+    const bannedZh = ['不要编造', '不编造', '不要强造', '无写入权限', '会议纪要', '家机', '彻底避免 AI 改错项目'];
+    for (const phrase of bannedZh) {
+      assert.equal(zhMd.md.includes(phrase), false, `Forbidden phrase in ZH MD: ${phrase}`);
+      assert.equal(zh.html.includes(phrase), false, `Forbidden phrase in ZH HTML: ${phrase}`);
+    }
+    assert.equal(readme.includes('授权止点'), false, 'Stale coined term 授权止点 in gemini/README.md');
+    const bannedEn = ['meeting notes', 'Home <-> Work', 'without inventing errors', 'never invent one', 'rather than inventing results'];
+    for (const phrase of bannedEn) {
+      assert.equal(enMd.md.includes(phrase), false, `Forbidden phrase in EN MD: ${phrase}`);
+      assert.equal(en.html.includes(phrase), false, `Forbidden phrase in EN HTML: ${phrase}`);
+    }
   });
 
-  await check('all QUICK_INTENTS targets point to valid docs and prompt indices, including UI-first 07-5 and chat-consensus 07-3/07-4', () => {
+  await check('all 11 QUICK_INTENTS & s07 (07-1..07-7) contracts pass, including 07-4 Comment Review, SPEC sync, and E-3 workflow check', () => {
     for (const [label, data] of [['ZH', zh], ['EN', en]]) {
-      assert.equal(data.QUICK_INTENTS.length, 10);
+      assert.equal(data.QUICK_INTENTS.length, 11);
       for (const q of data.QUICK_INTENTS) {
         const doc = data.DOCS.find(d => d.id === q.docId);
         assert.ok(doc && doc.prompts[q.pIdx], `Invalid QUICK_INTENT in ${label}: ${JSON.stringify(q)}`);
       }
       const s07 = data.DOCS.find(d => d.id === 's07');
-      assert.equal(s07.prompts.length, 6, `${label} s07 should have 6 prompts (07-1..07-6)`);
-      assert.equal(s07.prompts[4].id, '07-5');
-      assert.equal(s07.prompts[5].id, '07-6');
+      assert.equal(s07.prompts.length, 7, `${label} s07 should have 7 prompts (07-1..07-7)`);
+      assert.deepEqual([...s07.prompts.map(p => p.id)], ['07-1', '07-2', '07-3', '07-4', '07-5', '07-6', '07-7']);
+      assert.match(s07.prompts[2].text, /SPEC\.md[\s\S]*README\.md/);
+      assert.match(s07.prompts[3].text, /Comment/);
+      assert.match(s07.prompts[3].text, /GitHub Review/);
+      assert.match(s07.prompts[4].text, /SPEC\.md[\s\S]*README\.md/);
+      const qe = data.DOCS.find(d => d.id === 'qe');
+      assert.match(qe.prompts[2].text, /Checks \/ Actions/);
     }
     const zhS07 = zh.DOCS.find(d => d.id === 's07');
-    assert.match(zhS07.prompts[2].text, /之前和 AI 助手讨论/);
-    assert.match(zhS07.prompts[3].text, /当前工作状态下/);
-    assert.match(zhS07.prompts[3].text, /尚未上 PR/);
-    assert.match(zhS07.prompts[4].text, /先给 UI 界面.*倒推功能代码/);
-    assert.match(zhS07.notes[0].text, /06 发布.*06-1.*A-1/);
-    assert.match(en.DOCS.find(d => d.id === 's07').notes[0].text, /06 Release.*06-1.*A-1/);
+    assert.match(zhS07.prompts[5].text, /先给 UI 界面.*倒推功能代码/);
+    assert.match(zhS07.notes[1].text, /06 发布.*06-1.*A-1/);
+    assert.match(en.DOCS.find(d => d.id === 's07').notes[1].text, /06 Release.*06-1.*A-1/);
     assert.equal(zhMd.md.includes('<strong>'), false, 'No stray HTML <strong> tag in ZH MD');
     assert.equal(enMd.md.includes('<strong>'), false, 'No stray HTML <strong> tag in EN MD');
     assert.equal(/[^\n]\n---(?:\n|$)/.test(zhMd.md), false, 'Horizontal rule --- in ZH MD must be preceded by a blank line');
     assert.equal(/[^\n]\n---(?:\n|$)/.test(enMd.md), false, 'Horizontal rule --- in EN MD must be preceded by a blank line');
-    assert.equal(zhMd.md.includes('请用 07-5'), false, 'Stale 07-5 rollback link in ZH MD');
-    assert.equal(enMd.md.includes('use 07-5'), false, 'Stale 07-5 rollback link in EN MD');
+    assert.equal(zhMd.md.includes('请用 07-6'), false, 'Stale 07-6 rollback link in ZH MD');
+    assert.equal(enMd.md.includes('use 07-6'), false, 'Stale 07-6 rollback link in EN MD');
   });
 
   const staticOnly = process.argv.includes('--static-only');
@@ -286,7 +300,6 @@ async function withHeadlessBrowser(browserBin, fn) {
 
           await check(`${locale}: double-click copy does not corrupt label and fallbackCopy failure reports error honestly`, async () => {
             await goto(`${fileUrl}#s07`);
-            // Rapid double-click with working clipboard
             const doubleRes = await evalJs(`(async () => {
               window.__copied = [];
               Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async v => window.__copied.push(v) } });
@@ -301,7 +314,6 @@ async function withHeadlessBrowser(browserBin, fn) {
             assert.equal(doubleRes.done, false);
             assert.equal(doubleRes.copiedText, (locale === 'zh-CN' ? zh : en).DOCS.find(d => d.id === 's07').prompts[2].text);
 
-            // Forced copy failure via fallbackCopy returning false
             const failRes = await evalJs(`(async () => {
               Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
               document.execCommand = () => false;
@@ -318,28 +330,27 @@ async function withHeadlessBrowser(browserBin, fn) {
           await check(`${locale}: glossary jump -> return button -> browser Back/Forward keeps clean history & restores returnFrom`, async () => {
             await goto(`${fileUrl}#s07`);
             const nav = await evalJs(`(async () => {
-              const len0 = history.length;
-              document.querySelector('#pcard-s07-2 .inline-term').click();
+              document.querySelector('#pcard-s07-3 .inline-term').click();
               await new Promise(r => setTimeout(r, 120));
-              const atGloss = { hash: location.hash, len: history.length, hasReturn: !!document.getElementById('returnBackBtn'), floatShow: document.getElementById('floatBackBtn').classList.contains('show') };
+              const atGloss = { hash: location.hash, hasReturn: !!document.getElementById('returnBackBtn'), floatShow: document.getElementById('floatBackBtn').classList.contains('show') };
               document.getElementById('returnBackBtn').click();
               await new Promise(r => setTimeout(r, 200));
-              const afterReturn = { hash: location.hash, len: history.length, doc: state.docId };
+              const afterReturn = { hash: location.hash, doc: state.docId };
               history.forward();
               await new Promise(r => setTimeout(r, 200));
               const afterForward = { hash: location.hash, doc: state.docId, hasReturn: !!document.getElementById('returnBackBtn'), floatShow: document.getElementById('floatBackBtn').classList.contains('show') };
               history.back();
               await new Promise(r => setTimeout(r, 200));
               const afterBackAgain = { hash: location.hash, doc: state.docId };
-              return { len0, atGloss, afterReturn, afterForward, afterBackAgain };
+              return { atGloss, afterReturn, afterForward, afterBackAgain };
             })()`);
             assert.equal(nav.atGloss.hash, '#qf');
             assert.equal(nav.atGloss.hasReturn, true);
             assert.equal(nav.atGloss.floatShow, true);
             assert.equal(nav.afterReturn.hash, '#s07');
             assert.equal(nav.afterForward.hash, '#qf');
-            assert.equal(nav.afterForward.hasReturn, true, 'Forward back into glossary must restore return bar');
-            assert.equal(nav.afterForward.floatShow, true, 'Forward back into glossary must restore floating back button');
+            assert.equal(nav.afterForward.hasReturn, true);
+            assert.equal(nav.afterForward.floatShow, true);
             assert.equal(nav.afterBackAgain.hash, '#s07');
           });
 
@@ -358,11 +369,11 @@ async function withHeadlessBrowser(browserBin, fn) {
             const linked = await evalJs(`({
               tipVisible: !document.getElementById('termTip').hidden,
               inCard: document.querySelectorAll('#pcard-s07-2 .is-linked').length,
-              inSibling: document.querySelectorAll('#pcard-s07-3 .is-linked').length
+              inSibling: document.querySelectorAll('#pcard-s07-4 .is-linked').length
             })`);
             assert.equal(linked.tipVisible, true);
-            assert.ok(linked.inCard >= 2, 'Expected both top tag and inline term highlighted in active card');
-            assert.equal(linked.inSibling, 0, 'Must not leak highlight to sibling card');
+            assert.ok(linked.inCard >= 2);
+            assert.equal(linked.inSibling, 0);
 
             await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
             await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' });
@@ -370,44 +381,67 @@ async function withHeadlessBrowser(browserBin, fn) {
             await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: boxes.span.x, y: boxes.span.y });
             await wait(100);
             const afterEscMove = await evalJs(`document.getElementById('termTip').hidden`);
-            assert.equal(afterEscMove, true, 'Tooltip must not reopen when moving over child span after Escape');
+            assert.equal(afterEscMove, true);
 
             const altCheck = await evalJs(`(() => {
               const before = state.docId;
               document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', altKey: true, bubbles: true }));
               return { before, after: state.docId };
             })()`);
-            assert.equal(altCheck.after, altCheck.before, 'Alt+ArrowLeft must not hijack browser back');
+            assert.equal(altCheck.after, altCheck.before);
           });
 
-          await check(`${locale}: legacy #qe bookmark shows migration banner, UI-first quick intent jumps to 07-5, & 150% font / 390px dark mode has zero overflow`, async () => {
+          await check(`${locale}: #qe retains migration banner on Back, unknown hash warns clearly, 07-4/07-6 quick intents work, & 390px 150% dark mode has zero overflow`, async () => {
+            // 1. Direct #qe -> navigate to #s07 -> browser Back must restore #legacyQeBanner
             await goto('about:blank');
             await goto(`${fileUrl}#qe`);
-            const qeState = await evalJs(`({ banner: !!document.getElementById('legacyQeBanner'), doc: state.docId })`);
-            assert.equal(qeState.doc, 'qe');
-            assert.equal(qeState.banner, true, 'Direct #qe load must display v1 Glossary relocation notice');
-            // Clicking "Go to F Glossary" jumps cleanly to qf
-            await evalJs(`document.getElementById('legacyQeGoGloss').click()`);
-            await wait(80);
-            const afterJump = await evalJs(`({ doc: state.docId, hash: location.hash })`);
-            assert.equal(afterJump.doc, 'qf');
-            assert.equal(afterJump.hash, '#qf');
-            // Clicking UI-first quick intent pill jumps straight to 07-5 (pcard-s07-4)
+            const qeNav = await evalJs(`(async () => {
+              const initialBanner = !!document.getElementById('legacyQeBanner');
+              goDoc('s07', true);
+              await new Promise(r => setTimeout(r, 120));
+              const atS07 = { doc: state.docId, banner: !!document.getElementById('legacyQeBanner') };
+              history.back();
+              await new Promise(r => setTimeout(r, 200));
+              const afterBack = { doc: state.docId, hash: location.hash, banner: !!document.getElementById('legacyQeBanner') };
+              return { initialBanner, atS07, afterBack };
+            })()`);
+            assert.equal(qeNav.initialBanner, true, 'Direct #qe load must display migration banner');
+            assert.equal(qeNav.atS07.doc, 's07');
+            assert.equal(qeNav.atS07.banner, false);
+            assert.equal(qeNav.afterBack.doc, 'qe');
+            assert.equal(qeNav.afterBack.banner, true, 'Browser Back to #qe must restore migration banner');
+
+            // 2. Unknown hash displays #unknownHashBanner on s01
+            await goto('about:blank');
+            await goto(`${fileUrl}#unknown-old-anchor`);
+            const unk = await evalJs(`({ doc: state.docId, banner: !!document.getElementById('unknownHashBanner'), text: document.getElementById('unknownHashBanner')?.textContent || '' })`);
+            assert.equal(unk.doc, 's01');
+            assert.equal(unk.banner, true, 'Unknown hash must show re-select banner');
+            assert.ok(unk.text.includes('unknown-old-anchor'));
+
+            // 3. Quick intent pills jump to 07-4 (review PR) and 07-6 (UI-first redesign)
+            await evalJs(`document.querySelector('[data-intent="7"]').click()`);
+            await wait(120);
+            const revJump = await evalJs(`({ doc: state.docId, title: document.querySelector('#pcard-s07-3 .prompt-name')?.textContent || '' })`);
+            assert.equal(revJump.doc, 's07');
+            assert.ok(revJump.title.startsWith('07-4'));
+
             await evalJs(`document.querySelector('[data-intent="5"]').click()`);
             await wait(120);
-            const uiJump = await evalJs(`({ doc: state.docId, hasCard: !!document.getElementById('pcard-s07-4'), title: document.querySelector('#pcard-s07-4 .prompt-name')?.textContent })`);
+            const uiJump = await evalJs(`({ doc: state.docId, title: document.querySelector('#pcard-s07-5 .prompt-name')?.textContent || '' })`);
             assert.equal(uiJump.doc, 's07');
-            assert.equal(uiJump.hasCard, true);
-            assert.ok(uiJump.title.startsWith('07-5'));
+            assert.ok(uiJump.title.startsWith('07-6'));
 
+            // 4. 390px + 150% font + dark mode zero horizontal overflow
             await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
             await goto(`${fileUrl}#s07`);
             const resp = await evalJs(`(() => {
               applyTheme('dark');
               applyFontPct(150);
-              return { overflow: document.documentElement.scrollWidth > window.innerWidth + 1 };
+              return { overflow: document.documentElement.scrollWidth > window.innerWidth + 1, copyStatusCount: document.querySelectorAll('#copyStatus').length };
             })()`);
             assert.equal(resp.overflow, false, 'No horizontal overflow at 390px 150% dark mode');
+            assert.equal(resp.copyStatusCount, 1, 'Unique #copyStatus element in live DOM');
             await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
             const pageErrors = events.filter(e => e.method === 'Runtime.exceptionThrown');
