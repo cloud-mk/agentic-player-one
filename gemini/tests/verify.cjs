@@ -227,6 +227,10 @@ async function withHeadlessBrowser(browserBin, fn) {
         const ae = en.analyzePrompt(pe.text, `${de.id}-${i}`);
         assert.equal(/【[^】]*<button class="inline-term"/.test(az.html), false, `ZH term button inside placeholder in ${pz.id}`);
         assert.equal(/\[[^\]]*<button class="inline-term"/.test(ae.html), false, `EN term button inside placeholder in ${pe.id}`);
+        assert.equal((pz.text.match(/【[^】]*】/g) || []).length, (az.html.match(/<span class="prompt-slot">/g) || []).length, `ZH .prompt-slot count mismatch in ${pz.id}`);
+        assert.equal((pe.text.match(/\[[^\]]*\]/g) || []).length, (ae.html.match(/<span class="prompt-slot">/g) || []).length, `EN .prompt-slot count mismatch in ${pe.id}`);
+        assert.equal(pz.text.includes('Pull Request (PR)'), false, `ZH Pull Request (PR) must be 合并请求 PR in ${pz.id}`);
+        assert.equal(/[（(][A-Za-z][A-Za-z0-9 /._-]*[）)]/.test(pz.text.replace(/（若有 Git）/g, '')), false, `Parenthesized English term left in ZH ${pz.id}`);
         assert.deepEqual([...az.termIds].sort(), [...ae.termIds].sort(), `Bilingual term drift in ${pz.id}`);
         az.termIds.forEach(t => { dzActual.add(t); usedZh.add(t); });
         ae.termIds.forEach(t => { deActual.add(t); usedEn.add(t); });
@@ -249,6 +253,12 @@ async function withHeadlessBrowser(browserBin, fn) {
       assert.equal(zh.html.includes(phrase), false, `Forbidden phrase in ZH HTML: ${phrase}`);
     }
     assert.equal(readme.includes('授权止点'), false, 'Stale coined term 授权止点 in gemini/README.md');
+    for (const [label, txt] of [['ZH HTML', zh.html], ['ZH MD', zhMd.md], ['EN HTML', en.html], ['EN MD', enMd.md], ['README', readme]]) {
+      assert.equal(txt.includes('★'), false, `Decorative ★ must be removed from ${label}`);
+    }
+    const zhS07_5 = zh.analyzePrompt(zh.DOCS.find(d => d.id === 's07').prompts[4].text, 's07-4');
+    assert.ok(zhS07_5.html.includes('>合并请求 PR</button>'), '合并请求 PR must merge into a single .inline-term pill');
+    assert.ok(zhS07_5.html.includes('>回归测试 Regression Test</button>'), '回归测试 Regression Test must merge into a single .inline-term pill');
     const bannedEn = ['meeting notes', 'Home <-> Work', 'without inventing errors', 'never invent one', 'rather than inventing results'];
     for (const phrase of bannedEn) {
       assert.equal(enMd.md.includes(phrase), false, `Forbidden phrase in EN MD: ${phrase}`);
@@ -431,6 +441,38 @@ async function withHeadlessBrowser(browserBin, fn) {
             const uiJump = await evalJs(`({ doc: state.docId, title: document.querySelector('#pcard-s07-5 .prompt-name')?.textContent || '' })`);
             assert.equal(uiJump.doc, 's07');
             assert.ok(uiJump.title.startsWith('07-6'));
+
+            // 3b. Verify 3-tier visual hierarchy (#14, #17, #18): deep-ink heading > body > 600-weight single-pill term + warm .prompt-slot
+            const visual = await evalJs(`(() => {
+              const titleEl = document.querySelector('#pcard-s07-4 .prompt-title-text');
+              const idEl = document.querySelector('#pcard-s07-4 .prompt-id');
+              const bodyEl = document.querySelector('#pcard-s07-4 .prompt-text');
+              const termEl = document.querySelector('#pcard-s07-4 .inline-term');
+              const slotEl = document.querySelector('#pcard-s07-4 .prompt-slot');
+              const terms = [...document.querySelectorAll('#pcard-s07-4 .inline-term')].map(e => e.textContent);
+              return {
+                idText: idEl?.textContent || '',
+                titleSize: parseFloat(getComputedStyle(titleEl).fontSize),
+                bodySize: parseFloat(getComputedStyle(bodyEl).fontSize),
+                termSize: parseFloat(getComputedStyle(termEl).fontSize),
+                titleColor: getComputedStyle(titleEl).color,
+                termColor: getComputedStyle(termEl).color,
+                termWeight: getComputedStyle(termEl).fontWeight,
+                slotBg: getComputedStyle(slotEl).backgroundColor,
+                nestedInSlot: document.querySelectorAll('#pcard-s07-4 .prompt-slot .inline-term').length,
+                terms
+              };
+            })()`);
+            assert.equal(visual.idText, '07-5');
+            assert.ok(visual.titleSize >= 17.5 && visual.titleSize > visual.bodySize && visual.bodySize > visual.termSize, '3-tier size step title > body > term');
+            assert.notEqual(visual.titleColor, visual.termColor, 'Title ink must differ from inline term accent');
+            assert.equal(visual.termWeight, '600', 'Inline term weight must be 600');
+            assert.notEqual(visual.slotBg, 'rgba(0, 0, 0, 0)', '.prompt-slot must have visible tint background');
+            assert.equal(visual.nestedInSlot, 0, 'Zero inline terms inside .prompt-slot');
+            if (locale === 'zh-CN') {
+              assert.ok(visual.terms.includes('合并请求 PR'), 'Live DOM renders unified 合并请求 PR pill');
+              assert.ok(visual.terms.includes('回归测试 Regression Test'), 'Live DOM renders unified 回归测试 Regression Test pill');
+            }
 
             // 4. 390px + 150% font + dark mode zero horizontal overflow
             await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });

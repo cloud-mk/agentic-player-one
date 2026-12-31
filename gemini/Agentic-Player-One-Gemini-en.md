@@ -28,7 +28,7 @@ A modern **Agentic Coding** field guide for beginners with zero programming back
 | **04 Develop** | How do I get a working build? | Generate handoff prompt · Build working local v1 · Optional cleanup | Runnable local build, test results & Commit Hash |
 | **05 Review** | Does it truly work & stay safe? | Briefing & safe trial · Pre-PR plan/local review · Merge gate | Hands-on check, review findings & merge receipt |
 | **06 Release** | How do I ship it cleanly? | Branch by delivery format · Check README/License/privacy/SemVer · Optional deploy | Clear README, License, version/Tag, deliverable or URL |
-| **07 Iterate** | How do I fix or improve it? | Diagnose & sync SPEC · ★Ship PR · ★Post-PR review & Comment · Refine/UI-first/Rollback | Clear plan, reviewed PR, safe merge or rollback |
+| **07 Iterate** | How do I fix or improve it? | Diagnose & sync SPEC · Ship PR · Post-PR review & Comment · Refine/UI-first/Rollback | Clear plan, reviewed PR, safe merge or rollback |
 
 ---
 
@@ -49,22 +49,22 @@ Great projects usually start with one simple wish: **"I wish there were a little
 ```text
 I want to build [the little tool, game, or app I want, or the problem I want solved].
 My real situation is [how I handle it today and what slows me down, or the fresh scenario I imagine].
-First restate my Use Case in your own words to confirm we mean the same thing; if anything is unclear, ask one key question at a time.
+First restate my Use Case in your own words to confirm we align; if anything is unclear, ask one key question at a time.
 Once we agree, give me:
 1. A one-sentence project goal;
 2. The leanest MVP—what single core feature must work end-to-end in v1;
-3. Explicit Non-goals we will cut from v1 so scope stays tight.
-Just discuss the idea and boundaries for now—do not write code or create a repository.
+3. Explicit Non-goals excluded from v1.
+Just discuss the goal and boundaries—do not write code or create a repository.
 ```
 
 #### 01-2 · Map failure modes and clickable acceptance checks
 > **When**: Your v1 core is clear and you want to prevent data loss or missing error states · **Send to**: Same planning chat (right after 01-1) · **Terms**: `MVP` · `Edge Case` · `Acceptance Criteria`
 ```text
-For the MVP we just agreed on, help me plan safeguards before coding:
+For the MVP core we just agreed on, plan safeguards before coding:
 1. List 3–5 likely Edge Cases (such as blank input, double-clicking a button, losing internet, or a malformed file);
-2. Explain what clear message the user should see in each case while keeping existing data intact;
-3. Turn these into 3 concrete Acceptance Criteria I can test by hand later.
-Just discuss and draft checks for now—do not write code.
+2. Explain the clear user message for each case while keeping existing data intact;
+3. Turn these into 3 clickable Acceptance Criteria I can verify by hand.
+Just discuss and draft the plan—do not write code.
 ```
 
 ### Notes
@@ -83,12 +83,12 @@ Research does not need a heavy architecture report. Focus on two things: **what 
 #### 02-1 · Search GitHub and user forums, then flag my blind spots
 > **When**: Before building from scratch, to see existing tools, open-source references, and things you missed · **Send to**: Web-enabled AI chat · **Terms**: `License`
 ```text
-My project goal is [paste your one-sentence goal from 01-1], and I use [device and OS, e.g. Windows PC].
-Please run a practical research pass for me:
-1. Search GitHub for similar projects or reference code, and check their License and maintenance activity;
-2. Search user or player forums and community discussions to see what solutions people use and what complaints come up;
-3. Based on my goal, flag important details or real-world needs I have probably overlooked (blind spots);
-4. Compare adjusting settings / using an existing app / adapting open-source code / building my own, recommend a path with verifiable source links, and distinguish official docs, user feedback, and your judgment.
+Project goal: [paste your one-sentence goal from 01-1]. Device: [device and OS, e.g. Windows PC].
+Run a practical research pass:
+1. Search GitHub for similar projects or reference code, checking their License and maintenance activity;
+2. Search user or player forums for common solutions and frequent pain points;
+3. Flag important details or real-world needs I have likely overlooked;
+4. Compare adjusting settings / using an existing app / adapting open-source code / building my own, recommend a path with verifiable links, and distinguish official docs, user feedback, and your judgment.
 Research and compare only—do not install software or write code.
 ```
 
@@ -97,9 +97,9 @@ Research and compare only—do not install software or write code.
 ```text
 I plan to build [core feature], and the riskiest technical unknown is [external interface or specific capability].
 Please check:
-1. Whether the external API or third-party tool has pricing caps, rate limits, or privacy risks;
-2. If needed, run a small focused feasibility check on this single unknown and report the actual result plus fallback options.
-Verify this single unknown only—do not start full project development yet.
+1. Whether the external API or third-party tool has pricing limits, shutdown risks, or privacy concerns;
+2. If needed, run a small focused feasibility check on this single unknown and report actual results plus fallbacks.
+Verify this single unknown only—do not start full development.
 ```
 
 ### Notes
@@ -124,22 +124,22 @@ Verify this single unknown only—do not start full project development yet.
 #### 03-1 · Draft foundation docs: SPEC.md, README.md, and project rules
 > **When**: Your idea and research are settled and you want to lock in core principles before coding (or update scope on an existing project) · **Send to**: Current planning chat or local coding agent · **Terms**: `SPEC.md` · `Non-goals` · `Acceptance Criteria` · `README.md` · `AGENTS.md` · `.gitignore`
 ```text
-Based on our confirmed idea and research, please draft or update our project foundation files in place:
-1. SPEC.md: concise core purpose, v1 features, Non-goals, protected areas to keep intact, and clickable Acceptance Criteria;
-2. README.md (initial draft): clear overview of what the project does and how to open or use it;
-3. AGENTS.md (or the project rules file used by this client, such as GEMINI.md; update any existing rule file directly): instruct future agents to read SPEC.md first, work within approved scope, verify before reporting, and keep .gitignore blocking caches and private files;
-4. If the app has a user interface, sketch a simple text wireframe so I can confirm the layout.
-If these files already exist, read them fully and update only the approved scope while preserving core principles; draft or update docs for my review only—do not write application code yet.
+Based on our confirmed idea and research, draft or update our project foundation files in place (read any existing files fully first, update only the approved scope, and preserve core principles):
+1. SPEC.md: core goal, v1 features, Non-goals, protected areas, and clickable Acceptance Criteria;
+2. README.md (initial draft): what the project does and how to open or use it;
+3. AGENTS.md (or this client's project rules file, such as GEMINI.md): instruct future agents to read SPEC.md first, stay within approved scope, verify before reporting, and keep .gitignore blocking caches and private files;
+4. If the app has a UI, include a simple text wireframe for layout approval.
+Deliver document drafts for my review only—do not write application code.
 ```
 
 #### 03-2 · Pre-build sanity check: catch gaps and vague spots
 > **When**: Right after drafting foundation docs and before coding, to catch contradictions early · **Send to**: A fresh AI chat (no prior bias) · **Terms**: `SPEC.md` · `AGENTS.md` · `Acceptance Criteria`
 ```text
-Please review this SPEC.md and AGENTS.md (or this project's existing AI rules file) before we write code:
-1. Which requirements are vague, contradictory, or open to misinterpretation?
-2. Which common error states, data-saving safeguards, or privacy boundaries are still missing?
+Review this SPEC.md and AGENTS.md (or the project's existing AI rules file) before we code:
+1. Which requirements are vague, contradictory, or ambiguous?
+2. Which error states, data-saving safeguards, or privacy boundaries are still missing?
 3. Which Acceptance Criteria are too fuzzy for me to verify by hand?
-List specific issues and concise fixes for my approval. Read-only review only—do not edit files or write code.
+List specific issues and concise fixes; read-only review only—do not edit files or write code.
 ```
 
 ### Notes
@@ -163,31 +163,31 @@ In agentic coding, **you should not micromanage folders, Git commands, or stagin
 #### 04-1 · [Cross-window handoff] Generate a ready-to-run build prompt
 > **When**: You finished Ideate, Research, and Specify in a planning chat and are switching to a local coding agent or fresh window · **Send to**: Your current planning AI chat · **Terms**: `SPEC.md` · `Non-goals` · `Acceptance Criteria`
 ```text
-We have aligned our idea, research, and specs. Distill our finalized decisions—project goal, chosen research direction, SPEC.md core principles, Non-goals, protected areas, and Acceptance Criteria—into one clean, self-contained build prompt I can paste directly into my local coding agent:
-1. Keep only final approved decisions so the execution agent knows exactly what to build, what to leave alone, how to self-test, and to stop with a runnable local build;
-2. Have the prompt request a change summary, test results, and exact steps to open and try the app locally.
-Output this ready-to-copy prompt only—do not edit any files.
+Distill our approved idea, research, and spec decisions—project goal, chosen reference direction, SPEC.md core principles, Non-goals, protected areas, and Acceptance Criteria—into one ready-to-copy build prompt for my local coding agent:
+1. Specify what to build, what to leave out, how to self-test, and to stop with a runnable local build;
+2. Request a change summary, test results, and exact local launch steps.
+Output this prompt only—do not edit any files.
 ```
 
 #### 04-2 · Start building: deliver a working local version I can try
-> **When**: You are ready for your local coding agent to write code and produce a runnable local build · **Send to**: Local coding agent (opened on your project folder) · **Terms**: `SPEC.md` · `Git` · `Repository / Repo` · `.gitignore` · `.env / API Key` · `Branch` · `Mock` · `API` · `Automated Test` · `Commit / Commit Hash` · `Push`
+> **When**: You are ready for your local coding agent to write code and produce a runnable local build · **Send to**: Local coding agent (opened on your project folder) · **Terms**: `SPEC.md` · `Git` · `Repository / Repo` · `.gitignore` · `.env / API Key` · `Branch` · `API` · `Mock` · `Automated Test` · `Commit / Commit Hash` · `Push`
 ```text
-Inside [local project folder], follow SPEC.md (extra note: [write "follow SPEC only" if none]) to build a working local version I can try by hand:
-1. Check my local environment, existing files, and Git status first;
-2. For a new project, initialize a local Git Repository and configure .gitignore (blocking untracked caches, dependencies, and .env / API Key files); for an existing project, verify the starting point and create a clean Branch;
-3. Implement the approved scope, test safely with Mock data wherever external APIs or real files are involved, run Automated Tests, and self-check the result;
-4. Save one clean local Commit, update launch/usage steps in the docs, and report changed files, test results, Commit Hash, and exact local trial steps.
-Stop and explain first if tools are missing or unsaved edits exist; keep work local without overwriting existing edits, and do not Push, merge, or release.
+Inside [local project folder], follow SPEC.md (extra note: [write "follow SPEC only" if none]) to deliver a working local version I can try:
+1. Check local runtime tools, existing files, and Git status first;
+2. For a new project, initialize a local Git Repository and configure .gitignore (blocking caches, dependencies, and .env / API Key files); for an existing project, verify the starting point and create a clean Branch;
+3. Implement approved features, test external APIs or real data safely with Mock data, and run Automated Tests;
+4. Save one clean local Commit and report changed files, test results, Commit Hash, and exact launch/close steps.
+Stop and explain first if tools are missing or unsaved edits exist; do not overwrite existing edits, Push, merge, or release.
 ```
 
 #### 04-3 · [Optional] Clean up messy code without changing behavior
 > **When**: After several iterations the code feels tangled and you want structural cleanup with zero behavior changes · **Send to**: Local coding agent · **Terms**: `Regression Test`
 ```text
 Clean up the internal code structure in [module or files]:
-1. Run existing Regression Tests first to confirm a passing baseline;
-2. Improve internal structure and readability only, listing any unrelated improvement ideas in your reply;
-3. Re-run all Regression Tests afterward and report the refactored files and test output.
-Keep all visible UI, copy, and external behavior completely unchanged, stay local, and do not mix in new features, push, or merge.
+1. Run existing Regression Tests first as a baseline;
+2. Improve internal structure and readability only, keeping all UI, copy, and existing behavior unchanged (list any new ideas in your reply only);
+3. Re-run Regression Tests afterward and report the refactored files and test output.
+Keep this refactoring local only—do not mix in new features, push, or merge.
 ```
 
 ### Notes
@@ -212,43 +212,44 @@ Review is about **verifying evidence**—what changed, what was actually tested,
 #### 05-1 · Brief me first (what is done and not done), then walk me through a safe trial
 > **When**: The agent says work is done and you want a plain-English briefing plus a safe hands-on walkthrough · **Send to**: Your builder agent chat · **Terms**: `Dry Run` · `Acceptance Criteria`
 ```text
-Before I accept this build, brief me in plain English:
-1. Explain which features you implemented, which files changed, and what is still unfinished or untested;
-2. If anything writes files, cleans data, or touches external services, run a safe Dry Run first, then tell me how to verify it for real using safe test data;
-3. Match our Acceptance Criteria with a two-minute click-through checklist (where to start, exact sample inputs, expected results, and one safe mistake plus how to recover).
+I want to try this build by hand—brief me in plain English first:
+1. What features were implemented, which files changed, and what remains unfinished or untested;
+2. Where anything writes files, cleans data, or calls external services, run a Dry Run first, then explain how to test with safe sample data;
+3. Match our Acceptance Criteria with a two-minute walkthrough checklist (where to open, sample input, expected result, and how to recover from one mistake).
 Brief and guide my trial only—do not edit code, merge, or release until I finish testing and reply.
 ```
 
 #### 05-2 · Independent AI cross-check of a plan or local diff (before or without a PR)
 > **When**: You want a second AI to critique a plan before coding or check local changes before opening a PR (for an open GitHub PR before merging to main, use 07-4 directly) · **Send to**: A fresh independent AI chat (no prior history) · **Terms**: `Code Review` · `Diff` · `main` · `SPEC.md` · `Security`
 ```text
-Act as an independent reviewer doing a Code Review of this proposed plan or local git diff against main: [paste the plan, folder location, or diff].
+Perform an independent Code Review of this proposed plan or local git diff against main: [paste the plan, folder location, or diff].
 Check carefully against SPEC.md:
-1. Logic flaws, missing error handling, skipped acceptance items, out-of-scope edits, or accidental damage to existing features and copy;
-2. Security audit: check for leaked secrets or private info, unauthorized file access outside the allowed folder, duplicate-click or concurrent data overwrites, or user input executed as code;
-3. Group findings under Blocker (must fix) / Suggested improvement / Question to clarify with exact file paths, evidence, and verification steps.
-Perform a read-only review only—do not edit any project files.
+1. Logic flaws, bad-input handling, missed acceptance items, out-of-scope edits, or regressions to existing features and copy;
+2. Security audit: leaked secrets or private info, unauthorized file access outside the target folder, duplicate-click or concurrent data overwrites, or user input executed as code;
+3. Group findings under Blocker (must fix) / Suggested improvement / Question to clarify with file paths, evidence, and verification steps.
+Read-only review only—do not edit any project files.
 ```
 
 #### 05-3 · [Optional] Independent test agent for edge & regression tests
 > **When**: Changes are complex or you want automated coverage to make sure new edits do not break older flows · **Send to**: Independent test agent chat · **Terms**: `Automated Test` · `Edge Case` · `Regression Test`
 ```text
-Act as an independent test engineer and write and run Automated Tests for this change:
-1. Cover the core user flow plus tricky Edge Cases (blank input, oversized data, bad format, repeated clicks, and error recovery);
-2. Add Regression Tests protecting older features most likely to be affected by this edit;
-3. Run the full suite and paste real pass/fail output, reporting exact trigger steps and causes for any failures.
+Write and run Automated Tests for this change:
+1. Cover core flows plus common Edge Cases (blank input, oversized data, bad format, repeated clicks, and error recovery);
+2. Add Regression Tests for older features likely to be affected;
+3. Run the full suite and paste real pass/fail logs, detailing trigger steps and causes for any failures.
 Write and run test code only—do not edit application source code or weaken assertions to make tests pass.
 ```
 
 #### 05-4 · Accepted: explicitly authorize merging this PR
 > **When**: You finished testing and independent review and are ready to merge the branch into main · **Send to**: Local coding agent · **Terms**: `Pull Request (PR)` · `Commit / Commit Hash` · `Checks / Actions` · `main` · `Merge / Merge Conflict`
 ```text
-I have tested and accepted this Pull Request (PR): [PR link], verified at Commit Hash: [verified commit ID].
-Verify all three gates before merging:
-1. The remote PR still points to the exact Commit I verified, with no unreviewed commits added afterward;
-2. Any required Checks / Actions configured by this project pass; if no automated checks are configured or any were skipped, state that clearly along with local test results;
-3. Merging into main will not trigger an unauthorized live release or deployment.
-Once verified, Merge the PR into main, note whether the temporary branch can be cleaned up, and return the new main commit link. Stop and explain immediately if any gate fails or triggers unauthorized deployment, and do not release or deploy automatically after merging.
+I have tested and accepted this Pull Request: [PR link], verified at Commit Hash: [verified commit ID].
+Verify three gates before merging:
+1. The remote PR still points to the exact Commit I verified, with no unreviewed commits added;
+2. Any required Checks / Actions configured by the project pass; if none are configured or any were skipped, state that clearly with local test results;
+3. Merging into main will not trigger an unauthorized release or deployment.
+Once all three hold, Merge the PR into main, note whether the temporary branch can be cleaned up, and return the new main commit link.
+Stop and explain immediately if any gate fails; merge only—do not release or deploy automatically.
 ```
 
 ### Notes
@@ -273,29 +274,29 @@ First-time releases often fail because AI skips public docs, licensing, or priva
 ### Prompts (2)
 
 #### 06-1 · Prepare release: match format, check docs, license, privacy, and deliverables
-> **When**: Your main (or local) build is verified and ready to package for yourself, store source, or publish cleanly · **Send to**: Local coding agent · **Terms**: `main` · `Commit / Commit Hash` · `README.md` · `License` · `Git` · `noreply Email` · `Checks / Actions` · `Deploy` · `Build / Artifact` · `Release` · `SemVer` · `Changelog` · `Tag` · `GitHub Pages`
+> **When**: Your main (or local) build is verified and ready to package for yourself, store source, or publish cleanly · **Send to**: Local coding agent · **Terms**: `Commit / Commit Hash` · `main` · `README.md` · `License` · `Git` · `noreply Email` · `Checks / Actions` · `Deploy` · `Build / Artifact` · `Release` · `SemVer` · `Changelog` · `Tag` · `GitHub Pages`
 ```text
-I am ready to prepare a release from main (or my local project) at verified Commit Hash: [commit ID—check with me first if unsure].
-Chosen delivery format: [local files or installer / source-only repo (public or private) / GitHub Release with optional downloads / live static site; recommend if unsure].
-Visibility: [local only / private repo / public repo—if no GitHub repo exists yet, explain what setup is needed].
-Prepare a release checklist matching my chosen format:
-1. Docs & license: verify README.md explains what it does, how to open or install it, and how to use it; apply or confirm my License choice ([keep existing / specify license / show options]) and verify third-party license compliance;
-2. Author & email privacy: if uploading via Git or publishing, check config so my personal email is not exposed and use my actual GitHub noreply Email;
-3. Workflow check: if using GitHub, inspect .github/workflows to check whether pushing, tagging, or publishing triggers an automatic Deploy or billing;
-4. Match only the selected delivery format:
-   - Local-only delivery: no GitHub needed; produce the Build / Artifact if packaging is needed, then run it from a separate folder using only the delivered files;
+Verified revision: Commit Hash on main (or local project): [commit ID—check with me first if unsure].
+Delivery format: [local files or installer / source-only repo (public or private) / GitHub Release with optional downloads / live static site; recommend if unsure].
+Visibility: [local only / private repo / public repo—if no GitHub repo exists yet, explain required setup].
+Prepare a release checklist for my chosen format:
+1. Docs & license: verify README.md explains what it does, how to open or install, and how to use; apply my License choice [keep existing / specify license / show options] and verify third-party license compliance;
+2. Author & email privacy: if uploading via Git or publishing, check config so personal email is not exposed and use my actual GitHub noreply Email;
+3. Workflows: if using GitHub, inspect .github/workflows to ensure pushing, tagging, or releasing triggers no unauthorized Deploy or billing;
+4. Prepare format-specific items:
+   - Local-only: no GitHub needed; produce the Build / Artifact if packaging is needed, then run it from a separate folder using only delivered files;
    - Source-only repo: verify visibility and README;
-   - GitHub Release (can coexist with local installers): check the version with SemVer ([e.g. v1.0.0]) when appropriate, draft a plain-language Changelog, and after approval create the Tag and Release and verify downloads cleanly;
-   - GitHub Pages static site: enabling Pages itself is a live Deploy, requiring my separate confirmation on visibility and entry URL.
-Give me the full checklist for approval first—never edit accepted application code during release, and do not make a repo public, publish, or deploy without my explicit go-ahead.
+   - GitHub Release (can coexist with installers): verify version with SemVer [e.g. v1.0.0] when appropriate, draft a Changelog, and after approval create the Tag and Release and verify downloads;
+   - GitHub Pages: enabling Pages itself is a live Deploy, requiring my separate confirmation on visibility and URL.
+Give me the checklist for approval only—never edit accepted source code, make a repo public, release, or deploy without my explicit consent.
 ```
 
 #### 06-2 · [Optional] Explicitly authorize deploying to a live server
 > **When**: Only for websites or backends needing server deployment (skip after 06-1 for local tools or desktop installers) · **Send to**: Local coding agent · **Terms**: `Deploy` · `Staging / Production` · `Backup` · `Migration` · `Rollback / git revert`
 ```text
 Deploy verified release [version] to [target server or platform] (rehearse on Staging first if available, then Production):
-1. Create an independent Backup of live data and config files first; if a database Migration is required, rehearse both upgrade and Rollback on a copy first;
-2. After deployment, verify the live running version, test the 2–3 most vital user flows, and report real results plus the live URL.
+1. Create an independent Backup of live data and config files first; if a database Migration is required, rehearse both upgrade and Rollback on a copy;
+2. After deployment, verify the live running version, test 2–3 core flows, and report real results plus the live URL.
 Stop immediately if backup or rollback rehearsal cannot guarantee safe recovery, and leave all other services, ports, and unrelated host configs untouched.
 ```
 
@@ -324,92 +325,89 @@ Stop immediately if backup or rollback rehearsal cannot guarantee safe recovery,
 #### 07-1 · Diagnose 4 everyday iteration needs read-only
 > **When**: Actual behavior feels off, you hit a bug, want a new feature, or want to diagnose minor layout issues (for a visual UI overhaul, jump straight to 07-6 to preview the UI first) · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Repository / Repo` · `Log / Stack Trace` · `SPEC.md` · `Acceptance Criteria` · `GitHub Issues`
 ```text
-Please inspect my Repository or local project: [project name + repo URL or local folder], currently running [version, or write "unknown"] (tell me first if this differs from the project currently open).
-My request fits (one or more): (1) actual result differs from what I imagined; (2) a Bug (include raw Log / Stack Trace output if available); (3) a new or improved feature; (4) a minor UI layout issue (for a full visual redesign, switch to 07-6 to approve a UI preview before wiring code).
+Inspect my Repository or local project: [project name + repo URL or local folder], currently running [version, or write "unknown"] (tell me first if this differs from the open project).
+My issue fits (one or more): (1) actual result differs from expectations; (2) a Bug (include raw Log / Stack Trace if available); (3) a new or improved feature; (4) a minor UI layout tweak.
 Details: [describe in plain words what you see, what you want instead, and what existing behavior or data must stay intact].
-Check the current source and SPEC.md, then report:
+Check current source and SPEC.md, then report:
 1. Verified facts separated from hypotheses;
-2. A clean, focused change plan noting what changes, what existing features and data stay untouched, and which SPEC.md section needs updating if long-term requirements or Acceptance Criteria change;
-3. Whether it is worth filing under GitHub Issues or reviewing the plan independently first.
+2. A clear change plan noting what changes, what existing features and data stay untouched, and which SPEC.md section needs updating if long-term requirements or Acceptance Criteria change;
+3. Whether to log it under GitHub Issues or run an independent plan review first.
 Read-only diagnosis and proposal only—do not create branches or edit code.
 ```
 
 #### 07-2 · Log a bug, feature, or UI suggestion as a GitHub Issue
 > **When**: You want to track an item cleanly on GitHub or share it for review without changing code yet · **Send to**: GitHub-connected AI (file issue only) · **Terms**: `Minimal Repro` · `Use Case` · `GitHub Issues`
 ```text
-I approve recording this. Target project: [GitHub repo URL—if this project is still local-only, output a ready-to-review draft instead].
+I approve recording this. Target project: [GitHub repo URL—if still local-only, output a ready-to-review draft instead].
 Short topic: [one-line title].
-Details (for a bug, provide Minimal Repro steps plus expected vs actual result; for a feature or UI tweak, describe the Use Case, current gap, desired outcome, and existing behavior to preserve): [paste details].
+Details (for a bug, give Minimal Repro steps plus expected vs actual result; for a feature or UI tweak, give Use Case, current gap, desired outcome, and existing behavior to preserve): [paste details].
 Search existing GitHub Issues first (including closed ones) to avoid duplicates:
-- If a matching issue exists, only add a comment when I supplied genuinely new information; otherwise return the existing link;
-- If no matching issue exists, open a new Issue with an appropriate bug or enhancement label.
-Strip all secrets and personal info (show me a draft first if unsure whether it is safe to publish), and return only the Issue link or draft without editing code.
+- Matching issue exists: add a comment only when I supplied genuinely new info; otherwise return the existing link;
+- No match: open a new Issue with a bug or enhancement label.
+Strip secrets and personal info (show me a draft first if unsure whether it is safe to publish); return only the Issue link or draft without editing code.
 ```
 
-#### 07-3 · ★ Plan approved: implement, test, and open a PR
-> **When**: Your plan, prior AI chat consensus, independent review items, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `GitHub Issues` · `SPEC.md` · `Branch` · `Pull Request (PR)` · `Regression Test` · `Acceptance Criteria` · `README.md` · `Commit / Commit Hash` · `Push` · `main`
+#### 07-3 · Plan approved: implement, test, and open a PR
+> **When**: Your plan, prior AI chat consensus, independent review items, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `SPEC.md` · `Branch` · `Pull Request (PR)` · `Regression Test` · `Acceptance Criteria` · `README.md` · `Commit / Commit Hash` · `Push` · `GitHub Issues` · `main`
 ```text
 Project: [project name, repo URL, or local path].
-My approved change plan (decisions agreed in an earlier AI chat, approved independent review items, a change list, or GitHub Issues links):
-[paste the approved plan, consensus, or links]
-
-Read the source code and SPEC.md first, verify each item and the starting point, then execute:
-1. Work on an independent Branch; if an open Pull Request (PR) already covers this task, update that branch directly;
-2. Run real tests and Regression Tests to confirm existing features still work (reproduce a bug first before verifying the fix; verify features and UI edits against Acceptance Criteria);
-3. If these approved changes add or update long-term core requirements, protected areas, or Acceptance Criteria, update SPEC.md and README.md in sync (skip spec edits for pure bug fixes);
-4. Once verified, Commit, Push, and create or update the PR (linking any related Issue), and report what changed, tested vs unverified items, Commit Hash, PR link, and 2–3 hands-on acceptance steps.
-Never edit main directly, exceed approved scope, or harm real data—stop and confirm first if scope conflicts arise or pushing triggers unauthorized deployment or billing; stop at the PR without merging, releasing, or deploying.
+Approved change plan: [paste the approved plan, consensus, or links].
+Read the source code and SPEC.md first, verify each requirement and the starting point, then execute:
+1. Work on an independent Branch; if an open Pull Request already covers this task, update that branch directly;
+2. Run real tests and Regression Tests (reproduce a bug before verifying the fix; verify features and UI against Acceptance Criteria);
+3. If approved changes add or adjust long-term core requirements, protected areas, or Acceptance Criteria, update SPEC.md and README.md in sync (skip spec edits for pure bug fixes);
+4. Once verified, Commit, Push, and create or update the PR (linking any related Issue), reporting changed files, tested vs unverified items, Commit Hash, PR link, and 2–3 hands-on acceptance steps.
+Never edit main directly, exceed approved scope, or harm real data; stop first if pushing triggers unauthorized deployment or billing, and stop at the PR without merging, releasing, or deploying.
 ```
 
-#### 07-4 · ★ PR is open (before merging to main): independent AI review, testing, and GitHub Review
+#### 07-4 · PR is open (before merging to main): independent AI review, testing, and GitHub Review
 > **When**: After opening a PR and before merging to main, when you want an independent AI to check code, run tests, verify nothing agreed earlier was forgotten, and record a GitHub Review on the PR · **Send to**: An independent AI assistant that did not write this PR · **Terms**: `Pull Request (PR)` · `SPEC.md` · `README.md` · `Diff` · `Code Review` · `Edge Case` · `Security`
 ```text
-Please independently review and test this open Pull Request (PR): [PR link].
-Change plan or consensus I approved before coding: [paste the agreed plan, checklist, or Issue link; write "follow SPEC.md and PR description" if none].
-Read SPEC.md, README.md, and the PR's latest commit and Diff first, then complete all three checks:
-1. Consensus & omission check: verify item by item whether every requirement agreed before coding is fully implemented, flagging anything forgotten, half-finished, misunderstood, or expanded beyond scope;
-2. Code Review & isolated testing: inspect logic, Edge Cases, and potential regressions to existing features, perform a Security audit (exposed secrets or private info, unauthorized file access, or data overwrites), and run tests in an isolated environment on runnable projects to catch real bugs;
-3. Group findings under Must fix (bugs or missed consensus) / Suggested improvement / Question for my decision with exact file locations, evidence, and re-test steps, and submit the result on the PR as a GitHub Review using Comment mode.
-Run a read-only review and isolated tests and post a Comment review on the PR only—do not edit branch code, approve, or merge on my behalf.
+Independently review and test this open Pull Request: [PR link].
+Change plan or consensus approved before coding: [paste agreed plan, checklist, or Issue link; write "follow SPEC.md and PR description" if none].
+Read SPEC.md, README.md, and the PR's latest commit and Diff first, then complete:
+1. Consensus & omission check: verify item by item that every agreed requirement is implemented, flagging anything missed, half-done, misunderstood, or expanded beyond scope;
+2. Code Review & isolated testing: check logic, Edge Cases, regressions, and Security (leaked secrets or private info, unauthorized file access, data overwrites), and run tests in an isolated copy on runnable projects to catch bugs;
+3. Group findings under Must fix (bugs or missed consensus) / Suggested improvement / Question for my decision with exact file paths, evidence, and re-test steps.
+Run a read-only review and isolated tests, submitting the result on the PR as a GitHub Review in Comment mode only—do not edit branch code, approve, or merge on my behalf.
 ```
 
 #### 07-5 · Apply follow-up fixes from review, testing, or chat consensus (PR or local)
 > **When**: After hands-on testing, an independent PR Review (07-4) or local check (05-2), or agreeing on follow-up fixes in AI chat—whether updating an open PR or patching your current local workspace · **Send to**: Same local coding agent chat · **Terms**: `Pull Request (PR)` · `Branch` · `Acceptance Criteria` · `SPEC.md` · `README.md` · `Regression Test` · `Commit / Commit Hash` · `Git`
 ```text
-For this open Pull Request (PR) or the consensus we just agreed on in chat: [PR link, or project location plus the consensus from our earlier discussion], apply these approved fixes on its current Branch or current local workspace:
+For this open Pull Request or the consensus we just agreed on: [PR link, or project location plus the consensus from our earlier discussion], apply these approved fixes on the current Branch or local workspace:
 [paste approved PR Review items, fixes agreed with an AI assistant, or your hands-on testing notes]
-Requirements:
-1. Address each listed item; if approved changes alter long-term core requirements or Acceptance Criteria, update SPEC.md and README.md in sync;
-2. Re-run relevant checks and Regression Tests to confirm existing features and data stay intact;
-3. Save results according to workflow: for an open PR, verify workflow safety then commit and push to the same branch to update the existing PR; for local chat-consensus fixes without a PR yet, save a local commit only;
-4. Report what changed for each item, the new Commit Hash (if using Git), and how I should re-verify.
-Change only the listed items while protecting existing data—stop and explain if the PR is closed, out of sync, or pushing triggers unauthorized deployment or billing; do not push when working locally without a PR, and do not merge, release, or deploy.
+1. Fix each listed item; if approved changes alter long-term core requirements or Acceptance Criteria, update SPEC.md and README.md in sync;
+2. Re-run relevant checks and Regression Tests;
+3. For an open PR, verify workflow safety then commit and push to update the same branch; without a PR, save a local Commit only;
+4. Report what changed per item, the new Commit Hash (if using Git), and how to re-verify.
+Protect existing data, and stop first if the PR state changed or pushing triggers unauthorized deployment or billing; do not merge, release, or deploy.
 ```
 
 #### 07-6 · [UI Redesign] UI first: preview the interface, then wire functional code to match
-> **When**: When the UI looks poor, colors feel off, or layout feels crowded (the reverse of bug fixing: approve a viewable UI preview first, then wire functional code to match) · **Send to**: Local coding agent (two stages: standalone preview first, production code only after your approval) · **Terms**: `SPEC.md` · `Mock` · `README.md` · `Regression Test` · `Pull Request (PR)`
+> **When**: When the UI looks poor, colors feel off, or layout feels crowded (approve a viewable UI preview first, then wire functional code to match) · **Send to**: Local coding agent (two stages: standalone preview first, production code only after your approval) · **Terms**: `SPEC.md` · `Mock` · `README.md` · `Regression Test` · `Pull Request (PR)`
 ```text
 I want to improve the visual design, colors, layout, or interaction of this project: [project name + repo URL or local path].
 What I dislike and the style I want: [what looks cluttered, plain, or hard to find; desired style, optional reference image, or an earlier approved UI to match].
-UI redesign works in reverse compared to fixing bugs—please follow two stages (visual UI first, then wire functional code to match):
+Please proceed in two stages—deliver a viewable UI preview first, then wire functional code to match:
 
-Stage 1 (Deliver a viewable UI preview):
-1. Inspect the current source and SPEC.md and list every existing feature entry point, control, and data display that must stay intact;
-2. Build a standalone UI preview I can open directly using Mock data (provide 1–2 options if style is still open), checking desktop, narrow mobile screens, larger text sizes, and light/dark themes;
-3. Tell me how to open the preview and summarize the visual changes, then pause for my visual approval.
+Stage 1 (Viewable UI preview only):
+1. Inspect the current source and SPEC.md and list every existing feature entry, control, and data display that must stay intact;
+2. Build a standalone UI preview I can open directly using Mock data (offer 1–2 options if style is open), checking desktop, narrow mobile screens, larger text sizes, and light/dark themes;
+3. Tell me how to open the preview and summarize the visual changes, then wait for my confirmation.
 
-Stage 2 (Only after I approve the UI—reverse-map and wire the functional code to the finalized interface):
-Once I explicitly reply to proceed with the chosen interface, use that finalized UI structure and interaction as the blueprint to adapt the underlying functional code, state, and data storage—updating affected SPEC.md and README.md sections, preserving existing features and data, running Regression Tests, and delivering either a local build or a Pull Request (PR) per my authorization at that time.
+Stage 2 (Implement after UI approval):
+Once I confirm the chosen interface, use that finalized UI as the blueprint to wire real functional code, state, and data storage—updating affected SPEC.md and README.md sections, running Regression Tests, and delivering a local build or Pull Request per my authorization at that time.
 
-Run Stage 1 standalone preview only and wait for my approval—never edit production code, touch live user data, push, or merge.
+Run Stage 1 standalone preview only and wait for my approval—do not edit production code, touch live data, push, or merge.
 ```
 
 #### 07-7 · Something broke: inspect impact and plan a safe rollback
 > **When**: A recent edit broke working functionality and you want to revert safely without damaging Git history · **Send to**: Local coding agent (plan first) · **Terms**: `Tag` · `Commit / Commit Hash` · `Rollback / git revert`
 ```text
-Compare [project location] against the last known good Tag or Commit ([version or commit ID—help find it if unclear]) and identify the exact commit that introduced the problem.
-Evaluate whether git revert can perform a safe Rollback, and explain separately the impact on later code edits and local real data (reverting code does not automatically restore changed local data).
-Assess and return a clear recovery plan for my approval only—do not execute the rollback, and never run destructive resets or force-pushes.
+Compare [project location] against the last known good Tag or Commit [version or commit ID—help find it if unclear] to pinpoint the commit that caused the issue.
+Evaluate whether git revert can perform a safe Rollback, explaining separately the impact on later code edits and local real data (reverting code does not automatically restore changed local data).
+Assess and return a recovery plan for my approval only—do not execute the rollback, and never run destructive resets or force-pushes.
 ```
 
 ### Notes
@@ -434,11 +432,11 @@ Assess and return a clear recovery plan for my approval only—do not execute th
 #### A-1 · Save progress safely and Push to GitHub
 > **When**: Wrapping up a session, finishing for the day, or switching to another computer · **Send to**: Local coding agent · **Terms**: `Branch` · `Push` · `.env / API Key` · `Commit / Commit Hash` · `Backup`
 ```text
-I am wrapping up—please safely save [this session's work] on Branch [branch name] of [owner/repo]:
-1. Verify the workspace, active branch, and pending edits, and check whether Push triggers any automatic live deployment;
-2. Confirm only intended source, tests, and docs are included, excluding caches, heavy dependencies, real user data, and .env / API Key files;
-3. Once clean, Commit and Push to that branch, then give me a 4-item receipt: clickable commit URL, changed file list, tested vs untested summary, and any local-only data needing a separate Backup.
-Stop and explain first if you find unrelated edits, secrets, remote divergence, or unauthorized auto-deployment; commit and push this checkpoint only—do not merge, release, or deploy.
+I am wrapping up—safely save [this session's work] on Branch [branch name] of [owner/repo]:
+1. Check workspace status, active branch, pending edits, and whether Push triggers automatic live deployment;
+2. Include only intended source, tests, and docs, excluding caches, heavy dependencies, real user data, and .env / API Key files;
+3. Once clean, Commit and Push to that branch, giving a 4-item receipt: clickable commit URL, changed file list, tested vs untested summary, and local-only data needing a separate Backup.
+Stop first if you find unrelated edits, secrets, divergence, or unauthorized auto-deployment; commit and push only—do not merge, release, or deploy.
 ```
 
 ### Notes
@@ -461,18 +459,18 @@ Stop and explain first if you find unrelated edits, secrets, remote divergence, 
 > **When**: Switching to another computer to continue work seamlessly · **Send to**: Local coding agent on the other PC · **Terms**: `Branch` · `Clone / Pull` · `.env / API Key`
 ```text
 Help me pick up Branch [branch name] of [repo URL] on this computer, verified against [last saved commit link]:
-1. If no local copy exists yet, Clone it into a clean folder and switch to that branch; if a folder exists, check for unsaved local edits first and Pull once confirmed clean;
-2. Follow the README to install runtime dependencies, and list which local .env / API Key names I need to fill in;
-3. Re-test [core flow] with safe test data and report folder, branch, commit ID, and results.
-If both sides diverged, stop and show differences without overwriting—complete handoff and re-testing only, without new edits or pushing.
+1. If no local copy exists, Clone into a clean folder on that branch; if a folder exists, check unsaved edits first and Pull once clean;
+2. Install runtime dependencies per the README and list which local .env / API Key names I need to fill in;
+3. Re-test [core flow] with safe sample data and report folder, branch, commit ID, and results.
+If both sides diverged, stop and show differences without overwriting; complete handoff and re-testing only, without new edits or pushing.
 ```
 
 #### B-2 · Two PCs diverged: inspect differences without overwriting
 > **When**: You forgot to push or edited on both PCs and want to keep all work safe · **Send to**: Local coding agent · **Terms**: `Merge / Merge Conflict` · `Clone / Pull`
 ```text
-Inspect [local folder] against remote [branch] by fetching the latest remote history for comparison:
-Separately list unsaved local edits, local-only commits, remote-only commits, and any files likely to cause a Merge Conflict, then propose a safe sync plan that preserves work from both machines.
-Run a read-only comparison and proposal only—do not merge or overwrite via Pull, and never reset hard or force-push.
+Inspect [local folder] against remote [branch] by fetching remote history for comparison:
+Separately list unsaved local edits, local-only commits, remote-only commits, and files likely to cause a Merge Conflict, then propose a safe sync plan preserving work from both PCs.
+Read-only comparison and proposal only—do not merge or overwrite via Pull, and never reset hard or force-push.
 ```
 
 ### Notes
@@ -501,9 +499,9 @@ Check three spots first in any repo: top-left owner/name & Public/Private badge 
 > **When**: Coming back after a few days or unsure what folders, branches, and PRs exist in a repo · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Branch` · `Repository / Repo` · `README.md` · `Git` · `GitHub Issues` · `Pull Request (PR)` · `Checks / Actions` · `Release`
 ```text
 Inspect Branch [branch name] of GitHub Repository [repo URL]:
-1. Give me a plain-English map of the top-level folders and key files (including README.md): what each does and whether Git tracks it;
-2. Summarize active branches, open GitHub Issues, open Pull Requests (PR), latest Checks / Actions status, and the most recent Release;
-3. Tell me how to start and test the project locally.
+1. Give a plain-English map of top-level folders and key files (including README.md): what each does and whether Git tracks it;
+2. Summarize active branches, open GitHub Issues, open Pull Requests, latest Checks / Actions status, and most recent Release;
+3. Tell me how to launch and test the project locally.
 Read-only inspection and summary only—do not modify any files or settings.
 ```
 
@@ -526,10 +524,10 @@ Read-only inspection and summary only—do not modify any files or settings.
 #### D-1 · Audit local files with the traffic-light rule before cleanup
 > **When**: You want to free disk space without accidentally deleting secrets or local databases · **Send to**: Local coding agent (audit first) · **Terms**: `.gitignore` · `Build / Artifact` · `Push` · `.env / API Key` · `Backup`
 ```text
-I want to free disk space in [local project folder]. Audit it first (being ignored by .gitignore does not mean disposable—verify rebuildability and check for unique data):
+I want to free disk space in [local project folder]. Audit it first (being ignored by .gitignore does not mean disposable—verify rebuildability and unique data):
 1. List Green files (dependency folders, caches, and temporary Build Artifacts confirmed rebuildable with no unique data or needed logs) with sizes;
-2. Verify all Amber source files, docs, uncommitted edits, and local branches are already Pushed to GitHub;
-3. Highlight every Red file (.env / API Key, local databases plus sidecar cache files, uploads, and .git/) and remind me what needs a verified Backup first.
+2. Verify all Amber source files, docs, uncommitted edits, and local branches are Pushed to GitHub;
+3. Highlight every Red file (.env / API Key, local databases plus sidecar caches, uploads, and .git/) and remind me what needs a verified Backup first.
 Never print secret values, and do not delete or move any files until I confirm the list.
 ```
 
@@ -552,18 +550,18 @@ Everyday changes belong in `07 Iterate`. Use these three advanced templates only
 #### E-1 · [Advanced] Start an isolated experimental branch off a stable release
 > **When**: You have a stable release (e.g. v1.0.0) and want to test a risky new direction without touching main · **Send to**: Local coding agent · **Terms**: `Branch` · `Push` · `main` · `Tag`
 ```text
-Create an isolated experimental Branch (e.g. exp/new-direction) starting from [v1.0.0 or main]; if I need to run both the stable app and the experiment side by side on this machine, check it out in a separate sibling folder.
-Set up an isolated test data folder for the experiment, and inspect remote workflows before you Push to the remote branch.
-Never alter main, published Tags ([e.g. v1.0.0]), or live stable data, stop and explain if pushing triggers unauthorized auto-deployment or release, and never merge into main.
+Create an isolated experimental Branch (e.g. exp/new-direction) from [v1.0.0 or main]; if I need to run both stable and experimental builds side by side, check it out in a sibling folder.
+Configure an isolated test data folder, and inspect remote workflows before you Push to the remote branch.
+Never alter main, published Tags [e.g. v1.0.0], or live stable data; stop if pushing triggers unauthorized deployment or release, and do not merge into main.
 ```
 
 #### E-2 · [Advanced] Evaluate where an experimental branch should go
 > **When**: After trying an experiment, to weigh discarding vs keeping separate vs merging back · **Send to**: Fresh independent AI chat (read-only) · **Terms**: `main` · `Diff` · `Merge / Merge Conflict`
 ```text
-Compare experimental branch [branch name] against main using the full Diff, and help me choose an exit:
+Compare experimental branch [branch name] against main using the full Diff to help me choose an exit:
 1. Summarize key divergences, overlapping files, and likely Merge Conflicts;
-2. Estimate the risk to existing main features and data if merged back;
-3. Estimate the upkeep cost if maintained separately as an independent edition.
+2. Estimate risk to existing main features and data if merged back;
+3. Estimate upkeep cost if maintained separately as an independent edition.
 Give a plain-English recommendation—read-only evaluation only, without editing code, merging, or deleting branches.
 ```
 
@@ -571,10 +569,10 @@ Give a plain-English recommendation—read-only evaluation only, without editing
 > **When**: You have decided whether to discard, ship a Pre-release, or open a PR back to main · **Send to**: Local coding agent · **Terms**: `main` · `Tag` · `Checks / Actions` · `Release` · `Pre-release` · `Regression Test` · `Merge / Merge Conflict` · `Pull Request (PR)`
 ```text
 For experimental branch [branch name], I choose [pick one: A Discard / B Keep separate or sync a main fix / C Open PR back to main]:
-- If A (Discard): confirm we are back on main and no docs or data need saving, then safely delete both local and remote [branch name], verifying main and existing Tags remain intact;
-- If B (Keep separate): inspect Checks / Actions workflows first, then tag the latest commit with a suffix (e.g. v1.0.0-exp.1) and publish a GitHub Release checked as Pre-release (or sync one specific fix commit from main and run Regression Tests);
-- If C (Merge back): sync main first to inspect and resolve any Merge Conflicts, inspect Checks / Actions workflows, open a Pull Request (PR) into main, and run 07-4 review plus Regression Tests.
-Stop and explain first if tagging, publishing, or opening a PR triggers unauthorized production deployment or billing, and never Merge directly into main without my separate approval.
+- If A (Discard): confirm we are back on main with no files or data to keep, then safely delete local and remote [branch name], verifying main and existing Tags remain intact;
+- If B (Keep separate): inspect Checks / Actions workflows first, tag the latest commit with a suffix (e.g. v1.0.0-exp.1) and publish a GitHub Release checked as Pre-release (or sync one fix commit from main and run Regression Tests);
+- If C (Merge back): sync main first to resolve Merge Conflicts, inspect Checks / Actions workflows, open a Pull Request into main, and run 07-4 review plus Regression Tests.
+Stop and explain first if tagging, publishing, or opening a PR triggers unauthorized production deployment or billing, and never Merge into main without my separate approval.
 ```
 
 ### Notes
