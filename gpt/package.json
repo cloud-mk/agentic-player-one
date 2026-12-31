@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "check": "node scripts/build.cjs --check",
+    "check:terms": "node scripts/term-coverage.cjs",
     "test": "node --test --test-concurrency=1 tests/*.test.cjs"
   },
   "devDependencies": {

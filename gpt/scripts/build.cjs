@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { tasks, sections, terms, quick, ui, resources, legacy } = require('../src/content.cjs');
+const { inspectPrompt } = require('./term-coverage.cjs');
 const root = path.resolve(__dirname, '..');
 const termMap = new Map(terms.map(term => [term.id, term]));
 const token = /\{\{([a-z-]+)\|([^{}]+)\}\}/g;
@@ -20,8 +21,9 @@ function validate() {
       if (/\{\{|\}\}/.test(plain(item[locale].prompt))) throw new Error(`Unparsed token in ${item.id}`);
       const placeholders = item[locale].prompt.match(locale === 'zh' ? /【[^】]*】/g : /\[[^\]]*\]/g) || [];
       if (placeholders.some(part => part.includes('{{'))) throw new Error(`Term inside a placeholder in ${item.id}`);
+      const coverage = inspectPrompt(item[locale].prompt, locale, terms);
+      if (coverage.errors.length) throw new Error(`Incomplete term coverage in ${locale}.${item.id}: ${coverage.errors.map(error => `${error.id} ${JSON.stringify(error.label)} @${error.start}: ${error.problem}`).join('; ')}`);
     }
-    if (used(item.zh.prompt).sort().join(',') !== used(item.en.prompt).sort().join(',')) throw new Error(`Bilingual concept drift in ${item.id}`);
   }
   for (const item of tasks) for (const id of item.next) if (!ids.has(id)) throw new Error(`Missing next ${item.id} -> ${id}`);
   for (const id of quick) if (!ids.has(id)) throw new Error(`Missing quick entry ${id}`);

@@ -47,6 +47,8 @@ Pick either edition to get started. Each has its own numbering.
 
 **GPT HTML controls**: Use ＋/− beside a task title to expand or collapse it, then select **Copy prompt** in the prompt area. Page text size is capped at 150%. If copying fails, follow the visible instruction to copy manually or retry.
 
+Every technical-term occurrence in a GPT prompt’s fixed text links to its explanation. Each card lists all of its concepts above the prompt, and each tag highlights every matching occurrence in that card. Markdown provides the same plain prompt with the complete concept links.
+
 **Offline reading**: Extract the ZIP and open `index.html`, or open any guide’s HTML file on its own. Use Markdown for plain-text reading and notes. External references and online AI services require a connection.
 
 ## Level Up and Take Flight

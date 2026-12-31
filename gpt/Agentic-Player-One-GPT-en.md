@@ -56,7 +56,7 @@ Describe the useful result and leave out what the first version does not need.
 
 **For example:** I want to record when I last watered each plant. Save and show dates first; no reminders or accounts yet.
 
-Concepts used in this prompt: [Use Case](#term-use-case) · [MVP](#term-mvp) · [Non-goals](#term-non-goals)
+Concepts used in this prompt: [Use Case](#term-use-case) · [MVP](#term-mvp) · [Version](#term-version) · [Non-goals](#term-non-goals)
 
 ```text
 I want to [achieve something or solve a problem].
@@ -83,7 +83,7 @@ Discuss only; do not write code or create files.
 
 **For example:** Check whether my current plant log can already sort plants by their last watering date.
 
-Concepts used in this prompt: [README.md](#term-readme) · [Issue](#term-issue)
+Concepts used in this prompt: [README.md](#term-readme) · [Version](#term-version) · [Issue](#term-issue) · [Comment](#term-comment)
 
 ```text
 Project: [description, repository URL or local path].
@@ -148,7 +148,7 @@ Have the AI record the agreed principles and acceptance conditions.
 
 **For example:** The first plant log stores dates locally, without accounts or cloud sync. Records must survive reopening.
 
-Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
+Concepts used in this prompt: [Use Case](#term-use-case) · [Non-goals](#term-non-goals) · [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules) · [.gitignore](#term-gitignore) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
 ```text
 Project: [new project directory or existing repository/path].
@@ -175,7 +175,7 @@ Update necessary project documents only; do not edit features, push or publish, 
 
 **For example:** Show plant names and watering dates clearly, with controls that are easy to tap on a phone. No new features.
 
-Concepts used in this prompt: [Prototype](#term-prototype) · [Test Data](#term-test-data)
+Concepts used in this prompt: [User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Prototype](#term-prototype) · [Test Data](#term-test-data) · [Push](#term-push)
 
 ```text
 Project and interface goal: [location and interface or interaction to improve].
@@ -207,7 +207,7 @@ Give the goal and authorization; let the agent handle implementation, Git and ve
 
 **For example:** Prepare a standalone instruction for a local coding agent to implement the agreed plant-log spec, locally only.
 
-Concepts used in this prompt: [Prompt](#term-prompt) · [Agent](#term-agent)
+Concepts used in this prompt: [SPEC.md](#term-spec) · [Prompt](#term-prompt) · [Agent](#term-agent) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push) · [Secret / API Key](#term-secret)
 
 ```text
 Turn our confirmed idea, research, specification and review decisions into a standalone prompt for an execution agent.
@@ -233,7 +233,7 @@ Generate the handoff prompt only, without development, file edits or pushing; re
 
 **For example:** Build the local plant log from the spec. Save plant names and watering dates, including after reopening.
 
-Concepts used in this prompt: [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Regression Test](#term-regression) · [Commit](#term-commit)
+Concepts used in this prompt: [Version](#term-version) · [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Acceptance Criteria](#term-acceptance) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Commit](#term-commit) · [SPEC.md](#term-spec) · [Push](#term-push) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 Project: [new directory or existing project location].
@@ -261,7 +261,7 @@ Stop locally without pushing, releasing or deploying; preserve unrelated feature
 
 **For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [Commit](#term-commit) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [URL](#term-url) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 Project: [repository URL or local project location].
@@ -295,7 +295,7 @@ Understand what was implemented, try it yourself and decide what follows.
 
 **For example:** Explain the plant-log features and guide me through saving, reopening and submitting an empty name.
 
-Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Edge Case](#term-edge-case) · [Test Data](#term-test-data) · [Dry Run](#term-dry-run)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Version](#term-version) · [Edge Case](#term-edge-case) · [Test Data](#term-test-data) · [Rollback](#term-rollback) · [Dry Run](#term-dry-run) · [Merge](#term-merge)
 
 ```text
 Check [project location/PR] against the agreed goal. Explain what is implemented, what remains and current limitations.
@@ -321,7 +321,7 @@ Explain and test in isolation only, preserving the project and real data without
 
 **For example:** Review whether the plant-log sorting plan helps find plants that need water and whether there is a simpler option.
 
-Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [GitHub](#term-github)
 
 ```text
 Project and plan: [location, proposal and agreed goal].
@@ -346,7 +346,7 @@ Review the plan and inspect the project only; do not edit files, post feedback o
 
 **For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
 
-Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+Concepts used in this prompt: [Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
 ```text
 Independently review PR [URL] in [project/repository].
@@ -371,6 +371,8 @@ Review, test in isolation and submit a Comment Review only, without implementati
 **What to fill in:** Give the goal, opinions and anything you have explicitly approved. Do not treat unapproved suggestions as accepted work.
 
 **For example:** Combine independent reviews of the plant-log sorting PR, distinguish required fixes, optional suggestions and disagreements, and recommend a bounded update.
+
+Concepts used in this prompt: [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 Project and goal: [location, current goal and principles to preserve].
@@ -398,7 +400,7 @@ Summarize and recommend only, without development, pushing or posting for me; ad
 
 **For example:** I accepted saving and sorting in this plant-log PR. Merge into the agreed target, without releasing.
 
-Concepts used in this prompt: [Merge](#term-merge) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Issue](#term-issue) · [Comment](#term-comment)
+Concepts used in this prompt: [Merge](#term-merge) · [Branch](#term-branch) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Pull Request / PR](#term-pr) · [Commit](#term-commit) · [URL](#term-url) · [Issue](#term-issue) · [Comment](#term-comment) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 I accepted [PR URL] for [features/results I verified] and authorize merging into the agreed target branch.
@@ -430,7 +432,7 @@ Choose a delivery format before authorizing publication or deployment.
 
 **For example:** This is initially a personal Windows tool. Do I need an exe? Recommend a format and a possible later source download.
 
-Concepts used in this prompt: [GitHub Pages](#term-pages) · [README.md](#term-readme) · [License](#term-license) · [noreply Email](#term-noreply) · [Version](#term-version) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
+Concepts used in this prompt: [Build](#term-build) · [GitHub Pages](#term-pages) · [README.md](#term-readme) · [Dependency](#term-dependency) · [License](#term-license) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Version](#term-version) · [Artifact](#term-artifact) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
 
 ```text
 Project and accepted result: [location/PR or commit URL].
@@ -461,7 +463,7 @@ Inspect and plan only; do not edit files, licensing or visibility, create tags, 
 
 **For example:** Make the plant log easy to reopen and confirm that existing dates remain intact.
 
-Concepts used in this prompt: [Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Backup](#term-backup)
+Concepts used in this prompt: [Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Test Data](#term-test-data) · [Backup](#term-backup) · [Push](#term-push) · [GitHub](#term-github) · [Deploy](#term-deploy)
 
 ```text
 Prepare [project location and accepted version] for local use on [device/system].
@@ -487,7 +489,7 @@ Deliver local files only, without pushing, publishing to GitHub or deploying; pr
 
 **For example:** Publish the accepted plant-log source edition as a GitHub Release, without taking a website live.
 
-Concepts used in this prompt: [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
+Concepts used in this prompt: [Commit](#term-commit) · [License](#term-license) · [README.md](#term-readme) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Version](#term-version) · [URL](#term-url) · [Deploy](#term-deploy)
 
 ```text
 I authorize publishing [accepted result and version/delivery format] in [GitHub repository] under the agreed plan.
@@ -513,7 +515,7 @@ Publish the accepted version only, preserving source, existing releases and publ
 
 **For example:** Deploy the accepted static plant-log site to the specified GitHub Pages address without changing other sites.
 
-Concepts used in this prompt: [Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Migration](#term-migration)
+Concepts used in this prompt: [Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Rollback](#term-rollback) · [Migration](#term-migration) · [Version](#term-version) · [URL](#term-url)
 
 ```text
 I authorize deploying [project and accepted version] to [GitHub Pages/hosting/server], changing [approved scope].
@@ -545,7 +547,7 @@ Start with feedback or a new idea: agree a plan → implement a PR → independe
 
 **For example:** Dates save, but I cannot tell which plant has gone longest without water. Inspect the spec and interface before changing code.
 
-Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [Version](#term-version) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Commit](#term-commit) · [Push](#term-push)
 
 ```text
 Project: [name and repository or local path].
@@ -571,7 +573,7 @@ Inspect and propose only, preserving the project and real records without code e
 
 **For example:** After saving a name and today’s watering date, no record appears in the list.
 
-Concepts used in this prompt: [Log](#term-log) · [Test Data](#term-test-data)
+Concepts used in this prompt: [Log](#term-log) · [Test Data](#term-test-data) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 Project: [repository/local path; identify the version if unclear].
@@ -597,7 +599,7 @@ Diagnose and test in isolation only, without code edits or pushing; preserve rea
 
 **For example:** Add sorting by last watering date so I can find the driest plant, while keeping all existing records.
 
-Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [Use Case](#term-use-case) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Prototype](#term-prototype) · [Issue](#term-issue) · [Push](#term-push)
 
 ```text
 Project: [repository or local path].
@@ -624,6 +626,8 @@ Assess only; do not edit files, create an Issue or push.
 
 **For example:** Plant names and dates need clearer hierarchy and phone buttons are crowded. Preserve saving and the data format.
 
+Concepts used in this prompt: [User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Prototype](#term-prototype) · [Regression Test](#term-regression) · [Push](#term-push)
+
 ```text
 Project and interface: [repository/local path and page or interaction].
 I dislike [layout, colors or interaction] and want [desired effect; optional reference], preserving [behavior, data and compatibility].
@@ -648,7 +652,7 @@ Create a separate preview only, without replacing the real interface, editing bu
 
 **For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [Commit](#term-commit) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [URL](#term-url) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 Project: [repository URL or local project location].
@@ -676,7 +680,7 @@ Stop at the PR without merging, releasing or deploying; preserve unrelated edits
 
 **For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
 
-Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+Concepts used in this prompt: [Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
 ```text
 Independently review PR [URL] in [project/repository].
@@ -702,7 +706,7 @@ Review, test in isolation and submit a Comment Review only, without implementati
 
 **For example:** Correct the date display after sorting in the same plant-log PR, preserving other changes.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [SPEC.md](#term-spec) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Pull Request / PR](#term-pr) · [Push](#term-push) · [Commit Hash](#term-hash) · [Acceptance Criteria](#term-acceptance) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 Current work: [open PR URL, or local project not yet in a PR].
@@ -729,7 +733,7 @@ Apply approved amendments only, without reopening closed PRs, duplicating PRs or
 
 **For example:** Record a request to sort the plant list by last watering date without changing code yet.
 
-Concepts used in this prompt: [Issue](#term-issue) · [Comment](#term-comment) · [Secret / API Key](#term-secret)
+Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Issue](#term-issue) · [Comment](#term-comment) · [URL](#term-url) · [Secret / API Key](#term-secret) · [Push](#term-push) · [Release](#term-release)
 
 ```text
 Project: [GitHub repository or local project location].
@@ -756,7 +760,7 @@ Record the problem or suggestion only, without creating a repository, editing or
 
 **For example:** The plant log must remain usable offline and sorting must preserve old records. Add these agreed principles and checks to the existing spec.
 
-Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 Project: [repository/local location].
@@ -782,7 +786,7 @@ Update necessary documents only, without feature edits, pushing or publication; 
 
 **For example:** The sorting change broke old records. Restore working behavior without losing plants entered today.
 
-Concepts used in this prompt: [Rollback](#term-rollback) · [Backup](#term-backup)
+Concepts used in this prompt: [Rollback](#term-rollback) · [Commit](#term-commit) · [Backup](#term-backup) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 Project: [repository or local path].
@@ -814,7 +818,7 @@ Saving, handoffs, experiments and recovery, when you need them.
 
 **For example:** Save today’s plant-log work locally and tell me where to resume next time.
 
-Concepts used in this prompt: [Commit](#term-commit) · [Push](#term-push)
+Concepts used in this prompt: [Working Tree](#term-working-tree) · [Commit](#term-commit) · [Push](#term-push) · [Branch](#term-branch) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
 ```text
 Project: [location]. Save scope: [local only, or authorized synchronization to the current GitHub development branch].
@@ -840,7 +844,7 @@ Save within the agreed scope only, without merging or releasing; preserve others
 
 **For example:** Use yesterday’s handoff to identify the plant log’s state before continuing the approved sorting task.
 
-Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec)
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [AGENTS.md](#term-agent-rules) · [Branch](#term-branch) · [Dependency](#term-dependency) · [Version](#term-version) · [Push](#term-push) · [Deploy](#term-deploy) · [Secret / API Key](#term-secret)
 
 ```text
 Take over [repository URL or local project] using [handoff material, last confirmed state and next goal].
@@ -865,7 +869,7 @@ Check the handoff only, preserving edits and data without forced replacement, fe
 
 **For example:** Open the trusted plant-log source on Windows with test data, without changing features first.
 
-Concepts used in this prompt: [Dependency](#term-dependency)
+Concepts used in this prompt: [README.md](#term-readme) · [Dependency](#term-dependency) · [Version](#term-version) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 Project: [repository/directory]. Device and system: [environment].
@@ -890,7 +894,7 @@ Prepare to run only, without feature edits, pushing or deployment; confirm extra
 
 **For example:** Save the local plant tool and its history to my chosen private repository, without publishing a download.
 
-Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Default Branch / main](#term-default-branch) · [Push](#term-push)
+Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Secret / API Key](#term-secret) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Default Branch / main](#term-default-branch) · [Push](#term-push) · [Commit](#term-commit) · [URL](#term-url) · [Release](#term-release) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy)
 
 ```text
 I authorize saving [local project path] to GitHub in [account/target repository] with [confirmed private/public] visibility.
@@ -917,7 +921,7 @@ Save within agreed visibility only, without feature edits, replacing an existing
 
 **For example:** Check whether a weather API supplies a needed field using public samples or approved free access, not a paid account.
 
-Concepts used in this prompt: [PoC](#term-poc) · [API](#term-api)
+Concepts used in this prompt: [PoC](#term-poc) · [Test Data](#term-test-data) · [API](#term-api) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 Validate [decision-changing uncertainty] against [passing result] within [local only, or approved network/cost scope].
@@ -942,7 +946,7 @@ Perform an independent experiment only, without main-project edits, pushing or d
 
 **For example:** Keep the existing plant log while trying a calendar layout without accessing my real records.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Pre-release](#term-prerelease)
+Concepts used in this prompt: [Branch](#term-branch) · [Test Data](#term-test-data) · [Version](#term-version) · [Pre-release](#term-prerelease) · [Push](#term-push) · [Merge](#term-merge) · [Release](#term-release)
 
 ```text
 Project: [repository/local path]. Preserve [stable version/current behavior]. Experiment: [direction to try].
@@ -968,7 +972,7 @@ Experiment locally only, without pushing, merging or releasing; preserve the sta
 
 **For example:** Undo the sorting change using the agreed plan while retaining today’s records, then test saving and reopening.
 
-Concepts used in this prompt: [Backup](#term-backup) · [Rollback](#term-rollback)
+Concepts used in this prompt: [Backup](#term-backup) · [Rollback](#term-rollback) · [Version](#term-version) · [Hard Reset](#term-hard-reset) · [Force Push](#term-force-push)
 
 ```text
 Project: [repository/local path]. I authorize [verified recovery plan and material], preserving [later code, uncommitted work, real records and specified content].
@@ -993,7 +997,7 @@ Execute the approved local recovery only, without extending it to hard resets, f
 
 **For example:** Separate recreated output and downloads from plant records that exist only on this computer.
 
-Concepts used in this prompt: [Artifact](#term-artifact)
+Concepts used in this prompt: [Artifact](#term-artifact) · [Backup](#term-backup) · [Repository / Repo](#term-repo) · [Push](#term-push) · [Commit](#term-commit) · [Branch](#term-branch) · [Tag](#term-tag) · [Rollback](#term-rollback) · [Secret / API Key](#term-secret)
 
 ```text
 Inspect [complete directory path], preserving [specified content].
@@ -1330,6 +1334,60 @@ Checking credentials, file permissions and data protection. A beginner can state
 ### PoC
 
 A small experiment for a material uncertainty, such as whether an API provides the required data. It is not a ritual for every project.
+
+<a id="term-bug"></a>
+
+### Bug
+
+A mismatch between agreed behavior and what software actually does, such as losing a saved record. A new feature idea is not automatically a bug; compare the steps, expected result and observation.
+
+<a id="term-ui"></a>
+
+### User Interface / UI
+
+The screens, controls, text and layout a person uses. An interface change should make information and actions clear while preserving intended behavior.
+
+<a id="term-gitignore"></a>
+
+### .gitignore
+
+Rules telling Git which untracked files to leave out by default, such as caches or local configuration. It does not remove an already committed credential from history.
+
+<a id="term-url"></a>
+
+### URL
+
+The address of a page, repository, PR or download. When sharing one with another assistant, verify that it identifies the right resource and that access is permitted.
+
+<a id="term-author"></a>
+
+### Author
+
+The original change author recorded in a Git commit. This may differ from the committer who created the record. Check the email for both identities before publishing history.
+
+<a id="term-committer"></a>
+
+### Committer
+
+The person or tool that created a Git commit record. Its email can differ from the author’s, so hiding only the author email may leave another address exposed.
+
+<a id="term-working-tree"></a>
+
+### Working Tree
+
+The project files currently checked out and edited on your computer. Uncommitted work may exist only here; inspect it before a handoff, save or cleanup.
+
+<a id="term-force-push"></a>
+
+### Force Push
+
+A push that can replace remote branch history. It can disrupt other work and revision references; permission for a normal push does not authorize it.
+
+<a id="term-hard-reset"></a>
+
+### Hard Reset
+
+Forcibly resetting the working files and related state to a revision, potentially losing uncommitted work. Check what must survive; it is not a universal recovery method.
 
 ## Old bookmark notes
 

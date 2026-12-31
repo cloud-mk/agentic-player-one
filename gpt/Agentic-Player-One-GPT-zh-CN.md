@@ -83,7 +83,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 项目是我的植物记录工具。我想按最近浇水时间排序，先查正在用的版本能不能做到。
 
-这段指令用到的概念：[README.md](#term-readme) · [Issue](#term-issue)
+这段指令用到的概念：[README.md](#term-readme) · [Version](#term-version) · [Issue](#term-issue) · [Comment](#term-comment)
 
 ```text
 项目：【项目介绍、仓库地址或本机路径】。
@@ -148,7 +148,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物记录第一版只在本机保存日期，不要账号和云同步；重开后数据要保留。
 
-这段指令用到的概念：[SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
+这段指令用到的概念：[SPEC.md](#term-spec) · [Use Case](#term-use-case) · [Non-goals](#term-non-goals) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules) · [.gitignore](#term-gitignore) · [Commit](#term-commit) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
 ```text
 项目：【新项目目录或已有仓库／路径】。
@@ -175,7 +175,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物列表每行显示名称和日期，手机上也能轻松点击，不增加新功能。
 
-这段指令用到的概念：[Test Data](#term-test-data) · [Prototype](#term-prototype)
+这段指令用到的概念：[User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Prototype](#term-prototype) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 项目与界面目标：【项目位置、想改善的界面或操作】。
@@ -207,7 +207,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 把植物记录的构思和 SPEC 整理成一条指令，交给本地 Agent；先只做本机版。
 
-这段指令用到的概念：[Agent](#term-agent) · [Prompt](#term-prompt)
+这段指令用到的概念：[SPEC.md](#term-spec) · [Agent](#term-agent) · [Prompt](#term-prompt) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push) · [Secret / API Key](#term-secret)
 
 ```text
 请把我们已确认的构思、调研、规格和评审意见，整理成一段可交给执行Agent的提示词（Prompt）。
@@ -233,7 +233,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 按植物记录 SPEC 做出本机页面，能保存名称和浇水日期，关闭重开后仍存在。
 
-这段指令用到的概念：[Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Regression Test](#term-regression) · [Commit](#term-commit)
+这段指令用到的概念：[Version](#term-version) · [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Acceptance Criteria](#term-acceptance) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Commit](#term-commit) · [SPEC.md](#term-spec) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 项目：【新项目目录或已有项目位置】。
@@ -261,7 +261,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。
 
-这段指令用到的概念：[Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
+这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
 ```text
 项目：【仓库地址或本机项目位置】。
@@ -295,7 +295,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 请说明这次植物记录实现了哪些功能，再带我试保存、重新打开和空名称的处理。
 
-这段指令用到的概念：[SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run)
+这段指令用到的概念：[SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Version](#term-version) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run) · [Merge](#term-merge)
 
 ```text
 请核对【项目位置／PR】与已确认目标，先交底：实现了哪些功能、还有哪些没做、目前有哪些限制。
@@ -321,7 +321,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 独立审查植物记录的排序方案：是否解决找不到该浇水植物的问题，是否有更简单的办法。
 
-这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
+这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [GitHub](#term-github)
 
 ```text
 项目与方案：【项目位置、方案及已确认目标】。
@@ -346,7 +346,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。
 
-这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+这段指令用到的概念：[Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
 ```text
 请独立评审【项目／仓库】的 PR【链接】。
@@ -371,6 +371,8 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 **怎样填：** 给项目目标和各方意见的原文或链接，再列出你已经同意的事项。尚未同意任何方案时，最后一处就写“尚未拍板”。
 
 **例如：** 汇总其他 AI 对植物记录排序 PR 的意见，区分必须修的问题、可选建议和分歧，推荐本轮修改范围。
+
+这段指令用到的概念：[SPEC.md](#term-spec) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 项目与目标：【项目位置、当前目标和保留原则】。
@@ -398,11 +400,11 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 我已验收这份植物记录 PR 的保存和排序功能，同意合并到约定目标，不发布。
 
-这段指令用到的概念：[Merge](#term-merge) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Issue](#term-issue) · [Comment](#term-comment)
+这段指令用到的概念：[Merge](#term-merge) · [Branch](#term-branch) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Pull Request / PR](#term-pr) · [Commit](#term-commit) · [Issue](#term-issue) · [Comment](#term-comment) · [Deploy](#term-deploy)
 
 ```text
 我已验收【PR 链接】的【确认通过的功能或结果】，同意合并（Merge）到约定目标分支。
-核对远端仍为已验收的提交（Commit Hash），复核独立评审的处理情况、目标分支与范围，查看Checks哪些已通过、跳过或尚未运行，以及项目的必需检查；GitHub Actions运行工作流，Checks 呈现检查结果。
+核对远端仍为已验收的提交号（Commit Hash），复核独立评审的处理情况、目标分支与范围，查看Checks哪些已通过、跳过或尚未运行，以及项目的必需检查；GitHub Actions运行工作流，Checks 呈现检查结果。
 核查合并的自动工作流影响，条件满足后合并，回报 PR、目标分支与准确提交链接。
 已授权关闭的关联Issue，在确认修复与项目关闭条件满足后，用Comment（评论）补写修复提交和验证依据再关闭，其余说明待办。
 仅合并已验收提交并按已有授权处理 Issue，不删分支、发布或部署，提交变化、阻断问题或未授权上线与计费先交我确认。
@@ -430,7 +432,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 这个工具先给 Windows 电脑自用，是否需要做 exe？以后可能提供源码下载，请推荐合适方式。
 
-这段指令用到的概念：[GitHub Pages](#term-pages) · [README.md](#term-readme) · [License](#term-license) · [noreply Email](#term-noreply) · [Version](#term-version) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
+这段指令用到的概念：[Build](#term-build) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy) · [README.md](#term-readme) · [Dependency](#term-dependency) · [License](#term-license) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Version](#term-version) · [Artifact](#term-artifact) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
 
 ```text
 项目与已验收成果：【项目位置／PR 或提交链接】。
@@ -461,7 +463,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物记录给我自己用，请确定下次打开的入口，并确认原来的日期不会丢。
 
-这段指令用到的概念：[Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Backup](#term-backup)
+这段指令用到的概念：[Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Test Data](#term-test-data) · [Backup](#term-backup) · [Push](#term-push) · [GitHub](#term-github) · [Deploy](#term-deploy)
 
 ```text
 请把【项目位置及已验收版本】整理成适用于【设备／系统】的本机交付。
@@ -487,7 +489,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 按已确认的源码发行方案，把验收通过的植物记录版本发布为 GitHub Release，不上线网站。
 
-这段指令用到的概念：[Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
+这段指令用到的概念：[Commit](#term-commit) · [License](#term-license) · [README.md](#term-readme) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Version](#term-version) · [Deploy](#term-deploy)
 
 ```text
 我同意按确认方案，在【GitHub 仓库】发布【已验收成果及版本／交付形式】。
@@ -513,7 +515,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 将已验收的静态植物记录页面发布到指定 GitHub Pages 地址，不改其他站点。
 
-这段指令用到的概念：[Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Migration](#term-migration)
+这段指令用到的概念：[Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Rollback](#term-rollback) · [Migration](#term-migration) · [Version](#term-version)
 
 ```text
 我同意把【项目及已验收版本】部署（Deploy）到【GitHub Pages／指定托管或服务器】，本次更新【允许范围】。
@@ -545,7 +547,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 浇水日期能保存，但我看不出哪盆最久没浇；先检查已有说明和界面，不急着写代码。
 
-这段指令用到的概念：[Acceptance Criteria](#term-acceptance)
+这段指令用到的概念：[Version](#term-version) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Commit](#term-commit) · [Push](#term-push)
 
 ```text
 项目：【项目名称及仓库或本机路径】。
@@ -571,7 +573,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 点击保存后日期没有出现；我输入了植物名和今天日期，预期列表里多一条记录。
 
-这段指令用到的概念：[Log](#term-log) · [Test Data](#term-test-data)
+这段指令用到的概念：[Log](#term-log) · [Test Data](#term-test-data) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 项目：【仓库／本机路径；版本不清楚请帮我核对】。
@@ -597,7 +599,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物记录里新增按最后浇水日期排序，方便找出最久没浇的一盆，原记录不要丢。
 
-这段指令用到的概念：[Acceptance Criteria](#term-acceptance)
+这段指令用到的概念：[Use Case](#term-use-case) · [SPEC.md](#term-spec) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Prototype](#term-prototype) · [Issue](#term-issue) · [Push](#term-push)
 
 ```text
 项目：【仓库或本机路径】。
@@ -624,6 +626,8 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物名称和日期层次不清，手机按钮太挤；想更清楚简洁，保存行为和数据格式不变。
 
+这段指令用到的概念：[User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Prototype](#term-prototype) · [Regression Test](#term-regression) · [Push](#term-push)
+
 ```text
 项目和界面：【仓库／本机路径、页面或操作位置】。
 我不满意【排版、颜色或操作问题】，希望【期望效果；可附参考图】，必须保留【原功能、数据及兼容要求】。
@@ -648,7 +652,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。
 
-这段指令用到的概念：[Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
+这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
 ```text
 项目：【仓库地址或本机项目位置】。
@@ -676,7 +680,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。
 
-这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+这段指令用到的概念：[Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
 ```text
 请独立评审【项目／仓库】的 PR【链接】。
@@ -702,7 +706,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 在同一植物记录 PR 中修好排序后日期显示问题，保留其他改动，更新原请求。
 
-这段指令用到的概念：[Branch](#term-branch) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Commit Hash](#term-hash)
+这段指令用到的概念：[Commit](#term-commit) · [Branch](#term-branch) · [SPEC.md](#term-spec) · [Regression Test](#term-regression) · [Acceptance Criteria](#term-acceptance) · [Pull Request / PR](#term-pr) · [Push](#term-push) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
 ```text
 当前成果：【进行中的 PR 链接，或尚未提 PR 的本机项目位置】。
@@ -729,7 +733,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 记录植物列表支持按最后浇水日期排序的建议；先不改代码。
 
-这段指令用到的概念：[Issue](#term-issue) · [Comment](#term-comment) · [Secret / API Key](#term-secret)
+这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Issue](#term-issue) · [Comment](#term-comment) · [Tag](#term-tag) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
 ```text
 项目：【GitHub 仓库或本机项目位置】。
@@ -756,7 +760,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 植物记录以后必须保持离线可用，新增日期排序不能丢旧记录；把这两条已确认要求补到 SPEC 的原则和验收章节。
 
-这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
+这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
 ```text
 项目：【仓库或本机位置】。
@@ -782,7 +786,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 排序改版后旧记录显示不对，想先恢复正常，但不能丢掉今天新增的植物。
 
-这段指令用到的概念：[Rollback](#term-rollback) · [Backup](#term-backup)
+这段指令用到的概念：[Rollback](#term-rollback) · [Commit](#term-commit) · [Backup](#term-backup) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 项目：【仓库或本机路径】。
@@ -814,7 +818,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 今天先收工，只保存本机成果，告诉我下次打开哪里继续。
 
-这段指令用到的概念：[Commit](#term-commit) · [Push](#term-push)
+这段指令用到的概念：[Working Tree](#term-working-tree) · [Commit](#term-commit) · [Push](#term-push) · [Branch](#term-branch) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
 ```text
 项目：【项目位置】；保存范围：【仅本机，或已授权同步到 GitHub 当前开发分支】。
@@ -840,7 +844,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 从这份仓库和昨天的交接开始，核对植物记录上次做到哪里，再继续已确认的排序需求。
 
-这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec)
+这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [AGENTS.md](#term-agent-rules) · [Branch](#term-branch) · [Commit](#term-commit) · [Dependency](#term-dependency) · [Push](#term-push) · [Deploy](#term-deploy) · [Secret / API Key](#term-secret)
 
 ```text
 请接手【仓库地址或本机项目位置】，已有交接和本次目标：【材料、最后确认状态及要继续的事】。
@@ -865,7 +869,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 我在 Windows 上拿到植物工具源码，请按说明用假数据启动，不先改功能。
 
-这段指令用到的概念：[Dependency](#term-dependency)
+这段指令用到的概念：[README.md](#term-readme) · [Dependency](#term-dependency) · [Version](#term-version) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 项目：【仓库或目录】；设备与系统：【实际环境】。
@@ -890,7 +894,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 把本机植物工具保存到我指定的私有仓库，保留本地历史，不发布下载版。
 
-这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Default Branch / main](#term-default-branch) · [Push](#term-push)
+这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Secret / API Key](#term-secret) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Default Branch / main](#term-default-branch) · [Push](#term-push) · [Commit](#term-commit) · [Release](#term-release) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy)
 
 ```text
 我同意把【本机项目路径】保存到 GitHub 的【账号／目标仓库】，可见性为【已确认的私有或公开】。
@@ -917,7 +921,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 确认天气 API 是否真提供所需字段；只用公开样例或已有免费授权，不调用付费账户。
 
-这段指令用到的概念：[PoC](#term-poc) · [API](#term-api)
+这段指令用到的概念：[PoC](#term-poc) · [Test Data](#term-test-data) · [API](#term-api) · [Artifact](#term-artifact) · [Push](#term-push) · [Deploy](#term-deploy)
 
 ```text
 请验证【影响方案选择的疑点】，通过条件：【要证明的结果】，允许范围：【仅本机，或已确认的联网／费用范围】。
@@ -942,7 +946,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 保留原植物工具，同时试一种新的月历界面，实验不要读取我的真实记录。
 
-这段指令用到的概念：[Branch](#term-branch) · [Pre-release](#term-prerelease)
+这段指令用到的概念：[Branch](#term-branch) · [Test Data](#term-test-data) · [Version](#term-version) · [Pre-release](#term-prerelease) · [Push](#term-push) · [Merge](#term-merge)
 
 ```text
 项目：【仓库或本机路径】，保留【稳定版本／当前行为】，实验目标：【想试的方向】。
@@ -968,7 +972,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 同意按刚确认的方案撤销排序改动，保留今天新增记录，恢复后试保存与重开。
 
-这段指令用到的概念：[Backup](#term-backup) · [Rollback](#term-rollback)
+这段指令用到的概念：[Backup](#term-backup) · [Rollback](#term-rollback) · [Version](#term-version) · [Hard Reset](#term-hard-reset) · [Force Push](#term-force-push)
 
 ```text
 项目：【仓库或本机路径】，我同意执行【已核对的具体恢复方案及材料】，必须保留【后续代码、未提交工作、真实数据和指定内容】。
@@ -993,7 +997,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **例如：** 检查植物工具的下载和输出目录，区分可重建产物与仅本机存在的记录。
 
-这段指令用到的概念：[Artifact](#term-artifact)
+这段指令用到的概念：[Artifact](#term-artifact) · [Backup](#term-backup) · [Repository / Repo](#term-repo) · [Push](#term-push) · [Commit](#term-commit) · [Branch](#term-branch) · [Tag](#term-tag) · [Rollback](#term-rollback) · [Secret / API Key](#term-secret)
 
 ```text
 请检查【完整目录路径】，必须保留【指定内容】。
@@ -1330,6 +1334,54 @@ GitHub 提供的提交身份邮箱，可减少暴露个人邮箱。使用账户�
 ### 小范围可行性验证 / PoC
 
 为一个关键疑点做最小实验，例如某接口是否真能返回所需资料。不是每个项目都必须做。
+
+<a id="term-bug"></a>
+
+### 程序错误 / Bug
+
+程序实际表现与已约定行为不符，例如保存后记录丢失。新功能想法不一定是 Bug；先核对操作、预期和实际结果。
+
+<a id="term-ui"></a>
+
+### 用户界面／界面 / User Interface / UI
+
+使用者看到和操作的页面、按钮、文字与布局。改界面要核对信息能否找到、操作是否方便，以及原有功能是否保留。
+
+<a id="term-gitignore"></a>
+
+### Git 忽略规则文件 / .gitignore
+
+告诉 Git 哪些未跟踪文件不应默认加入版本记录，例如缓存或本机配置。它不会让已经提交的密钥从历史中消失。
+
+<a id="term-author"></a>
+
+### 提交作者／作者 / Author
+
+Git 提交中记录的原改动作者。它与生成该条提交记录的提交者可能不同；公开前要同时核对两种身份的邮箱。
+
+<a id="term-committer"></a>
+
+### 提交者 / Committer
+
+生成这条 Git 提交记录的人或工具。即使作者邮箱已隐藏，提交者字段仍可能暴露另一地址，因此两处都要检查。
+
+<a id="term-working-tree"></a>
+
+### 工作区 / Working Tree
+
+本机当前正在编辑的项目文件。尚未提交的改动可能只在这里，接手、保存或清理前都要检查。
+
+<a id="term-force-push"></a>
+
+### 强制推送／强推 / Force Push
+
+可能用本机历史覆盖远端分支历史的推送方式。它会影响他人工作和已有提交引用，不能把普通推送授权当作强推授权。
+
+<a id="term-hard-reset"></a>
+
+### 硬重置／强制重置 / Hard Reset
+
+强制把当前工作文件等状态重设到指定提交，可能丢失未保存的改动。恢复前要先核对保留项，不能把它当作通用修复办法。
 
 ## 旧链接说明
 

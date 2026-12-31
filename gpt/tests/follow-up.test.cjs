@@ -5,10 +5,14 @@ const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 const { openBrowser } = require('./browser.cjs');
 const { tasks, quick, ui } = require('../src/content.cjs');
+const { plain } = require('../scripts/build.cjs');
 const url = locale => pathToFileURL(path.resolve(__dirname, `../Agentic-Player-One-GPT-${locale === 'zh' ? 'zh-CN' : 'en'}.html`)).href;
 
 test('a submitted PR has a complete review, decision, amendment and release/save route', () => {
-  const get = id => tasks.find(t=>t.id===id);
+  const get = id => {
+    const item = tasks.find(t=>t.id===id);
+    return { ...item, zh:{ ...item.zh, prompt:plain(item.zh.prompt) }, en:{ ...item.en, prompt:plain(item.en.prompt) } };
+  };
   for (const [from,to] of [['iterate-implement','iterate-review'],['iterate-review','gather'],['iterate-review','pr-update'],['gather','pr-update'],['pr-update','iterate-review'],['iterate-review','pre-user'],['iterate-review','merge'],['merge','release-plan'],['merge','save'],['update-spec','iterate-implement']]) {
     assert.ok(get(from).next.includes(to), `${from} -> ${to}`);
   }

@@ -2,8 +2,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { tasks, sections } = require('../src/content.cjs');
+const { tasks, sections, terms } = require('../src/content.cjs');
 const { outputs, plain, used } = require('../scripts/build.cjs');
+const { inspectPrompt } = require('../scripts/term-coverage.cjs');
 const root = path.resolve(__dirname,'..');
 
 test('all four distributed handbooks are reproducible from the shared bilingual source', () => {
@@ -49,8 +50,10 @@ test('local-only, plan, implementation, review, PR update and external execution
 });
 test('fixed prompt words own the concept tags; placeholder-only words cannot become bound terms', () => {
   for (const task of tasks) {
-    assert.deepEqual(used(task.zh.prompt).sort(),used(task.en.prompt).sort(),task.id);
     for (const locale of ['zh','en']) {
+      const coverage = inspectPrompt(task[locale].prompt, locale, terms);
+      assert.deepEqual(coverage.errors, [], `${locale}.${task.id}`);
+      assert.deepEqual(used(task[locale].prompt).sort(), coverage.ids.sort(), `${locale}.${task.id}`);
       const placeholders=task[locale].prompt.match(locale==='zh'?/【[^】]*】/g:/\[[^\]]*\]/g)||[];
       assert.ok(placeholders.length>0,task.id);
       assert.ok(placeholders.every(value=>!value.includes('{{')),task.id);

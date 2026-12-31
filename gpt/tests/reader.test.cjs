@@ -3,8 +3,9 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { openBrowser } = require('./browser.cjs');
-const { tasks } = require('../src/content.cjs');
-const { plain, used } = require('../scripts/build.cjs');
+const { tasks, terms } = require('../src/content.cjs');
+const { plain } = require('../scripts/build.cjs');
+const { inspectPrompt } = require('../scripts/term-coverage.cjs');
 const url = locale => pathToFileURL(path.resolve(__dirname,`../Agentic-Player-One-GPT-${locale==='zh'?'zh-CN':'en'}.html`)).href;
 const pause = page => page.waitForTimeout(100);
 async function navigate(page, hash) {
@@ -35,7 +36,7 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
           await article.locator('details').evaluate(node=>node.open=true);
           assert.equal(await article.getAttribute('data-action'),task.action);
           assert.equal((await article.locator('.prompt-text').textContent()).trim(),plain(task[locale].prompt),task.id);
-          const expected=used(task[locale].prompt).sort();
+          const expected=inspectPrompt(task[locale].prompt,locale,terms).ids.sort();
           assert.equal(await article.locator('.term-tags').count(),expected.length ? 1 : 0,`${task.id} omits an empty concept bar`);
           const actual=await article.locator('.term-tag').evaluateAll(nodes=>nodes.map(node=>node.dataset.term).sort());
           const bound=await article.locator('.word[data-term]').evaluateAll(nodes=>[...new Set(nodes.map(node=>node.dataset.term))].sort());
@@ -58,7 +59,7 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
     const page=await context.newPage();
     await t.test('hover and keyboard show the same definition; tags link to fixed wording and Escape dismisses', async () => {
       await navigate(page,'implement-pr');
-      const word=page.locator('#implement-pr .word[data-term="pr"]');
+      const word=page.locator('#implement-pr .word[data-term="pr"]').first();
       const tag=page.locator('#implement-pr .term-tag[data-term="pr"]');
       await word.hover();
       assert.equal(await page.locator('#term-tooltip').isVisible(),true);
@@ -191,7 +192,7 @@ test('touch reader opens the full term and returns to the source without hover',
   try {
     const page=await session.context.newPage();
     await navigate(page,'iterate-implement');
-    await page.locator('#iterate-implement .word[data-term="pr"]').tap();
+    await page.locator('#iterate-implement .word[data-term="pr"]').first().tap();
     await pause(page);
     assert.ok(page.url().endsWith('#term-pr'));
     assert.equal(await page.locator('#term-tooltip').isVisible(),false);
