@@ -6,7 +6,7 @@ Describe your goal. Let an agent do the work. Judge and accept the result.
 
 Start at Ideate for a new project. For an existing one, choose the task in front of you. The seven steps are a map, not a ritual for every small change.
 
-1. Choose a complete task, expand it and copy the prompt. Replace [brackets] with your situation. Say when something is unknown; you do not need Git commands first.
+1. Choose the task you need, copy its text block into your AI client and replace [brackets] with your situation before sending it. Say when something is unknown.
 2. Development requires an AI coding agent that can access files and run programs. A chat-only tool can discuss or draft, but cannot claim to have changed your computer.
 3. Continue with confirmed context in the same chat. When changing tools or seeking an independent review, include the project location and links to specifications and feedback.
 4. Check the permitted action. Development, pushing a PR, merging, releasing and deployment are distinct. Existing authorization need not be requested again; material new risks need your decision.
@@ -49,13 +49,13 @@ Describe the useful result and leave out what the first version does not need.
 
 **Discuss first**
 
-**When to use it：** You have a new game, tool or small-app idea, or want to improve an existing way of doing things.
+**When to use it:** You have a new game, tool or small-app idea, or want to improve an existing way of doing things.
 
-**What to fill in：** Describe the result and the real situation or imagined use. A new idea does not need an old workflow.
+**What to fill in:** Describe the result and the real situation or imagined use. A new idea does not need an old workflow.
 
-**For example：** I want to record when I last watered each plant. Save and show dates first; no reminders or accounts yet.
+**For example:** I want to record when I last watered each plant. Save and show dates first; no reminders or accounts yet.
 
-Concepts used in this prompt：[Use Case](#term-use-case) · [MVP](#term-mvp) · [Non-goals](#term-non-goals)
+Concepts used in this prompt: [Use Case](#term-use-case) · [MVP](#term-mvp) · [Non-goals](#term-non-goals)
 
 ```text
 I want to [achieve something or solve a problem].
@@ -66,9 +66,9 @@ Point out two or three relevant things that could go wrong. Finish with one comp
 Discuss only; do not write code or create files.
 ```
 
-**How to judge the reply：** Check whether the AI understood your result. A longer feature list is not automatically better. Correct an inaccurate interpretation.
+**How to judge the reply:** Check whether the AI understood your result. A longer feature list is not automatically better. Correct an inaccurate interpretation.
 
-**Next：** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [3.1 Turn the agreed requirements into a project foundation](#spec-prompt)
+**Next:** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [3.1 Turn the agreed requirements into a project foundation](#write-foundation)
 
 <a id="existing"></a>
 
@@ -76,13 +76,13 @@ Discuss only; do not write code or create files.
 
 **Inspect first**
 
-**When to use it：** Before changing software, check whether the desired behavior already exists.
+**When to use it:** Before changing software, check whether the desired behavior already exists.
 
-**What to fill in：** Give a project description, repository URL or local path, the desired result and the version if known.
+**What to fill in:** Give a project description, repository URL or local path, the desired result and the version if known.
 
-**For example：** Check whether my current plant log can already sort plants by their last watering date.
+**For example:** Check whether my current plant log can already sort plants by their last watering date.
 
-Concepts used in this prompt：[README.md](#term-readme) · [Issue](#term-issue)
+Concepts used in this prompt: [README.md](#term-readme) · [Issue](#term-issue)
 
 ```text
 Project: [description, repository URL or local path].
@@ -92,9 +92,9 @@ If supported, guide me through trying it. Otherwise distinguish released feature
 Inspect and explain only. Do not edit files or post comments.
 ```
 
-**How to judge the reply：** Match the version you actually use. Work on a development branch may not have reached users.
+**How to judge the reply:** Match the version you actually use. Work on a development branch may not have reached users.
 
-**Next：** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [7.3 I want to add or improve a feature](#feature-request)
+**Next:** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [7.3 I want to add or improve a feature](#feature-request)
 
 <a id="research"></a>
 
@@ -108,13 +108,13 @@ Compare existing options, GitHub projects and discussions by real users.
 
 **Research first**
 
-**When to use it：** You know the goal and want easier alternatives and overlooked requirements.
+**When to use it:** You know the goal and want easier alternatives and overlooked requirements.
 
-**What to fill in：** Paste the complete goal and device, budget or privacy constraints. Say when no special constraint applies.
+**What to fill in:** Paste the complete goal and device, budget or privacy constraints. Say when no special constraint applies.
 
-**For example：** Find offline Windows watering logs, related GitHub projects and discussions by people growing plants.
+**For example:** Find offline Windows watering logs, related GitHub projects and discussions by people growing plants.
 
-Concepts used in this prompt：[GitHub](#term-github) · [License](#term-license) · [Open Source](#term-open-source)
+Concepts used in this prompt: [GitHub](#term-github) · [License](#term-license) · [Open Source](#term-open-source)
 
 ```text
 My goal: [complete goal and use situation].
@@ -125,9 +125,9 @@ Recommend a path with reasons and verifiable sources. Separate what documentatio
 Research only: do not install, upload my data or develop. Propose a minimal experiment first if a material uncertainty needs one.
 ```
 
-**How to judge the reply：** Choose what solves the real task. A suitable existing tool can end the research; you do not have to build for its own sake.
+**How to judge the reply:** Choose what solves the real task. A suitable existing tool can end the research; you do not have to build for its own sake.
 
-**Next：** [3.1 Turn the agreed requirements into a project foundation](#spec-prompt) · [R.5 Test one material uncertainty with a small experiment](#spike)
+**Next:** [3.1 Turn the agreed requirements into a project foundation](#write-foundation) · [R.5 Test one material uncertainty with a small experiment](#spike)
 
 <a id="spec"></a>
 
@@ -135,32 +135,32 @@ Research only: do not install, upload my data or develop. Propose a minimal expe
 
 Have the AI record the agreed principles and acceptance conditions.
 
-<a id="spec-prompt"></a>
+<a id="write-foundation"></a>
 
 ### 3.1 Turn the agreed requirements into a project foundation
 
 **Foundation docs only**
 
-**When to use it：** You have decided to develop or agreed on a bounded change to an existing project.
+**When to use it:** You have decided to develop or agreed on a bounded change to an existing project.
 
-**What to fill in：** Give the project location and confirmed decisions, especially principles, behavior and data that must stay intact.
+**What to fill in:** Give the project location and confirmed decisions, especially principles, behavior and data that must stay intact.
 
-**For example：** The first plant log stores dates locally, without accounts or cloud sync. Records must survive reopening.
+**For example:** The first plant log stores dates locally, without accounts or cloud sync. Records must survive reopening.
 
-Concepts used in this prompt：[SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
+Concepts used in this prompt: [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
 
 ```text
 Project: [new project directory or existing repository/path].
 I have confirmed: [purpose, scope, things to preserve and important constraints].
-Read existing documents and source first. Record a short SPEC.md with purpose, use cases, scope, non-goals, principles to preserve and observable acceptance criteria.
-Draft or update README.md for purpose and intended use. Use AGENTS.md or the current client’s project rules to require reading the spec, preserving existing work and checking results. Prepare an appropriate .gitignore and separately check for credentials.
+Read existing documents and source; for a new project, check the location and agreed material first. Record a short SPEC.md with purpose, use cases, scope, non-goals, principles to preserve and observable acceptance criteria.
+Draft or update README.md for purpose and intended use. Use AGENTS.md or the current client’s project rules to require reading the spec, preserving existing work and checking results. Prepare an appropriate .gitignore and inspect pending content and history for credentials. Ignore rules do not protect already tracked files or remove history.
 Update existing documents rather than creating parallel specifications. Add architecture or data documents only when needed; do not make me invent internal task numbers.
 Identify substantive decisions I still need to make and the file locations. Change foundation documents only: no feature code, push or publication. Explain conflicts with core principles first.
 ```
 
-**How to judge the reply：** Judge the foundation by whether you understand the goal, exclusions and acceptance conditions, not how technical it sounds.
+**How to judge the reply:** Judge the foundation by whether you understand the goal, exclusions and acceptance conditions, not how technical it sounds.
 
-**Next：** [3.2 Show me an interface preview before I decide](#prototype) · [4.2 Make a local version I can actually try](#build) · [4.1 Turn our decisions into a prompt for an execution agent](#handoff-build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
+**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [4.2 Make a local version I can actually try](#build) · [4.1 Turn our decisions into a prompt for an execution agent](#handoff-build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
 
 <a id="prototype"></a>
 
@@ -168,13 +168,13 @@ Identify substantive decisions I still need to make and the file locations. Chan
 
 **Separate preview**
 
-**When to use it：** You need to picture an interface or change layout, typography or interaction. Skip for projects without an interface.
+**When to use it:** You need to picture an interface or change layout, typography or interaction. Skip for projects without an interface.
 
-**What to fill in：** State the project, intended improvement and behavior to preserve. Include a reference image if you have one.
+**What to fill in:** State the project, intended improvement and behavior to preserve. Include a reference image if you have one.
 
-**For example：** Show plant names and watering dates clearly, with controls that are easy to tap on a phone. No new features.
+**For example:** Show plant names and watering dates clearly, with controls that are easy to tap on a phone. No new features.
 
-Concepts used in this prompt：[Prototype](#term-prototype) · [Test Data](#term-test-data)
+Concepts used in this prompt: [Prototype](#term-prototype) · [Test Data](#term-test-data)
 
 ```text
 Project and interface goal: [location and interface or interaction to improve].
@@ -184,9 +184,9 @@ If preview files are needed, use test data in a separate preview location. Do no
 Tell me how to view it and which significant choices I should make. Wait for acceptance before changing real features, pushing or going live.
 ```
 
-**How to judge the reply：** Follow a real user’s sequence through the preview. Check interactions and preserved behavior, not just an attractive image.
+**How to judge the reply:** Follow a real user’s sequence through the preview. Check interactions and preserved behavior, not just an attractive image.
 
-**Next：** [3.1 Turn the agreed requirements into a project foundation](#spec-prompt) · [4.2 Make a local version I can actually try](#build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
+**Next:** [3.1 Turn the agreed requirements into a project foundation](#write-foundation) · [4.2 Make a local version I can actually try](#build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
 
 <a id="develop"></a>
 
@@ -200,13 +200,13 @@ Give the goal and authorization; let the agent handle implementation, Git and ve
 
 **Draft a handoff**
 
-**When to use it：** You planned in chat and are moving to a coding agent or a fresh conversation. Skip the handoff when the current agent already has the context.
+**When to use it:** You planned in chat and are moving to a coding agent or a fresh conversation. Skip the handoff when the current agent already has the context.
 
-**What to fill in：** Give the location, confirmed material and whether the delivery is local only or already authorized through a PR.
+**What to fill in:** Give the location, confirmed material and whether the delivery is local only or already authorized through a PR.
 
-**For example：** Prepare a standalone instruction for a local coding agent to implement the agreed plant-log spec, locally only.
+**For example:** Prepare a standalone instruction for a local coding agent to implement the agreed plant-log spec, locally only.
 
-Concepts used in this prompt：[Prompt](#term-prompt) · [Agent](#term-agent)
+Concepts used in this prompt: [Prompt](#term-prompt) · [Agent](#term-agent)
 
 ```text
 Turn our confirmed idea, research, specification and review decisions into a standalone prompt for an execution agent.
@@ -217,9 +217,9 @@ List genuine open decisions separately and require checking the actual source an
 Generate the handoff prompt only. Do not develop, edit files or push.
 ```
 
-**How to judge the reply：** A fresh conversation with just this instruction and its attachments should know the project, goal and stopping point.
+**How to judge the reply:** A fresh conversation with just this instruction and its attachments should know the project, goal and stopping point.
 
-**Next：** [4.2 Make a local version I can actually try](#build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
+**Next:** [4.2 Make a local version I can actually try](#build) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
 
 <a id="build"></a>
 
@@ -227,13 +227,13 @@ Generate the handoff prompt only. Do not develop, edit files or push.
 
 **Local development**
 
-**When to use it：** The specification is agreed and you want working local software before uploading anything.
+**When to use it:** The specification is agreed and you want working local software before uploading anything.
 
-**What to fill in：** Give the location and confirmed spec or change list. One clear, bounded result is enough.
+**What to fill in:** Give the location and confirmed spec or change list. One clear, bounded result is enough.
 
-**For example：** Build the local plant log from the spec. Save plant names and watering dates, including after reopening.
+**For example:** Build the local plant log from the spec. Save plant names and watering dates, including after reopening.
 
-Concepts used in this prompt：[Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Regression Test](#term-regression) · [Commit](#term-commit)
+Concepts used in this prompt: [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Regression Test](#term-regression) · [Commit](#term-commit)
 
 ```text
 Project: [new directory or existing project location].
@@ -244,9 +244,9 @@ Once verified, save a coherent, reversible local commit and update necessary ins
 Give opening, use and closing instructions, two or three acceptance steps, observed results and remaining issues. Stop locally: no push, release or deployment.
 ```
 
-**How to judge the reply：** Expect actual files and a usable entry point, not just code in chat. Try the supplied input and close and reopen the app.
+**How to judge the reply:** Expect actual files and a usable entry point, not just code in chat. Try the supplied input and close and reopen the app.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [6.2 Prepare a local result I can reliably reopen later](#local-finish) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [6.2 Prepare a local result I can reliably reopen later](#deliver-local) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
 
 <a id="implement-pr"></a>
 
@@ -254,27 +254,28 @@ Give opening, use and closing instructions, two or three acceptance steps, obser
 
 **Develop and open a PR**
 
-**When to use it：** You have approved the scope and authorized pushing the result and creating a PR.
+**When to use it:** You have approved the scope and authorized pushing the result and creating a PR.
 
-**What to fill in：** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
+**What to fill in:** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
 
-**For example：** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
+**For example:** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
 
-Concepts used in this prompt：[Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Diff](#term-diff) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit Hash](#term-hash)
 
 ```text
 Project: [repository URL or local project location].
 I have approved: [the changes I agree to implement; optionally attach a spec, minutes or Issue URL].
 Check the source, specification, current revision and unsaved work first. Implement only the approved changes, preserving other behavior and data. Choose an appropriate starting point and independent development branch. Update the corresponding open PR if one exists; do not automatically reopen a closed request.
 Implement and actually test the result, including existing behavior. For a bug, reproduce the target failure, fix it and add a regression test. For features or UI changes, verify the intended result instead of inventing a failure. Update necessary instructions and approved specification changes.
-After checks pass, commit, push and create or update the PR. Check the diff for unrelated or private content. If pushing would trigger unauthorized deployment or billing, stop at that step and explain.
+After checks pass, commit, push and create or update the PR. A commit records local changes, a push sends commits to the remote, and a PR proposes changes for discussion and review; none of these means merging or releasing. For an existing Draft PR, check outstanding work and mark it ready for review only after implementation and validation are complete.
+Before pushing, check the diff for unrelated or private content and inspect GitHub Actions and other workflows for deployment or charges. Stop before the triggering action if that effect is not authorized.
 Report changes, observed tests, unverified and unresolved items, the commit ID, the PR URL and two or three steps I can follow to accept the result. Explain material scope conflicts or risks to real data first.
 Stop at the PR. Do not merge, release or deploy.
 ```
 
-**How to judge the reply：** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
+**How to judge the reply:** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
 
 <a id="review"></a>
 
@@ -288,25 +289,25 @@ Understand what was implemented, try it yourself and decide what follows.
 
 **Explain and try**
 
-**When to use it：** The AI says it is finished and you want to understand and check the result yourself.
+**When to use it:** The AI says it is finished and you want to understand and check the result yourself.
 
-**What to fill in：** Give the project or PR and agreed goal. Include what actually happened in use when relevant.
+**What to fill in:** Give the project or PR and agreed goal. Include what actually happened in use when relevant.
 
-**For example：** Explain the plant-log features and guide me through saving, reopening and submitting an empty name.
+**For example:** Explain the plant-log features and guide me through saving, reopening and submitting an empty name.
 
-Concepts used in this prompt：[Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run)
 
 ```text
 Check [project location/PR] against the agreed goal. Explain in everyday words what is implemented, what is not and the limitations.
 Use the acceptance criteria in SPEC.md to identify the exact version to open and how. Give ordered clicks, inputs and expected results.
 Actually try normal operation with test data, a relevant edge case and an existing feature. Explain recovery and data preservation after a failure.
-Separate checks you ran, conclusions from code inspection and unverified items. A dry run is a preview, not evidence of real execution.
+Separate checks you ran, conclusions from code inspection and unverified items. A dry run previews intended actions without performing writes; it cannot replace actual execution and trials.
 Give me two or three essential acceptance steps and copyable input. Wait for my trial: do not edit, merge or publish in this task.
 ```
 
-**How to judge the reply：** Compare actual and expected results. Send the steps and observations back when they differ; you do not have to read every line of code.
+**How to judge the reply:** Compare actual and expected results. Send the steps and observations back when they differ; you do not have to read every line of code.
 
-**Next：** [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge) · [6.2 Prepare a local result I can reliably reopen later](#local-finish) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
+**Next:** [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge) · [6.2 Prepare a local result I can reliably reopen later](#deliver-local) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 <a id="audit"></a>
 
@@ -314,26 +315,26 @@ Give me two or three essential acceptance steps and copyable input. Wait for my 
 
 **Inspect first**
 
-**When to use it：** You want an outside check before development or an implementation review by an agent that did not write it.
+**When to use it:** You want an outside check before development or an implementation review by an agent that did not write it.
 
-**What to fill in：** Supply the project, proposal or PR, spec and relevant context. A bare Issue number is not enough in a fresh chat.
+**What to fill in:** Supply the project, proposal or PR, spec and relevant context. A bare Issue number is not enough in a fresh chat.
 
-**For example：** Review the plant-log sorting proposal, or its PR, and check that existing saving still works.
+**For example:** Review the plant-log sorting proposal, or its PR, and check that existing saving still works.
 
-Concepts used in this prompt：[Code Review](#term-review) · [Diff](#term-diff) · [Security](#term-security)
+Concepts used in this prompt: [Code Review](#term-review) · [Diff](#term-diff) · [Security](#term-security)
 
 ```text
 Project and material: [repository/path, proposal or PR, spec and necessary context].
-Perform an independent code review. State whether you are reviewing a plan or an implementation and what you can actually access.
-For a plan, check the goal, omissions, assumptions, scope and acceptance conditions. For a PR, identify the exact revision and diff and check implementation, scope, existing behavior and data.
+Review independently. State whether you are reviewing a plan or an implementation and what you can actually access.
+For a plan, check the goal, omissions, assumptions, scope and acceptance conditions. For a PR, perform a code review: identify the exact revision and diff and check implementation, scope, existing behavior and data.
 Include relevant security checks: exposed credentials, unauthorized file access, repeated or simultaneous saves overwriting data, or input wrongly interpreted as code. Explain consequences and evidence without a list of attack jargon.
 Group findings as required fixes, suggestions, questions and unverified items. Give locations and the shortest useful validation. Do not describe code inspection as an executed test. Say if independence or access is unavailable.
 Keep source read-only. Run necessary checks only in an isolated copy of a trusted project with test data. Do not edit the project, post, approve or merge on the user’s behalf.
 ```
 
-**How to judge the reply：** Judge evidence, consequence and reproducibility before counting opinions. Missing material is neither a pass nor proof of a defect.
+**How to judge the reply:** Judge evidence, consequence and reproducibility before counting opinions. Missing material is neither a pass nor proof of a defect.
 
-**Next：** [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="gather"></a>
 
@@ -341,13 +342,11 @@ Keep source read-only. Run necessary checks only in an isolated copy of a truste
 
 **Discuss first**
 
-**When to use it：** You have feedback from several agents, users or discussions and need a decision-ready change list.
+**When to use it:** You have feedback from several agents, users or discussions and need a decision-ready change list.
 
-**What to fill in：** Give the goal, opinions and anything you have explicitly approved. Do not treat unapproved suggestions as accepted work.
+**What to fill in:** Give the goal, opinions and anything you have explicitly approved. Do not treat unapproved suggestions as accepted work.
 
-**For example：** Combine the APO reviews, distinguish necessary fixes from optional suggestions, and recommend the next bounded task.
-
-Concepts used in this prompt：
+**For example:** Combine the APO reviews, distinguish necessary fixes from optional suggestions, and recommend the next bounded task.
 
 ```text
 Project and goal: [location, current goal and principles to preserve].
@@ -358,9 +357,9 @@ Recommend this task’s scope and order, explaining benefits, costs and the cons
 Finish with separate approved-for-execution and awaiting-my-decision lists, including acceptance checks. A meeting or AI consensus is not automatically my authorization. Summarize and recommend only: no development, push or posting for me.
 ```
 
-**How to judge the reply：** You should be able to select a clear set of changes. Ask for investigation where evidence is missing instead of accepting every suggestion.
+**How to judge the reply:** You should be able to select a clear set of changes. Ask for investigation where evidence is missing instead of accepting every suggestion.
 
-**Next：** [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.2 Ask an independent agent to review a plan or PR](#audit)
+**Next:** [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.2 Ask an independent agent to review a plan or PR](#audit)
 
 <a id="merge"></a>
 
@@ -368,24 +367,26 @@ Finish with separate approved-for-execution and awaiting-my-decision lists, incl
 
 **Authorize a merge**
 
-**When to use it：** You have actually accepted the PR and decided to bring it into the target branch. Opening a PR is not merge approval.
+**When to use it:** You have actually accepted the PR and decided to bring it into the target branch. Opening a PR is not merge approval.
 
-**What to fill in：** Give the PR and accepted result. The agent should retrieve the previously accepted revision rather than making you guess a commit ID.
+**What to fill in:** Give the PR and accepted result. The agent should retrieve the previously accepted revision rather than making you guess a commit ID.
 
-**For example：** I accepted saving and sorting in this plant-log PR. Merge into the agreed target, without releasing.
+**For example:** I accepted saving and sorting in this plant-log PR. Merge into the agreed target, without releasing.
 
-Concepts used in this prompt：[Merge](#term-merge) · [Commit Hash](#term-hash) · [Checks / Actions](#term-checks)
+Concepts used in this prompt: [Merge](#term-merge) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Issue](#term-issue) · [Comment](#term-comment)
 
 ```text
 I accepted [PR URL] for [features/results I verified] and authorize merging it into the agreed target branch.
-First confirm the remote still contains the commit ID I accepted and that the target, scope and required Checks / Actions meet project rules. Report absent, skipped or unverified checks honestly; no recorded failure is not a passing result.
+First confirm the remote still contains the commit ID I accepted and that the target and scope are correct. Inspect the PR's Checks: what ran, its result and which checks this project requires. GitHub Actions runs automated workflows; Checks report results. They are different. Report absent, skipped or unverified checks honestly; no recorded failure is not a passing result.
 If the revision changed, blockers remain or merging would cause unauthorized deployment, report that first. Do not silently substitute the latest version or bypass rules.
-When conditions are met, merge and give the PR, target branch and exact resulting commit URL. Do not automatically delete branches, release or deploy.
+When conditions are met, merge and give the PR, target branch and exact resulting commit URL.
+Report linked Issue status. For issues I authorized you to close, verify resolution and the project's closure conditions, add a Comment recording the fix commit and validation evidence, then close. Leave issues open if project closure conditions still require a release, another edition's fix or further acceptance. A comment is a record, not approval of code or a merge.
+Do not automatically delete branches, release or deploy.
 ```
 
-**How to judge the reply：** Verify that the PR really merged and the target revision is identified. Delivering it to users is a separate release or deployment task.
+**How to judge the reply:** Verify that the PR really merged and the target revision is identified. Delivering it to users is a separate release or deployment task.
 
-**Next：** [6.1 Choose a delivery format and prepare a proper release](#release-plan) · [R.1 Save today’s work and explain how to resume](#save)
+**Next:** [6.1 Choose a delivery format and prepare a proper release](#release-plan) · [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="release"></a>
 
@@ -399,19 +400,19 @@ Choose a delivery format before authorizing publication or deployment.
 
 **Release plan only**
 
-**When to use it：** You want a reliable local result or a version that other people can download or visit.
+**When to use it:** You want a reliable local result or a version that other people can download or visit.
 
-**What to fill in：** State the audience, desired delivery and project location. Reuse existing version and license decisions.
+**What to fill in:** State the audience, desired delivery and project location. Reuse existing version and license decisions.
 
-**For example：** This is initially a personal Windows tool. Do I need an exe? Recommend a format and a possible later source download.
+**For example:** This is initially a personal Windows tool. Do I need an exe? Recommend a format and a possible later source download.
 
-Concepts used in this prompt：[GitHub Pages](#term-pages) · [README.md](#term-readme) · [License](#term-license) · [noreply Email](#term-noreply) · [Version](#term-version) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
+Concepts used in this prompt: [GitHub Pages](#term-pages) · [README.md](#term-readme) · [License](#term-license) · [noreply Email](#term-noreply) · [Version](#term-version) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
 
 ```text
 Project and accepted result: [location/PR or commit URL].
 Audience: [myself/specified people/the public]. Delivery: [local files or application, source download, static website or online service; recommend if unsure].
 Inspect and propose a delivery plan I can approve:
-1. Recommend a suitable format. Explain whether a build, installer, GitHub Pages or server is needed; do not invent unnecessary steps.
+1. Recommend a suitable format. Explain whether a build, installer, GitHub Pages or server is needed. Local-only use does not require GitHub, and source storage does not require a Release. Keep public/private visibility a separate agreed decision; Pages means publishing a static site.
 2. Check that README.md explains purpose, dependencies, opening/installation, use and limitations.
 3. Check the existing license, third-party terms and attribution. Preserve confirmed licensing; do not default to MIT or equate public with open source. Give concrete options when I must decide.
 4. Check author information and email privacy. Explain the account’s actual GitHub noreply email where useful; do not invent an identity or require a public personal address.
@@ -419,36 +420,36 @@ Inspect and propose a delivery plan I can approve:
 State what is ready, what is missing and which execution task to use. Inspect and plan only: no file edits, tags, publication or deployment.
 ```
 
-**How to judge the reply：** Know the audience, entry point and exact version. Complete and verify necessary documentation or source changes before releasing an accepted version.
+**How to judge the reply:** Know the audience, entry point and exact version. Complete and verify necessary documentation or source changes before releasing an accepted version.
 
-**Next：** [6.2 Prepare a local result I can reliably reopen later](#local-finish) · [6.3 Publish the accepted version as a GitHub download](#publish) · [6.4 Take this static website or service live](#deploy) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
+**Next:** [6.2 Prepare a local result I can reliably reopen later](#deliver-local) · [6.3 Publish the accepted version as a GitHub download](#publish) · [6.4 Take this static website or service live](#deploy) · [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr)
 
-<a id="local-finish"></a>
+<a id="deliver-local"></a>
 
 ### 6.2 Prepare a local result I can reliably reopen later
 
 **Local delivery only**
 
-**When to use it：** The local trial is accepted and you want a lasting entry point, executable or offline bundle.
+**When to use it:** The local trial is accepted and you want a lasting entry point, executable or offline bundle.
 
-**What to fill in：** Give the accepted version and device. Ask the agent to recommend the simplest format if you do not know whether an installer is needed.
+**What to fill in:** Give the accepted version and device. Ask the agent to recommend the simplest format if you do not know whether an installer is needed.
 
-**For example：** Make the plant log easy to reopen and confirm that existing dates remain intact.
+**For example:** Make the plant log easy to reopen and confirm that existing dates remain intact.
 
-Concepts used in this prompt：[Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Backup](#term-backup)
+Concepts used in this prompt: [Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Backup](#term-backup)
 
 ```text
 Prepare [project location and accepted version] for local use on [device/system].
 Verify the exact source and existing records. Choose the simplest reliable format: do not force an installer for files that open directly. If a build is required, produce the appropriate artifact.
 Use a separate output location and preserve the project, real configuration and data. Check for accidental secrets or API keys.
-From a clean location containing only the deliverable, actually open it, complete key operations, close and reopen it using the instructions. Explain required dependencies and anything that still needs a network.
+Use a separate directory containing only the files delivered to me. Follow the instructions to actually open it, perform key operations with test records, close and reopen. Explain remaining external dependencies and non-offline parts.
 Give the delivery path, future opening/closing instructions, test results, remaining issues and the location of unique data and its backup. If source or instructions still need changes, identify the gap and return to development and review rather than silently changing the accepted version.
 Deliver locally only: no push, GitHub publication or deployment.
 ```
 
-**How to judge the reply：** Close the development tools and open the delivered result from its instructions. A working source folder does not prove a package works.
+**How to judge the reply:** Close the development tools and open the delivered result from its instructions. A working source folder does not prove a package works.
 
-**Next：** [R.1 Save today’s work and explain how to resume](#save) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
+**Next:** [R.1 Save today’s work and explain how to resume](#save) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 <a id="publish"></a>
 
@@ -456,13 +457,13 @@ Deliver locally only: no push, GitHub publication or deployment.
 
 **Authorize a release**
 
-**When to use it：** The format, audience, licensing and version are agreed and you authorize a release. Use the first-upload task for source storage only.
+**When to use it:** The format, audience, licensing and version are agreed and you authorize a release. Use the first-upload task for source storage only.
 
-**What to fill in：** Give the repository and accepted result with the approved audience and format. The agent retrieves the precise commit.
+**What to fill in:** Give the repository and accepted result with the approved audience and format. The agent retrieves the precise commit.
 
-**For example：** Publish the accepted plant-log source edition as a GitHub Release, without taking a website live.
+**For example:** Publish the accepted plant-log source edition as a GitHub Release, without taking a website live.
 
-Concepts used in this prompt：[Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
+Concepts used in this prompt: [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
 
 ```text
 I approve publishing [accepted result and confirmed version/delivery format] in [GitHub repository] using our approved release plan.
@@ -472,9 +473,9 @@ When ready, use the agreed tag for the exact commit and create a GitHub Release 
 Recheck files and version through the user’s download entry point. Return the release URL, exact commit, attachments and observed results. Deployment requires separate authorization and is outside this task.
 ```
 
-**How to judge the reply：** Check that users receive the accepted version with complete instructions and attachments. A release and a live website are separate deliveries.
+**How to judge the reply:** Check that users receive the accepted version with complete instructions and attachments. A release and a live website are separate deliveries.
 
-**Next：** [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.3 I want to add or improve a feature](#feature-request)
+**Next:** [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.3 I want to add or improve a feature](#feature-request)
 
 <a id="deploy"></a>
 
@@ -482,13 +483,13 @@ Recheck files and version through the user’s download entry point. Return the 
 
 **Authorize deployment**
 
-**When to use it：** You chose a specific version for Pages, a host or a server. Preparing a release plan alone does not authorize this action.
+**When to use it:** You chose a specific version for Pages, a host or a server. Preparing a release plan alone does not authorize this action.
 
-**What to fill in：** Give the destination, project, accepted version and the scope of this deployment.
+**What to fill in:** Give the destination, project, accepted version and the scope of this deployment.
 
-**For example：** Deploy the accepted static plant-log site to the specified GitHub Pages address without changing other sites.
+**For example:** Deploy the accepted static plant-log site to the specified GitHub Pages address without changing other sites.
 
-Concepts used in this prompt：[Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Migration](#term-migration)
+Concepts used in this prompt: [Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Migration](#term-migration)
 
 ```text
 I authorize deploying [project and accepted version] to [GitHub Pages/specified hosting or server service], changing only [approved scope].
@@ -498,9 +499,9 @@ Deploy only accepted content. Do not edit source on the fly or change other serv
 Check the version and key behavior through the real public/user entry point after deployment. Report the URL, observations, unverified items and recovery method. Do not call a local rehearsal a successful deployment.
 ```
 
-**How to judge the reply：** Verify the real URL or user entry point. Where real data is involved, check existing records and recovery.
+**How to judge the reply:** Verify the real URL or user entry point. Where real data is involved, check existing records and recovery.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.8 Something went wrong. Plan a safe recovery first](#recovery-plan)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.8 Something went wrong. Plan a safe recovery first](#recovery-plan)
 
 <a id="iterate"></a>
 
@@ -514,13 +515,13 @@ Start with a real mismatch, bug, feature request or interface idea.
 
 **Inspect first**
 
-**When to use it：** Software runs but its result or workflow misses the need. You do not know whether it is a misunderstanding or a defect.
+**When to use it:** Software runs but its result or workflow misses the need. You do not know whether it is a misunderstanding or a defect.
 
-**What to fill in：** Describe the project, desired result, actual experience and behavior or data to preserve. Ask the agent to identify an unknown version.
+**What to fill in:** Describe the project, desired result, actual experience and behavior or data to preserve. Ask the agent to identify an unknown version.
 
-**For example：** Dates save, but I cannot tell which plant has gone longest without water. Inspect the spec and interface before changing code.
+**For example:** Dates save, but I cannot tell which plant has gone longest without water. Inspect the spec and interface before changing code.
 
-Concepts used in this prompt：[Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
 
 ```text
 Project: [name and repository or local path].
@@ -530,9 +531,9 @@ Explain the gap using my real use case, evidence and unverified points. Recommen
 Explain material trade-offs and your recommendation. Inspect and propose only: no code changes, commits or push. Wait for the selected scope before implementation.
 ```
 
-**How to judge the reply：** Check that you and the agent mean the same goal. Technically functioning software can still miss the user’s purpose.
+**How to judge the reply:** Check that you and the agent mean the same goal. Technically functioning software can still miss the user’s purpose.
 
-**Next：** [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="reproduce"></a>
 
@@ -540,13 +541,13 @@ Explain material trade-offs and your recommendation. Inspect and propose only: n
 
 **Inspect first**
 
-**When to use it：** There is an error, wrong data, a startup failure or broken existing behavior. Understanding a stack trace is not a prerequisite.
+**When to use it:** There is an error, wrong data, a startup failure or broken existing behavior. Understanding a stack trace is not a prerequisite.
 
-**What to fill in：** Give the location, last actions, expected and actual result. Say when the version or cause is unknown and share only useful error excerpts.
+**What to fill in:** Give the location, last actions, expected and actual result. Say when the version or cause is unknown and share only useful error excerpts.
 
-**For example：** After saving a name and today’s watering date, no record appears in the list.
+**For example:** After saving a name and today’s watering date, no record appears in the list.
 
-Concepts used in this prompt：[Log](#term-log) · [Test Data](#term-test-data)
+Concepts used in this prompt: [Log](#term-log) · [Test Data](#term-test-data)
 
 ```text
 Project: [repository/local path; help identify the version if unknown].
@@ -556,9 +557,9 @@ Separate facts, candidate causes and unverified items. Explain how to confirm th
 If it cannot be reproduced, say what is missing rather than claiming a diagnosis. Return a proposal and acceptance checks only. Do not edit code or push.
 ```
 
-**How to judge the reply：** Check whether the agent actually observed your failure. Once a repair is approved, the implementation task requires reproduction and relevant regression checks.
+**How to judge the reply:** Check whether the agent actually observed your failure. Once a repair is approved, the implementation task requires reproduction and relevant regression checks.
 
-**Next：** [7.7 Record a problem, feature request or UI suggestion first](#issue) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [7.7 Record a problem, feature request or UI suggestion first](#issue) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="feature-request"></a>
 
@@ -566,13 +567,13 @@ If it cannot be reproduced, say what is missing rather than claiming a diagnosis
 
 **Inspect first**
 
-**When to use it：** A new idea or inconvenience appears during use. You do not need to invent an error or bug reproduction.
+**When to use it:** A new idea or inconvenience appears during use. You do not need to invent an error or bug reproduction.
 
-**What to fill in：** Give the project, when the feature is useful, desired result and behavior or data to preserve.
+**What to fill in:** Give the project, when the feature is useful, desired result and behavior or data to preserve.
 
-**For example：** Add sorting by last watering date so I can find the driest plant, while keeping all existing records.
+**For example:** Add sorting by last watering date so I can find the driest plant, while keeping all existing records.
 
-Concepts used in this prompt：[Acceptance Criteria](#term-acceptance)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
 
 ```text
 Project: [repository or local path].
@@ -583,9 +584,9 @@ Give observable acceptance criteria and propose a simple preview for material in
 Separate known requirements from trade-offs I must decide. Assess only: do not edit files, create an Issue or push. I will select a recording or implementation task when needed.
 ```
 
-**How to judge the reply：** Describe the result you need rather than guessing databases, functions or branches.
+**How to judge the reply:** Describe the result you need rather than guessing databases, functions or branches.
 
-**Next：** [3.2 Show me an interface preview before I decide](#prototype) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="ui-change"></a>
 
@@ -593,13 +594,11 @@ Separate known requirements from trade-offs I must decide. Assess only: do not e
 
 **Inspect first**
 
-**When to use it：** The interface looks poor, information is hard to find, controls are awkward or you want a different presentation.
+**When to use it:** The interface looks poor, information is hard to find, controls are awkward or you want a different presentation.
 
-**What to fill in：** Describe the location, what is unsatisfactory and desired effect. Add screenshots or references if available; text is enough to begin.
+**What to fill in:** Describe the location, what is unsatisfactory and desired effect. Add screenshots or references if available; text is enough to begin.
 
-**For example：** Plant names and dates need clearer hierarchy and phone buttons are crowded. Preserve saving and the data format.
-
-Concepts used in this prompt：
+**For example:** Plant names and dates need clearer hierarchy and phone buttons are crowded. Preserve saving and the data format.
 
 ```text
 Project and interface: [repository/local path and page or interaction].
@@ -609,9 +608,9 @@ Preserve [behavior, data, compatibility and other constraints]. Check narrow scr
 Explain how to compare before and after, how I can accept the result and what exists only in a preview. Propose only: do not replace the real interface, edit business code or push.
 ```
 
-**How to judge the reply：** Distinguish visual edits from changes to behavior. A good-looking preview still needs a real use trial.
+**How to judge the reply:** Distinguish visual edits from changes to behavior. A good-looking preview still needs a real use trial.
 
-**Next：** [3.2 Show me an interface preview before I decide](#prototype) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="iterate-implement"></a>
 
@@ -619,27 +618,28 @@ Explain how to compare before and after, how I can accept the result and what ex
 
 **Develop and open a PR**
 
-**When to use it：** Feedback, source investigation or reviews are complete, you chose the scope and authorized delivery through a PR. The full instruction is here; no assembly from other chapters is needed.
+**When to use it:** Feedback, source investigation or reviews are complete, you chose the scope and authorized delivery through a PR. The full instruction is here; no assembly from other chapters is needed.
 
-**What to fill in：** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
+**What to fill in:** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
 
-**For example：** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
+**For example:** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
 
-Concepts used in this prompt：[Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Diff](#term-diff) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit Hash](#term-hash)
 
 ```text
 Project: [repository URL or local project location].
 I have approved: [the changes I agree to implement; optionally attach a spec, minutes or Issue URL].
 Check the source, specification, current revision and unsaved work first. Implement only the approved changes, preserving other behavior and data. Choose an appropriate starting point and independent development branch. Update the corresponding open PR if one exists; do not automatically reopen a closed request.
 Implement and actually test the result, including existing behavior. For a bug, reproduce the target failure, fix it and add a regression test. For features or UI changes, verify the intended result instead of inventing a failure. Update necessary instructions and approved specification changes.
-After checks pass, commit, push and create or update the PR. Check the diff for unrelated or private content. If pushing would trigger unauthorized deployment or billing, stop at that step and explain.
+After checks pass, commit, push and create or update the PR. A commit records local changes, a push sends commits to the remote, and a PR proposes changes for discussion and review; none of these means merging or releasing. For an existing Draft PR, check outstanding work and mark it ready for review only after implementation and validation are complete.
+Before pushing, check the diff for unrelated or private content and inspect GitHub Actions and other workflows for deployment or charges. Stop before the triggering action if that effect is not authorized.
 Report changes, observed tests, unverified and unresolved items, the commit ID, the PR URL and two or three steps I can follow to accept the result. Explain material scope conflicts or risks to real data first.
 Stop at the PR. Do not merge, release or deploy.
 ```
 
-**How to judge the reply：** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
+**How to judge the reply:** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
 
 <a id="pr-update"></a>
 
@@ -647,13 +647,13 @@ Stop at the PR. Do not merge, release or deploy.
 
 **Update the same PR**
 
-**When to use it：** An open PR needs further changes after review or hands-on use.
+**When to use it:** An open PR needs further changes after review or hands-on use.
 
-**What to fill in：** Give the original PR and the feedback you approved. Ensure an agent can access the full text behind any referenced note numbers.
+**What to fill in:** Give the original PR and the feedback you approved. Ensure an agent can access the full text behind any referenced note numbers.
 
-**For example：** Correct the date display after sorting in the same plant-log PR, preserving other changes.
+**For example:** Correct the date display after sorting in the same plant-log PR, preserving other changes.
 
-Concepts used in this prompt：[Branch](#term-branch) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Commit Hash](#term-hash)
 
 ```text
 In [open PR URL], address only my approved [review/trial feedback list].
@@ -664,9 +664,9 @@ Return the original URL, new commit ID, item-by-item results, tests, unverified 
 Do not post comments, approve, merge, release or deploy for me.
 ```
 
-**How to judge the reply：** The URL can remain the same while the revision changes. Recheck affected behavior; approval of an older revision does not cover new edits.
+**How to judge the reply:** The URL can remain the same while the revision changes. Recheck affected behavior; approval of an older revision does not cover new edits.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
 
 <a id="issue"></a>
 
@@ -674,26 +674,26 @@ Do not post comments, approve, merge, release or deploy for me.
 
 **Record a suggestion**
 
-**When to use it：** You want tracking or review without starting development. A project without GitHub can use a draft.
+**When to use it:** You want tracking or review without starting development. A project without GitHub can use a draft.
 
-**What to fill in：** Give the repository or path, short topic and details. Bugs need expected and actual behavior; features/UI need a use case and desired improvement.
+**What to fill in:** Give the repository or path, short topic and details. Bugs need expected and actual behavior; features/UI need a use case and desired improvement.
 
-**For example：** Record a request to sort the plant list by last watering date without changing code yet.
+**For example:** Record a request to sort the plant list by last watering date without changing code yet.
 
-Concepts used in this prompt：[Issue](#term-issue) · [Secret / API Key](#term-secret)
+Concepts used in this prompt: [Issue](#term-issue) · [Comment](#term-comment) · [Secret / API Key](#term-secret)
 
 ```text
 Project: [GitHub repository or local path; say if no repository exists].
 I approve recording this. Short topic: [title].
 Details: [bug actions/expected/actual result, or feature/UI use case, current gap and desired result].
-For an existing target repository, search related Issues, including closed records. Comment on the same topic only with genuinely new information. With no new information return the original URL; create an Issue only if no topic matches. Use appropriate existing labels.
+For an existing target repository, search related Issues, including closed records. Add a Comment on the same topic only with genuinely new information. With no new information return the original URL; create an Issue only if no topic matches. Use appropriate existing labels. An Issue tracks a topic; a Comment adds information to that record, so each opinion does not need a new Issue.
 Without a repository or write access, return a usable draft in the conversation; do not create a repository just to record it. Remove private details and credentials and show me a draft first when sharing is uncertain.
 Report what was actually created or added, its URL or draft, and how to follow progress. Do not edit or push code or publish a release.
 ```
 
-**How to judge the reply：** Verify the recorded content. An Issue tracks work; it does not mean implemented functionality and is not a prerequisite for development.
+**How to judge the reply:** Verify the recorded content. An Issue tracks work; it does not mean implemented functionality and is not a prerequisite for development.
 
-**Next：** [7.2 Something is broken. Find the cause before fixing it](#reproduce) · [7.3 I want to add or improve a feature](#feature-request) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [7.2 Something is broken. Find the cause before fixing it](#reproduce) · [7.3 I want to add or improve a feature](#feature-request) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="recovery-plan"></a>
 
@@ -701,13 +701,13 @@ Report what was actually created or added, its URL or draft, and how to follow p
 
 **Inspect first**
 
-**When to use it：** You want a working state back without losing later code or newly saved data.
+**When to use it:** You want a working state back without losing later code or newly saved data.
 
-**What to fill in：** Describe the project, known working behavior, current problem and later work or records that must survive.
+**What to fill in:** Describe the project, known working behavior, current problem and later work or records that must survive.
 
-**For example：** The sorting change broke old records. Restore working behavior without losing plants entered today.
+**For example:** The sorting change broke old records. Restore working behavior without losing plants entered today.
 
-Concepts used in this prompt：[Rollback](#term-rollback) · [Backup](#term-backup)
+Concepts used in this prompt: [Rollback](#term-rollback) · [Backup](#term-backup)
 
 ```text
 Project: [repository or local path].
@@ -717,9 +717,9 @@ Check available backups. Recommend the lowest-risk recovery, what it preserves o
 Return a concrete plan for my approval only. Do not reset, delete, rewrite history, restore real data, push or deploy.
 ```
 
-**How to judge the reply：** Understand the effect on existing records before approving recovery. A force reset is not a universal repair.
+**How to judge the reply:** Understand the effect on existing records before approving recovery. A force reset is not a universal repair.
 
-**Next：** [R.7 I approved the recovery plan. Carry it out and verify](#restore) · [7.2 Something is broken. Find the cause before fixing it](#reproduce)
+**Next:** [R.7 I approved the recovery plan. Carry it out and verify](#execute-recovery) · [7.2 Something is broken. Find the cause before fixing it](#reproduce)
 
 <a id="reference"></a>
 
@@ -733,24 +733,24 @@ Saving, handoffs, experiments and recovery, when you need them.
 
 **Save within scope**
 
-**When to use it：** You are stopping and need a clear saved checkpoint without unnecessary reports.
+**When to use it:** You are stopping and need a clear saved checkpoint without unnecessary reports.
 
-**What to fill in：** Give the project and explicitly choose local-only storage or an already authorized sync of the current development branch.
+**What to fill in:** Give the project and explicitly choose local-only storage or an already authorized sync of the current development branch.
 
-**For example：** Save today’s plant-log work locally and tell me where to resume next time.
+**For example:** Save today’s plant-log work locally and tell me where to resume next time.
 
-Concepts used in this prompt：[Commit](#term-commit) · [Push](#term-push)
+Concepts used in this prompt: [Commit](#term-commit) · [Push](#term-push)
 
 ```text
 Project: [location]. Save scope: [local only, or the current development branch is authorized for GitHub sync].
 Inspect the working tree, existing edits and history. Save only separable, verified work as a clear commit, excluding others’ changes and private content. Preserve and explain work that cannot be safely separated or verified.
-Only push the current development branch when I explicitly allowed sync, and verify the remote revision. Do not merge or release. Explain separate retention of real data, uploads and configuration; Git is not a backup of all records.
+Only push the current development branch when I explicitly allowed sync. Inspect workflows first and stop before a push that would cause unauthorized deployment or charges; verify the remote revision after pushing. Do not merge or release. Explain separate retention of real data, uploads and configuration; Git is not a backup of all records.
 Summarize in the conversation where work lives, what was saved, what was actually checked and what is needed next. Include necessary paths and revision information. Do not create duplicate reports or record credentials.
 ```
 
-**How to judge the reply：** You should be able to find the exact project and version later. A completion message does not save files.
+**How to judge the reply:** You should be able to find the exact project and version later. A completion message does not save files.
 
-**Next：** [R.2 Resume the right version on another computer or in a fresh chat](#resume-prompt) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
+**Next:** [R.2 Resume the right version on another computer or in a fresh chat](#resume-prompt) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 <a id="resume-prompt"></a>
 
@@ -758,13 +758,13 @@ Summarize in the conversation where work lives, what was saved, what was actuall
 
 **Check the handoff**
 
-**When to use it：** A new tool, machine or conversation must take over existing work.
+**When to use it:** A new tool, machine or conversation must take over existing work.
 
-**What to fill in：** Give the repository or directory, handoff information and current goal. Never paste live credentials.
+**What to fill in:** Give the repository or directory, handoff information and current goal. Never paste live credentials.
 
-**For example：** Use yesterday’s handoff to identify the plant log’s state before continuing the approved sorting task.
+**For example:** Use yesterday’s handoff to identify the plant log’s state before continuing the approved sorting task.
 
-Concepts used in this prompt：[README.md](#term-readme) · [SPEC.md](#term-spec)
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec)
 
 ```text
 Take over [repository URL or local location]. Handoff and goal: [material, last confirmed state and next task].
@@ -773,9 +773,9 @@ List missing dependency or configuration names without asking me to paste creden
 Report the version actually obtained, whether it runs and the next authorized task. Ask only necessary questions about missing context. Complete the handoff check first, without expanding features, pushing or going live.
 ```
 
-**How to judge the reply：** Align the project, version and unique data before development. Opening a repository is not a successful run.
+**How to judge the reply:** Align the project, version and unique data before development. Opening a repository is not a successful run.
 
-**Next：** [R.3 Run an existing project from its instructions first](#setup) · [4.2 Make a local version I can actually try](#build) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [R.3 Run an existing project from its instructions first](#setup) · [4.2 Make a local version I can actually try](#build) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="setup"></a>
 
@@ -783,13 +783,13 @@ Report the version actually obtained, whether it runs and the next authorized ta
 
 **Prepare to run**
 
-**When to use it：** You have source but do not know what to install or open.
+**When to use it:** You have source but do not know what to install or open.
 
-**What to fill in：** Give the project and device/system. Let the agent inspect unknown tool versions.
+**What to fill in:** Give the project and device/system. Let the agent inspect unknown tool versions.
 
-**For example：** Open the trusted plant-log source on Windows with test data, without changing features first.
+**For example:** Open the trusted plant-log source on Windows with test data, without changing features first.
 
-Concepts used in this prompt：[Dependency](#term-dependency)
+Concepts used in this prompt: [Dependency](#term-dependency)
 
 ```text
 Project: [repository or directory]. Device/system: [actual environment].
@@ -799,9 +799,9 @@ Actually start with test data and tell me how to open, use and close it. On fail
 Prepare and report only: no push, release or deployment.
 ```
 
-**How to judge the reply：** Expect usable startup steps and an observed result, not just a list of software names.
+**How to judge the reply:** Expect usable startup steps and an observed result, not just a list of software names.
 
-**Next：** [4.2 Make a local version I can actually try](#build) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.2 Something is broken. Find the cause before fixing it](#reproduce)
+**Next:** [4.2 Make a local version I can actually try](#build) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.2 Something is broken. Find the cause before fixing it](#reproduce)
 
 <a id="first-push"></a>
 
@@ -809,25 +809,25 @@ Prepare and report only: no push, release or deployment.
 
 **First GitHub save**
 
-**When to use it：** You explicitly want a working local project stored on GitHub without creating a release.
+**When to use it:** You explicitly want a working local project stored on GitHub without creating a release.
 
-**What to fill in：** Give the local path, target owner/repository and approved public/private visibility. Ask for a recommendation first when unsure.
+**What to fill in:** Give the local path, target owner/repository and approved public/private visibility. Ask for a recommendation first when unsure.
 
-**For example：** Save the local plant tool and its history to my chosen private repository, without publishing a download.
+**For example:** Save the local plant tool and its history to my chosen private repository, without publishing a download.
 
-Concepts used in this prompt：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Push](#term-push)
+Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Default Branch / main](#term-default-branch) · [Push](#term-push)
 
 ```text
 I authorize saving [local project path] to GitHub at [owner/target repository] with [approved private/public] visibility.
 Check the account, author identity, project boundary and existing Git history/remotes. Do not create nested repositories or overwrite an existing project.
 Inspect outgoing files and history for credentials, private data, unrelated content and automatic deployment. .gitignore is not a substitute for inspection. Use real account settings for author email, optionally the supplied GitHub noreply address.
-When verified, create or reuse the target repository, preserve valid history and push normally. Verify the remote commit and visibility. Explain uncertainty about identity, visibility or effects on an existing repository first.
+When verified, create or reuse the target repository and identify its default branch. Do not assume it is named main or that its code is stable. Preserve valid history and push normally. Verify the remote commit and visibility. Explain uncertainty about identity, visibility or effects on an existing repository first.
 Return repository and commit URLs, actual visibility and unique local material to retain. Do not edit features, create a Release, enable Pages or deploy.
 ```
 
-**How to judge the reply：** Check the owner, visibility and verified upload. Source storage, a published download and a live site are different tasks.
+**How to judge the reply:** Check the owner, visibility and verified upload. Source storage, a published download and a live site are different tasks.
 
-**Next：** [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
+**Next:** [4.3 Implement the agreed plan, test it and deliver a PR](#implement-pr) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 <a id="spike"></a>
 
@@ -835,13 +835,13 @@ Return repository and commit URLs, actual visibility and unique local material t
 
 **Separate experiment**
 
-**When to use it：** Research leaves a concrete uncertainty that could change the choice of solution. Skip otherwise.
+**When to use it:** Research leaves a concrete uncertainty that could change the choice of solution. Skip otherwise.
 
-**What to fill in：** State the question, success condition and permitted network or cost scope.
+**What to fill in:** State the question, success condition and permitted network or cost scope.
 
-**For example：** Check whether a weather API supplies a needed field using public samples or approved free access, not a paid account.
+**For example:** Check whether a weather API supplies a needed field using public samples or approved free access, not a paid account.
 
-Concepts used in this prompt：[PoC](#term-poc) · [API](#term-api)
+Concepts used in this prompt: [PoC](#term-poc) · [API](#term-api)
 
 ```text
 Verify [specific uncertainty affecting the decision]. Success means [evidence required].
@@ -851,23 +851,23 @@ Actually perform safe authorized checks and separate evidence, inference and unv
 Do not treat experimental code as a finished feature, edit the main project, push or deploy. Clean confirmed disposable artifacts and identify anything retained.
 ```
 
-**How to judge the reply：** The result should answer the specific uncertainty, not grow into a second project or a vague claim of feasibility.
+**How to judge the reply:** The result should answer the specific uncertainty, not grow into a second project or a vague claim of feasibility.
 
-**Next：** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [3.1 Turn the agreed requirements into a project foundation](#spec-prompt)
+**Next:** [2.1 Search GitHub and user communities; compare options and blind spots](#github-research) · [3.1 Turn the agreed requirements into a project foundation](#write-foundation)
 
-<a id="branch-new"></a>
+<a id="experiment-local"></a>
 
 ### R.6 Keep the working version and try a separate direction
 
 **Local development**
 
-**When to use it：** You genuinely need to preserve a working version while trying a risky or different direction. Ordinary edits do not require this route.
+**When to use it:** You genuinely need to preserve a working version while trying a risky or different direction. Ordinary edits do not require this route.
 
-**What to fill in：** Give the project, stable behavior to preserve, experimental goal and whether both versions must run at once.
+**What to fill in:** Give the project, stable behavior to preserve, experimental goal and whether both versions must run at once.
 
-**For example：** Keep the existing plant log while trying a calendar layout without accessing my real records.
+**For example:** Keep the existing plant log while trying a calendar layout without accessing my real records.
 
-Concepts used in this prompt：[Branch](#term-branch) · [Pre-release](#term-prerelease)
+Concepts used in this prompt: [Branch](#term-branch) · [Pre-release](#term-prerelease)
 
 ```text
 Project: [repository or local path]. Preserve [stable version/current behavior]. Experiment: [direction to try].
@@ -877,23 +877,23 @@ Report its entry point, saved location, observations and limitations, including 
 If others later need to try it, assess a pre-release under a separate release authorization.
 ```
 
-**How to judge the reply：** Check the real read/write destinations, not just different window titles or branch names.
+**How to judge the reply:** Check the real read/write destinations, not just different window titles or branch names.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.3 Combine the reviews and help me choose this task’s scope](#gather)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.3 Combine the reviews and help me choose this task’s scope](#gather)
 
-<a id="restore"></a>
+<a id="execute-recovery"></a>
 
 ### R.7 I approved the recovery plan. Carry it out and verify
 
 **Recover as approved**
 
-**When to use it：** The recovery impact is understood and you explicitly approve a concrete plan.
+**When to use it:** The recovery impact is understood and you explicitly approve a concrete plan.
 
-**What to fill in：** Give the project, approved plan and later work or records to preserve. Return to assessment if uncertain.
+**What to fill in:** Give the project, approved plan and later work or records to preserve. Return to assessment if uncertain.
 
-**For example：** Undo the sorting change using the agreed plan while retaining today’s records, then test saving and reopening.
+**For example:** Undo the sorting change using the agreed plan while retaining today’s records, then test saving and reopening.
 
-Concepts used in this prompt：[Backup](#term-backup) · [Rollback](#term-rollback)
+Concepts used in this prompt: [Backup](#term-backup) · [Rollback](#term-rollback)
 
 ```text
 Project: [repository or local path]. I approve the verified [specific recovery plan and material].
@@ -903,9 +903,9 @@ Stop affected operations and explain if state changed or material could be lost 
 This authorizes the approved local recovery only. Do not push, restore production, release or deploy unless included in the confirmed plan.
 ```
 
-**How to judge the reply：** Confirm restored behavior and retained records. A successful command alone does not verify the data.
+**How to judge the reply:** Confirm restored behavior and retained records. A successful command alone does not verify the data.
 
-**Next：** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [R.1 Save today’s work and explain how to resume](#save)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="clean"></a>
 
@@ -913,13 +913,13 @@ This authorizes the approved local recovery only. Do not push, restore productio
 
 **Inspect first**
 
-**When to use it：** A directory has grown and you cannot distinguish source, build cache, configuration and real records.
+**When to use it:** A directory has grown and you cannot distinguish source, build cache, configuration and real records.
 
-**What to fill in：** Give an exact directory and items to retain so ownership and dependencies can be checked.
+**What to fill in:** Give an exact directory and items to retain so ownership and dependencies can be checked.
 
-**For example：** Separate recreated output and downloads from plant records that exist only on this computer.
+**For example:** Separate recreated output and downloads from plant records that exist only on this computer.
 
-Concepts used in this prompt：[Artifact](#term-artifact)
+Concepts used in this prompt: [Artifact](#term-artifact)
 
 ```text
 Inspect [absolute directory path]. Preserve [specified items].
@@ -928,15 +928,15 @@ For repository copies also check unpushed commits, unique branches/tags, unsaved
 In the conversation, identify disposable, uncertain and essential material with reasons and recoverable sources, without exposing credentials. Assess only: do not move, delete or create extra cleanup report files.
 ```
 
-**How to judge the reply：** Identify unique data and current users before choosing deletion scope. A large file may be irreplaceable.
+**How to judge the reply:** Identify unique data and current users before choosing deletion scope. A large file may be irreplaceable.
 
-**Next：** [R.1 Save today’s work and explain how to resume](#save)
+**Next:** [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="glossary"></a>
 
 ## Glossary
 
-These are concepts actually used in the instructions that help you decide or verify. Underlined words and top tags lead to the same entry. Hover or focus for a short explanation.
+These entries explain concepts used in the prompts. Follow the concept links above each prompt or search the glossary. The explanations should match the actual instructions.
 
 <a id="term-agent"></a>
 
@@ -1052,6 +1052,12 @@ A tool for recording, comparing and recovering project changes. It does not auto
 
 A separate line of changes that can be reviewed before joining the main line. A branch alone does not isolate a shared database.
 
+<a id="term-default-branch"></a>
+
+### Default Branch / main
+
+The branch shown by default for a repository and commonly used as a PR target. It is often named main, but names vary. Stability depends on project policy and validation, not the name.
+
 <a id="term-commit"></a>
 
 ### Commit
@@ -1076,6 +1082,12 @@ Sending local commits to a remote repository. It can trigger checks or site upda
 
 A reviewable request to bring changes into a target branch. Opening a PR does not merge it or deliver a released version to users.
 
+<a id="term-draft"></a>
+
+### Draft PR
+
+A PR marked as not yet ready for review or merging. It can share progress, but is not a completed delivery. Mark it ready after implementation and validation.
+
 <a id="term-diff"></a>
 
 ### Diff
@@ -1086,13 +1098,19 @@ The additions, removals and edits between versions. It helps reviewers check whe
 
 ### Code Review
 
-Examining a proposal or implementation for omissions, scope problems and risks. A plan review and an implementation review examine different evidence.
+Examining actual code changes against requirements for omissions, scope problems, errors and data risks. A plan review examines goals and approach; code review examines implementation and evidence. Comments or agreement do not replace user acceptance.
 
 <a id="term-checks"></a>
 
-### Checks / Actions
+### Checks
 
-GitHub checks and workflows associated with a revision. Distinguish passing, failing, skipped, pending and absent checks; green checks do not replace acceptance.
+Results associated with a commit, such as builds, tests or scanning. They may come from GitHub Actions or other integrations. Distinguish passing, failing, skipped, pending and absent checks; green checks do not replace acceptance.
+
+<a id="term-actions"></a>
+
+### GitHub Actions
+
+A platform that runs workflows on events such as pushes or PRs. Workflows can test, build or deploy. Actions runs workflows; Checks display check results. Inspect possible effects before pushing.
 
 <a id="term-merge"></a>
 
@@ -1105,6 +1123,12 @@ Bringing reviewed changes into the target branch. Confirm that the accepted revi
 ### Issue
 
 A record for a bug, request or improvement. It supports coordination but is not a prerequisite for every change.
+
+<a id="term-comment"></a>
+
+### Comment
+
+A message adding evidence, suggestions, progress or validation to an existing Issue or PR. New information on the same topic can be a comment rather than a duplicate Issue. A normal comment is not a formal PR approval or a merge.
 
 <a id="term-regression"></a>
 
@@ -1134,7 +1158,7 @@ Turning source into deliverable application or site files. Some static HTML can 
 
 ### Artifact
 
-Files produced for delivery, such as an installer or site directory. Test what users receive, not just the development folder.
+Files produced by building or packaging, such as an installer or site directory. Test the files users receive. Not every temporary artifact is deliverable or disposable; verify whether it contains unique data.
 
 <a id="term-version"></a>
 
@@ -1232,6 +1256,42 @@ Checking credentials, file permissions and data protection. A beginner can state
 
 A small experiment for a material uncertainty, such as whether an API provides the required data. It is not a ritual for every project.
 
+## Old bookmark notes
+
+You opened an old bookmark. The task has been rewritten. Read the differences below before choosing a current task; the old action scope does not carry over.
+
+<a id="spec-prompt"></a>
+
+### #spec-prompt
+
+The old entry drafted a spec in chat without editing files. Current task 3.1 writes foundation documents. Explicitly ask for a chat-only draft if that is what you need.
+
+[3.1 Turn the agreed requirements into a project foundation](#write-foundation)
+
+<a id="local-finish"></a>
+
+### #local-finish
+
+The old entry checked the next opening point and its instructions. Current task 6.2 may also build and write delivery files. Confirm that these actions are wanted.
+
+[6.2 Prepare a local result I can reliably reopen later](#deliver-local)
+
+<a id="branch-new"></a>
+
+### #branch-new
+
+The old entry prepared an experiment branch without implementing a feature. Current task R.6 also implements and tests the experiment in isolation. Do not send it if you only want branch preparation.
+
+[R.6 Keep the working version and try a separate direction](#experiment-local)
+
+<a id="restore"></a>
+
+### #restore
+
+The old entry rehearsed recovery in a new directory while preserving the original. Current task R.7 executes an approved recovery plan and may change the local project or data. Use task 7.8 to assess recovery first if no specific plan is approved.
+
+[R.7 I approved the recovery plan. Carry it out and verify](#execute-recovery)
+
 ## Official references when needed
 
 - [GitHub README](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
@@ -1239,5 +1299,8 @@ A small experiment for a material uncertainty, such as whether an API provides t
 - [GitHub · Commit email / noreply](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 - [GitHub · Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 - [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- [GitHub · Checks](https://docs.github.com/en/pull-requests/reference/status-checks)
+- [GitHub · Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
+- [GitHub · Closing an Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/administering-issues/closing-an-issue)
 
 Project name, trademarks and Agentic Player One License 1.2 are retained. [LICENSE](../LICENSE) · [TRADEMARK](../TRADEMARK.md)

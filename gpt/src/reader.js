@@ -8,6 +8,7 @@
   let trigger = null;
   let input = 'keyboard';
   let tipsSuppressed = false;
+  let restoringFocus = false;
   let hideTimer;
   const copyTimers = new WeakMap();
   try {
@@ -24,7 +25,19 @@
     try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: root.dataset.theme || 'light', font: Number(document.getElementById('font-size').value) })); } catch {}
   }
   document.getElementById('font-size').addEventListener('change', event => { setFont(Number(event.target.value)); savePrefs(); hideTip(); });
-  document.getElementById('theme-toggle').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; savePrefs(); });
+  function renderTheme() { document.getElementById('theme-toggle').textContent = root.dataset.theme === 'dark' ? `☀ ${data.ui.light}` : `☾ ${data.ui.dark}`; }
+  renderTheme();
+  document.getElementById('theme-toggle').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; renderTheme(); savePrefs(); });
+  function setMode(value) {
+    const mode = ['full','terms','words'].includes(value) ? value : 'full';
+    document.body.dataset.mode = mode;
+    document.querySelectorAll('button[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    hideTip();
+  }
+  document.querySelectorAll('button[data-mode]').forEach(button => button.addEventListener('click', () => {
+    setMode(button.dataset.mode);
+    document.getElementById(button.dataset.mode === 'terms' ? 'glossary' : 'start').scrollIntoView({block:'start'});
+  }));
   document.getElementById('menu-toggle').addEventListener('click', event => {
     const open = document.getElementById('sidebar').classList.toggle('open');
     event.currentTarget.setAttribute('aria-expanded', String(open));
@@ -37,9 +50,9 @@
     if (link.closest('.quick-grid')) return { id: 'start', label: data.ui.start };
     return null;
   }
-  function saveLocation() {
+  function saveLocation(focusId) {
     const active = document.activeElement;
-    history.replaceState({ ...history.state, apo: true, y: scrollY, focusId: active?.id || null }, '', location.href);
+    history.replaceState({ ...history.state, apo: true, y: scrollY, focusId: focusId || active?.id || null, mode: document.body.dataset.mode || 'full' }, '', location.href);
   }
   function updateReturn() {
     const source = history.state?.source;
@@ -55,8 +68,15 @@
   function reveal(id, saved) {
     const target = document.getElementById(id || 'start');
     const warning = document.getElementById('legacy-warning');
+    const mode = document.body.dataset.mode;
+    if ((mode === 'terms' && id !== 'glossary' && !id?.startsWith('term-')) || (mode === 'words' && (id === 'glossary' || id?.startsWith('term-')))) setMode('full');
     if (!target) {
       warning.hidden = false;
+      const legacy = data.legacy?.[id];
+      document.getElementById('legacy-detail').textContent = legacy?.description || '';
+      const destination = document.getElementById('legacy-destination');
+      destination.hidden = !legacy;
+      if (legacy) { destination.href = `#${legacy.target}`; destination.textContent = data.tasks[legacy.target]; }
       warning.scrollIntoView({ block:'start' });
       warning.focus({ preventScroll:true });
       updateReturn();
@@ -68,8 +88,12 @@
     const focus = saved?.focusId && document.getElementById(saved.focusId);
     if (Number.isFinite(saved?.y)) window.scrollTo({ top: saved.y, behavior:'instant' });
     else target.scrollIntoView({ block:'start', behavior:'instant' });
-    if (focus) focus.focus({ preventScroll:true });
-    else target.focus({ preventScroll:true });
+    restoringFocus = Boolean(saved);
+    if (restoringFocus) tipsSuppressed = true;
+    const visibleFocus = focus && focus.getClientRects().length && !focus.closest('[hidden]');
+    (visibleFocus ? focus : target).focus({ preventScroll:true });
+    if (document.activeElement !== (visibleFocus ? focus : target)) target.focus({ preventScroll:true });
+    restoringFocus = false;
     updateReturn();
   }
   history.scrollRestoration = 'manual';
@@ -81,7 +105,7 @@
     if (!id) return;
     event.preventDefault();
     const source = link.hasAttribute('data-context') || link.hasAttribute('data-term') ? sourceFor(link) : null;
-    saveLocation();
+    saveLocation(link.id === 'tooltip-full' ? link.dataset.trigger : null);
     history.pushState({ apo:true, source, y:null, focusId:null }, '', `#${encodeURIComponent(id)}`);
     hideTip();
     reveal(id);
@@ -91,6 +115,7 @@
   window.addEventListener('popstate', event => {
     hideTip();
     const saved = event.state?.apo ? event.state : { apo:true, source:null, y:null, focusId:null };
+    if (saved.mode) setMode(saved.mode);
     if (!event.state?.apo) history.replaceState(saved, '', location.href);
     reveal(decode(location.hash), saved);
   });
@@ -122,11 +147,18 @@
     full.href = `#term-${element.dataset.term}`;
     const source = sourceFor(element);
     full.dataset.source = source?.id || '';
+    full.dataset.trigger = element.id;
+    tooltip.style.maxHeight = '';
     tooltip.hidden = false;
     const rect = element.getBoundingClientRect();
+    const below = Math.max(0, innerHeight - rect.bottom - 16);
+    const above = Math.max(0, rect.top - 16);
+    const desired = tooltip.getBoundingClientRect().height;
+    const useBelow = below >= desired || below >= above;
+    tooltip.style.maxHeight = `${Math.max(0, useBelow ? below : above)}px`;
     const tip = tooltip.getBoundingClientRect();
     tooltip.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - tip.width - 8))}px`;
-    tooltip.style.top = `${Math.max(8, rect.bottom + tip.height + 12 < innerHeight ? rect.bottom + 8 : rect.top - tip.height - 8)}px`;
+    tooltip.style.top = `${useBelow ? rect.bottom + 8 : rect.top - tip.height - 8}px`;
     element.closest('.task')?.querySelectorAll('[data-term]').forEach(node => { if (node.dataset.term === element.dataset.term) node.classList.add('related'); });
   }
   document.addEventListener('pointerover', event => {
@@ -150,6 +182,7 @@
     if (event.target.closest('a[data-term]') || tooltip.contains(event.target)) hideTimer = setTimeout(hideTip, 180);
   });
   document.addEventListener('focusin', event => {
+    if (restoringFocus) { hideTip(); return; }
     tipsSuppressed = false;
     if (input === 'touch') { hideTip(); return; }
     const element = event.target.closest('a[data-term]');
@@ -158,7 +191,13 @@
   });
   document.addEventListener('keydown', event => { input = 'keyboard'; if (event.key === 'Escape') { tipsSuppressed = true; hideTip(); } });
   window.addEventListener('resize', hideTip);
-  window.addEventListener('scroll', () => { if (trigger && document.activeElement !== trigger) hideTip(); }, { passive:true });
+  window.addEventListener('scroll', () => {
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= innerHeight) hideTip();
+    else if (document.activeElement === trigger || trigger.matches(':hover')) showTip(trigger);
+    else hideTip();
+  }, { passive:true });
   document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
     const text = document.getElementById(button.dataset.copy).textContent.trim();
     let success = false;

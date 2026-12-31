@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { tasks, sections, terms, quick, ui, resources } = require('../src/content.cjs');
+const { tasks, sections, terms, quick, ui, resources, legacy } = require('../src/content.cjs');
 const root = path.resolve(__dirname, '..');
 const termMap = new Map(terms.map(term => [term.id, term]));
 const token = /\{\{([a-z-]+)\|([^{}]+)\}\}/g;
@@ -46,7 +46,7 @@ function html(locale) {
   const other = locale === 'zh' ? 'en' : 'zh';
   const activeTerms = new Set(tasks.flatMap(item => used(item[locale].prompt)));
   const glossary = terms.filter(term => activeTerms.has(term.id));
-  const data = { ui:text, terms:Object.fromEntries(glossary.map(term => [term.id, {definition:term[`${locale}Definition`]}])), tasks:Object.fromEntries(tasks.map(item => [item.id, label(item,locale)])) };
+  const data = { ui:text, terms:Object.fromEntries(glossary.map(term => [term.id, {definition:term[`${locale}Definition`]}])), tasks:Object.fromEntries(tasks.map(item => [item.id, label(item,locale)])), legacy:Object.fromEntries(Object.entries(legacy).map(([id,item])=>[id,{ target:item.target, description:item[locale] }])) };
   const body = sections.map(section => `<section class="step" id="${section.id}" tabindex="-1">
 <div class="section-heading"><span class="chapter-number">${section.number}</span><h2>${escape(section[locale])}</h2></div><p class="section-description">${escape(section[`${locale}Description`])}</p>
 ${tasks.filter(item => item.section === section.id).map(item => {
@@ -55,24 +55,24 @@ ${tasks.filter(item => item.section === section.id).map(item => {
 <p class="guide when"><strong>${text.when}</strong>${escape(content.when)}</p>
 <p class="guide fill"><strong>${text.fill}</strong>${escape(content.fill)}</p>
 <p class="guide example"><strong>${text.example}</strong>${escape(content.example)}</p>
-<div class="task-tools"><div class="term-tags" aria-label="${text.terms}">${used(content.prompt).map(id => `<a class="term-tag" id="tag-${item.id}-${id}" data-term="${id}" href="#term-${id}">${escape(termMap.get(id).en)}</a>`).join('')}</div><button class="copy" data-copy="prompt-${item.id}" id="copy-${item.id}">${text.copy}</button></div>
+${used(content.prompt).length ? `<div class="task-tools"><div class="term-tags" aria-label="${text.terms}">${used(content.prompt).map(id => `<a class="term-tag" id="tag-${item.id}-${id}" data-term="${id}" href="#term-${id}"><b lang="en">${escape(termMap.get(id).en)}</b>${locale === 'zh' && termMap.get(id).zh !== termMap.get(id).en ? ` <span>${escape(termMap.get(id).zh)}</span>` : ''}</a>`).join('')}</div></div>` : ''}
 <blockquote class="prompt-text" id="prompt-${item.id}" tabindex="0">${formatPrompt(item,locale)}</blockquote>
 <p class="guide look"><strong>${text.look}</strong>${escape(content.look)}</p>
 <nav class="next" aria-label="${text.next}"><strong>${text.next}</strong>${item.next.map(id => { const next = tasks.find(t => t.id === id); return `<a data-context id="next-${item.id}-${id}" href="#${id}">${escape(label(next,locale))}</a>`; }).join('')}</nav>
-</div></details></article>`;
+</div></details><button class="copy" data-copy="prompt-${item.id}" id="copy-${item.id}">${text.copy}</button></article>`;
 }).join('\n')}
 </section>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${text.lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(text.subtitle)}"><title>${escape(text.title)} · GPT</title><style>${fs.readFileSync(path.join(root,'src/page.css'),'utf8')}</style></head>
 <body><a class="skip" href="#start">${text.start}</a>
-<header class="topbar"><a class="brand" href="#start">Agentic Player One <span class="muted">/ GPT</span></a><div class="controls"><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">${text.menu}</button><label>${text.font}<select id="font-size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label><button id="theme-toggle" aria-label="${text.theme}">◐</button><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language}</a><a href="${file(locale,'md')}">${text.md}</a></div></header>
-<div class="layout"><nav class="sidebar" id="sidebar" aria-label="${text.map}"><a href="#start">${text.start}</a><p class="small">${text.map}</p>${sections.map(section => `<a href="#${section.id}"><b>${section.number}</b>${escape(section[locale])}</a>`).join('')}<a href="#glossary">${text.glossary}</a></nav>
-<main><div class="legacy" id="legacy-warning" hidden tabindex="-1">${text.legacy} <a href="#start">${text.start}</a><button id="dismiss-legacy">${text.dismiss}</button></div>
-<section class="hero" id="start" tabindex="-1"><p class="eyebrow">${text.edition}</p><h1>${text.title}</h1><p class="lead">${text.subtitle}</p><p>${text.intro}</p><ol class="intro-list">${text.instructions.map(item => `<li>${escape(item)}</li>`).join('')}</ol><h2>${text.quick}</h2><div class="quick-grid">${quick.map(id => { const item=tasks.find(t=>t.id===id); return `<a class="quick-link" data-context id="quick-${id}" href="#${id}"><b>${item.number}</b><span>${escape(item[locale].title)}</span><span aria-hidden="true">→</span></a>`; }).join('')}</div><p class="scope-note">${text.scope}</p></section>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="#start"><svg aria-hidden="true" class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="var(--action)"/><g stroke="var(--white)" stroke-width="2" stroke-linecap="round"><path d="M12 24V13m0 10c0-8 12-3 12-11"/><circle cx="12" cy="10" r="2.5"/><circle cx="12" cy="26" r="2.5"/></g><path d="M24 4c1.4 4.6 1.7 4.9 6 6-4.3 1.25-4.6 1.5-6 6-1.3-4.55-1.65-4.8-6-6 4.4-1.1 4.7-1.4 6-6Z" fill="var(--spark)"/></svg><span>Agentic Player One™</span></a><div class="controls"><div class="modes" role="group" aria-label="${text.map}">${['full','terms','words'].map((mode,index)=>`<button data-mode="${mode}" aria-pressed="${index===0}">${text.modes[index]}</button>`).join('')}</div><button id="theme-toggle" aria-label="${text.theme}">☾ ${text.dark}</button><label>${text.font}<select id="font-size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">${text.menu}</button></div></div></header>
+<div class="layout"><nav class="sidebar" id="sidebar" aria-label="${text.map}"><a href="#start">${text.start}</a><p class="small">${text.map}</p>${sections.map(section => `<a href="#${section.id}"><b>${section.number}</b>${escape(section[locale])}</a>`).join('')}<a href="#glossary">${text.glossary}</a><div class="sidebar-links"><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language} ↗</a><a href="${file(locale,'md')}">${text.md} ↗</a></div></nav>
+<main><div class="legacy" id="legacy-warning" hidden tabindex="-1"><p>${text.legacy}</p><p id="legacy-detail"></p><a id="legacy-destination" hidden></a> <a href="#start">${text.start}</a><button id="dismiss-legacy">${text.dismiss}</button></div>
+<section class="hero" id="start" tabindex="-1"><p class="eyebrow">${text.edition}</p><h1>${text.title}</h1><p class="lead">${text.subtitle}</p><p>${text.intro}</p><p class="intro-note">${escape(text.instructions[0])}</p><details class="reading-help"><summary>${locale === 'zh' ? '第一次使用：工具、材料和操作范围' : 'Before you start: tools, context and permitted actions'}</summary><ol class="intro-list">${text.instructions.slice(1).map(item => `<li>${escape(item)}</li>`).join('')}</ol></details><h2>${text.quick}</h2><div class="quick-grid">${quick.map(id => { const item=tasks.find(t=>t.id===id); return `<a class="quick-link" data-context id="quick-${id}" href="#${id}"><b>${item.number}</b><span>${escape(item[locale].title)}</span><span aria-hidden="true">→</span></a>`; }).join('')}</div><p class="scope-note">${text.scope}</p></section>
 ${body}
 <section class="step" id="glossary" tabindex="-1"><h2>${text.glossary}</h2><p class="section-description">${text.glossaryIntro}</p><div class="glossary-grid">${glossary.map(term => `<article class="term-entry" id="term-${term.id}" tabindex="-1"><h3>${escape(term[locale])}${locale === 'zh' ? `<span class="term-english" lang="en">${escape(term.en)}</span>` : ''}</h3><p>${escape(term[`${locale}Definition`])}</p></article>`).join('\n')}</div></section>
 <section class="resources" id="resources" tabindex="-1"><h2>${text.resources}</h2><ul>${resources.map(([title,url])=>`<li><a href="${url}">${escape(title)}</a></li>`).join('')}</ul></section>
-<footer><p>${text.license} <a href="../LICENSE">LICENSE</a> · <a href="../TRADEMARK.md">TRADEMARK</a> · <a href="../index.html">Agentic Player One</a></p></footer></main></div>
+<footer><p><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language}</a> · <a href="${file(locale,'md')}">${text.md}</a></p><p>${text.license} <a href="../LICENSE">LICENSE</a> · <a href="../TRADEMARK.md">TRADEMARK</a> · <a href="../index.html">Agentic Player One</a></p></footer></main></div>
 <aside class="tooltip" id="term-tooltip" role="tooltip" hidden><p id="tooltip-definition"></p><a id="tooltip-full" data-context href="#glossary">${text.full}</a></aside>
 <div class="source-return" id="source-return" hidden><span id="source-label"></span><button id="return-button">${text.return}</button></div><p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
 <script type="application/json" id="reader-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script>${fs.readFileSync(path.join(root,'src/reader.js'),'utf8')}</script></body></html>
@@ -83,16 +83,23 @@ function markdown(locale) {
   const other = locale === 'zh' ? 'en' : 'zh';
   const activeTerms = new Set(tasks.flatMap(item => used(item[locale].prompt)));
   const link = id => { const item=tasks.find(t=>t.id===id); return `[${label(item,locale)}](#${id})`; };
-  const lines = [`# ${text.title} · GPT`, '', `[${text.language}](${file(other,'md')}) · [HTML](${file(locale,'html')})`, '', text.subtitle, '', text.intro, '', ...text.instructions.map((item,index) => `${index+1}. ${item}`), '', `## ${text.quick}`, '', ...quick.map(id => `- ${link(id)}`), '', text.scope, '', `## ${text.map}`, '', ...sections.map(section=>`- [${section.number} ${section[locale]}](#${section.id})`), `- [${text.glossary}](#glossary)`, ''];
+  const instructions = [...text.markdownInstructions, ...text.instructions.slice(1)];
+  const colon = locale === 'zh' ? '：' : ': ';
+  const lines = [`# ${text.title} · GPT`, '', `[${text.language}](${file(other,'md')}) · [HTML](${file(locale,'html')})`, '', text.subtitle, '', text.intro, '', ...instructions.map((item,index) => `${index+1}. ${item}`), '', `## ${text.quick}`, '', ...quick.map(id => `- ${link(id)}`), '', text.scope, '', `## ${text.map}`, '', ...sections.map(section=>`- [${section.number} ${section[locale]}](#${section.id})`), `- [${text.glossary}](#glossary)`, ''];
   for (const section of sections) {
     lines.push(`<a id="${section.id}"></a>`, '', `## ${section.number} ${section[locale]}`, '', section[`${locale}Description`], '');
     for (const item of tasks.filter(t=>t.section===section.id)) {
       const content = item[locale];
-      lines.push(`<a id="${item.id}"></a>`, '', `### ${label(item,locale)}`, '', `**${text.actions[item.action]}**`, '', `**${text.when}：** ${content.when}`, '', `**${text.fill}：** ${content.fill}`, '', `**${text.example}：** ${content.example}`, '', `${text.terms}：${used(content.prompt).map(id=>`[${termMap.get(id).en}](#term-${id})`).join(' · ')}`, '', '```text', plain(content.prompt), '```', '', `**${text.look}：** ${content.look}`, '', `**${text.next}：** ${item.next.map(link).join(' · ')}`, '');
+      const field = (name,value) => `**${name}${colon.trimEnd()}** ${value}`;
+      lines.push(`<a id="${item.id}"></a>`, '', `### ${label(item,locale)}`, '', `**${text.actions[item.action]}**`, '', field(text.when,content.when), '', field(text.fill,content.fill), '', field(text.example,content.example), '');
+      if (used(content.prompt).length) lines.push(`${text.terms}${colon}${used(content.prompt).map(id=>`[${termMap.get(id).en}](#term-${id})`).join(' · ')}`, '');
+      lines.push('```text', plain(content.prompt), '```', '', field(text.look,content.look), '', field(text.next,item.next.map(link).join(' · ')), '');
     }
   }
-  lines.push('<a id="glossary"></a>', '', `## ${text.glossary}`, '', text.glossaryIntro, '');
+  lines.push('<a id="glossary"></a>', '', `## ${text.glossary}`, '', text.markdownGlossary, '');
   for (const term of terms.filter(t=>activeTerms.has(t.id))) lines.push(`<a id="term-${term.id}"></a>`, '', `### ${term[locale]}${locale==='zh'?` / ${term.en}`:''}`, '', term[`${locale}Definition`], '');
+  lines.push(`## ${text.oldLinks}`, '', text.legacy, '');
+  for (const [id,item] of Object.entries(legacy)) lines.push(`<a id="${id}"></a>`, '', `### #${id}`, '', item[locale], '', link(item.target), '');
   lines.push(`## ${text.resources}`, '', ...resources.map(([title,url])=>`- [${title}](${url})`), '', `${text.license} [LICENSE](../LICENSE) · [TRADEMARK](../TRADEMARK.md)`, '');
   return lines.join('\n');
 }
