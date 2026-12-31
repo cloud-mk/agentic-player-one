@@ -1,16 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="说清你要什么，让 Agent 动手，你来判断和验收。"><title>跟着提示词学开发 · GPT</title><style>:root{
- color-scheme:light;--bg:#f6f7f8;--paper:#fff;--ink:#202d3b;--soft-ink:#394b5d;--muted:#566677;
- --line:#ced7df;--fine:#e1e6ea;--accent:#096b66;--soft:#e3f4ef;--action:#2557a0;--white:#fff;
- --term:#74409a;--term-bg:#f7f2fb;--term-line:#e3d5ef;--term-lit:#ead9fa;--mark:#fff2d8;--fill:#8b4709;
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="说清你要什么，让 Agent 动手，你来判断和验收。"><title>跟着提示词学开发 · GPT</title><script>(() => {
+  const root = document.documentElement;
+  let prefs = {};
+  try { prefs = JSON.parse(localStorage.getItem('apo-gpt-reader') || '{}') || {}; } catch {}
+  root.dataset.theme = ['light','dark'].includes(prefs.theme) ? prefs.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if ([80,90,100,110,125,150,200].includes(prefs.font)) {
+    root.style.setProperty('--reader-size', `${prefs.font}%`);
+    root.dataset.large = String(prefs.font >= 150);
+  }
+})();
+</script><style>:root{
+ color-scheme:light;--bg:#f6f3ed;--paper:#fffefa;--ink:#302b28;--soft-ink:#514a43;--muted:#6c6258;
+ --line:#d8cec1;--fine:#e8e0d5;--accent:#94432f;--soft:#f4e6dc;--action:#96422d;--white:#fffaf5;
+ --term:#71518c;--term-bg:#f2edf6;--term-line:#dacee5;--term-lit:#e7d9f0;--mark:#f6e8cb;--fill:#775020;
+ --when-bg:#edf2f4;--when-ink:#3c5869;--fill-bg:#fbf0dc;--look-bg:#eaf2eb;--look-ink:#315c43;--next-bg:#efedf4;
+ --prompt-bg:#fffaf0;--prompt-line:#b68361;
  --spark:#ffe294;--shadow:0 2px 5px #12203606;--reader-size:100%;
  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,"Noto Sans CJK SC",sans-serif;
  --serif:Georgia,"Times New Roman","Songti SC",STSong,serif;
 }
 :root[data-theme=dark]{
- color-scheme:dark;--bg:#131a23;--paper:#1c2531;--ink:#f0f3f8;--soft-ink:#d2dae5;--muted:#acbacb;
- --line:#3d4b5e;--fine:#334053;--accent:#79ddc7;--soft:#183a38;--action:#a5c7ff;--white:#102342;
- --term:#d8b6ff;--term-bg:#302740;--term-line:#504062;--term-lit:#593879;--mark:#49341c;--fill:#ffcd87;--shadow:none;
+ color-scheme:dark;--bg:#191815;--paper:#25231f;--ink:#f1e9df;--soft-ink:#d8cfc2;--muted:#bbb0a2;
+ --line:#51483d;--fine:#3d372f;--accent:#f0aa89;--soft:#433026;--action:#edaa87;--white:#302016;
+ --term:#d7b9eb;--term-bg:#342c3d;--term-line:#594764;--term-lit:#4e3a60;--mark:#48391f;--fill:#e5c287;--shadow:none;
+ --when-bg:#25333a;--when-ink:#bad2df;--fill-bg:#39301f;--look-bg:#26392c;--look-ink:#bdd9c4;--next-bg:#302d3c;
+ --prompt-bg:#2f281f;--prompt-line:#c1926c;
 }
 *{box-sizing:border-box}
 html{font-size:var(--reader-size);scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -58,7 +72,7 @@ h2{font-size:1.62rem;line-height:1.4;letter-spacing:-.02em}h3{font-size:1rem;lin
 .section-description{font-size:1rem;line-height:1.8;color:var(--soft-ink);margin:15px 0 18px}
 .task{position:relative;margin:13px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);scroll-margin-top:0}
 .task:target{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
-.task summary{display:grid;grid-template-columns:14px minmax(0,1fr);gap:3px 9px;padding:12px 105px 12px 18px;list-style:none;border-radius:11px;min-height:54px}
+.task summary{display:grid;grid-template-columns:14px minmax(0,1fr);gap:3px 9px;padding:12px 7rem 12px 18px;list-style:none;border-radius:11px;min-height:54px}
 .task summary::-webkit-details-marker{display:none}.task summary::before{content:'›';color:var(--accent);font-size:1.25rem;line-height:1.3;grid-row:1}
 .task details[open] summary::before{transform:rotate(90deg)}.task summary:hover,.task details[open] summary{background:color-mix(in srgb,var(--paper),var(--bg) 65%)}
 .task-title{grid-column:2;font-size:.98rem;line-height:1.6;font-weight:650}.task-number{font:600 .82rem/1.3 ui-monospace,Consolas,monospace;color:var(--accent);margin-right:8px}
@@ -66,16 +80,18 @@ h2{font-size:1.62rem;line-height:1.4;letter-spacing:-.02em}h3{font-size:1rem;lin
 .copy{position:absolute;top:8px;right:9px;min-height:36px;color:var(--white);background:var(--action);border-color:var(--action);font-size:.82rem;font-weight:650;padding:.4em .65em;max-width:calc(100% - 30px)}
 .copy:hover{background:var(--action);filter:brightness(.94)}
 .task-body{border-top:1px solid var(--fine);padding:15px 19px 17px}
-.guide{font-size:.93rem;line-height:1.7;color:var(--soft-ink);margin-bottom:12px}.guide strong{color:var(--soft-ink);margin-right:.7em;font-size:.88rem}.fill strong{color:var(--fill)}
-.example{border-left:3px solid var(--line);padding-left:12px;margin:13px 0 15px}.look{border-left:3px solid color-mix(in srgb,var(--accent) 40%,var(--paper));padding-left:12px;margin-top:15px}
+.guide{font-size:.93rem;line-height:1.75;color:var(--soft-ink);margin-bottom:12px;padding:10px 13px;border-radius:6px}.guide strong{display:block;color:var(--soft-ink);margin-bottom:3px;font-size:.82rem;letter-spacing:.02em}
+.when{background:var(--when-bg);border-left:3px solid var(--when-ink)}.when strong{color:var(--when-ink)}
+.fill,.example{background:var(--fill-bg);border-left:3px solid var(--fill)}.fill strong,.example strong{color:var(--fill)}
+.example{margin:12px 0 18px}.look{background:var(--look-bg);border-left:3px solid var(--look-ink);margin:18px 0 15px}.look strong{color:var(--look-ink)}
 .task-tools{padding:12px 0 13px;border-top:1px solid var(--fine);border-bottom:1px solid var(--fine);margin:14px 0 15px}
 .term-tags{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 6px}
 .term-tag{display:inline-flex;gap:.4em;align-items:baseline;color:var(--term);background:var(--term-bg);border:1px solid var(--term-line);border-radius:6px;font-size:.8125rem;line-height:1.4;font-weight:500;padding:.26em .55em;min-width:0;text-decoration:none;max-width:100%}
-.term-tag b{font-weight:650}.term-tag span{font-weight:500}.prompt-text{white-space:pre-wrap;line-height:2;font-weight:450;user-select:text;margin:16px 0 17px;overflow-wrap:anywhere}
+.term-tag b{font-weight:650}.term-tag span{font-weight:500}.prompt-text{white-space:pre-wrap;line-height:1.95;font-weight:450;user-select:text;margin:16px 0 17px;padding:19px 21px;background:var(--prompt-bg);border:1px solid var(--prompt-line);border-left:4px solid var(--accent);border-radius:7px;overflow-wrap:anywhere}
 .word{color:var(--term);font-weight:600;text-decoration:underline dotted;text-decoration-thickness:1px;cursor:help}
 .word.related,.word:hover,.term-tag.related,.term-tag:hover{color:var(--term);background:var(--term-lit);border-radius:4px}
 .prompt-text mark{color:var(--fill);background:var(--mark);border-radius:3px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600}
-.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;padding-top:12px;border-top:1px solid var(--fine);font-size:.85rem;line-height:1.6}
+.next{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px;padding:12px 13px;background:var(--next-bg);border-radius:6px;font-size:.85rem;line-height:1.6}
 .next strong{color:var(--muted);font-weight:600}.next a{min-width:0;text-decoration:none}.next a:hover{text-decoration:underline}
 .glossary-grid{display:block}.term-entry{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:17px 0;border-bottom:1px solid var(--fine);scroll-margin-top:0}
 .term-entry h3{color:var(--term);font-size:.97rem}.term-entry p{color:var(--soft-ink);font-size:.94rem;line-height:1.75}
@@ -92,17 +108,21 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 :root[data-large=true] .topbar{position:static}:root[data-large=true] .layout{display:block}:root[data-large=true] .sidebar{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:5px;padding:18px 0 0}:root[data-large=true] .sidebar .small{display:none}:root[data-large=true] .sidebar a{font-size:.8rem;margin:0}:root[data-large=true] .sidebar a[href="#glossary"]{border:0;padding:8px 10px}:root[data-large=true] .term-entry{display:block}:root[data-large=true] .term-entry h3{margin-bottom:8px}
 @media(max-width:1100px){.topbar-inner,.layout{padding-left:32px;padding-right:32px}.layout{gap:36px;grid-template-columns:188px minmax(0,1fr)}}
 @media(max-width:850px){.topbar{position:static}.topbar-inner{gap:12px;padding:15px 28px}.layout{display:block;padding:0 28px 60px}.sidebar{display:none;position:static;max-height:none;padding:12px 0 0}.sidebar.open{display:block}.sidebar .small{display:none}#menu-toggle{display:inline-block}main{padding-top:26px}.term-entry{grid-template-columns:155px minmax(0,1fr);gap:18px}}
-@media(max-width:600px){.topbar-inner{padding:14px 19px}.brand{font-size:1.2rem}.brand-mark{width:28px;height:28px}.controls{gap:8px;font-size:.76rem}.modes button{padding:.35em .7em}.layout{padding:0 19px 90px}.hero{padding-bottom:20px}.hero h2{margin-top:15px}h1{font-size:1.7rem}h2{font-size:1.35rem}.chapter-number{padding:8px;font-size:.9rem}.section-heading{gap:10px}.section-description{font-size:.95rem}.step{padding:23px 0}.task summary{padding:12px 95px 12px 12px;column-gap:6px}.task-body{padding:13px}.copy{font-size:.75rem;right:7px}.task-title{font-size:.94rem}.task-number{margin-right:5px}.prompt-text{font-size:.96rem}.term-entry{display:block;padding:15px 0}.term-entry h3{margin-bottom:6px}.next strong{width:100%}.next a{min-height:30px}.source-return{width:calc(100vw - 16px);gap:7px;justify-content:space-between}.source-return span{min-width:0;max-width:60vw}.source-return button{flex:none;font-size:.8rem}}
+@media(max-width:600px){.topbar-inner{padding:14px 19px}.brand{font-size:1.2rem}.brand-mark{width:28px;height:28px}.controls{gap:8px;font-size:.76rem}.modes button{padding:.35em .7em}.layout{padding:0 19px 90px}.hero{padding-bottom:20px}.hero h2{margin-top:15px}h1{font-size:1.7rem}h2{font-size:1.35rem}.chapter-number{padding:8px;font-size:.9rem}.section-heading{gap:10px}.section-description{font-size:.95rem}.step{padding:23px 0}.task{padding-top:calc(2.4rem + 16px)}.task summary{padding:12px;column-gap:6px}.task-body{padding:13px}.copy{font-size:.75rem;right:7px}.task-title{font-size:.94rem}.task-number{margin-right:5px}.prompt-text{font-size:.96rem;padding:14px 12px}.term-entry{display:block;padding:15px 0}.term-entry h3{margin-bottom:6px}.next strong{width:100%}.next a{min-height:30px}.source-return{width:calc(100vw - 16px);gap:7px;justify-content:space-between}.source-return span{min-width:0;max-width:60vw}.source-return button{flex:none;font-size:.8rem}}
 @media print{.topbar,.sidebar,.copy,.source-return,.tooltip,.skip,.legacy{display:none!important}.layout{display:block;padding:0}main{padding:0}.task{break-inside:avoid;box-shadow:none}details:not([open])>*:not(summary){display:block!important}.word{color:inherit}.step{margin:0}}
 
 @media(max-width:850px){html{scroll-padding-top:16px}}
 :root[data-large=true]{scroll-padding-top:16px}
+
+:root[data-large=true] .task{padding-top:calc(2.4rem + 16px)}
+:root[data-large=true] .task summary{padding-right:18px}
+@media print{.task{padding-top:0!important}.task summary{padding-right:18px!important}}
 </style></head>
 <body><a class="skip" href="#start">任务入口</a>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="#start"><svg aria-hidden="true" class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="var(--action)"/><g stroke="var(--white)" stroke-width="2" stroke-linecap="round"><path d="M12 24V13m0 10c0-8 12-3 12-11"/><circle cx="12" cy="10" r="2.5"/><circle cx="12" cy="26" r="2.5"/></g><path d="M24 4c1.4 4.6 1.7 4.9 6 6-4.3 1.25-4.6 1.5-6 6-1.3-4.55-1.65-4.8-6-6 4.4-1.1 4.7-1.4 6-6Z" fill="var(--spark)"/></svg><span>Agentic Player One™</span></a><div class="controls"><div class="modes" role="group" aria-label="七步学习地图"><button data-mode="full" aria-pressed="true">手册</button><button data-mode="terms" aria-pressed="false">术语</button><button data-mode="words" aria-pressed="false">提示词</button></div><button id="theme-toggle" aria-label="切换明暗">☾ 深色</button><label>字号<select id="font-size"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">目录</button></div></div></header>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="#start"><svg aria-hidden="true" class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="var(--action)"/><g stroke="var(--white)" stroke-width="2" stroke-linecap="round"><path d="M12 24V13m0 10c0-8 12-3 12-11"/><circle cx="12" cy="10" r="2.5"/><circle cx="12" cy="26" r="2.5"/></g><path d="M24 4c1.4 4.6 1.7 4.9 6 6-4.3 1.25-4.6 1.5-6 6-1.3-4.55-1.65-4.8-6-6 4.4-1.1 4.7-1.4 6-6Z" fill="var(--spark)"/></svg><span>Agentic Player One™</span></a><div class="controls"><div class="modes" role="group" aria-label="七步学习地图"><button data-mode="full" aria-pressed="true">手册</button><button data-mode="terms" aria-pressed="false">术语</button><button data-mode="words" aria-pressed="false">提示词</button></div><button id="theme-toggle" aria-label="切换明暗">☾ 深色</button><label>字号<select id="font-size"><option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option><option value="110">110%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></label><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">目录</button></div></div></header>
 <div class="layout"><nav class="sidebar" id="sidebar" aria-label="七步学习地图"><a href="#start">任务入口</a><p class="small">七步学习地图</p><a href="#idea"><b>01</b>构思</a><a href="#research"><b>02</b>调研</a><a href="#spec"><b>03</b>规格</a><a href="#develop"><b>04</b>开发</a><a href="#review"><b>05</b>审查</a><a href="#release"><b>06</b>发布</a><a href="#iterate"><b>07</b>迭代</a><a href="#reference"><b>＋</b>按需速查</a><a href="#glossary">术语词表</a><div class="sidebar-links"><a href="Agentic-Player-One-GPT-en.html" lang="en" hreflang="en">English ↗</a><a href="Agentic-Player-One-GPT-zh-CN.md">Markdown 原文 ↗</a></div></nav>
 <main><div class="legacy" id="legacy-warning" hidden tabindex="-1"><p>你打开的是旧版链接。对应任务已重新编写，请读清下面的区别，再选择当前任务。不要沿用旧条目的授权范围。</p><p id="legacy-detail"></p><a id="legacy-destination" hidden></a> <a href="#start">任务入口</a><button id="dismiss-legacy">关闭提示</button></div>
-<section class="hero" id="start" tabindex="-1"><p class="eyebrow">GPT 版 · Agentic Player One</p><h1>跟着提示词学开发</h1><p class="lead">说清你要什么，让 Agent 动手，你来判断和验收。</p><p>第一次做项目，从构思开始；已有项目，直接选你眼前的任务。七步是地图，每次小改动不用重走全程。</p><p class="intro-note">找到适合当前需要的任务，展开并复制提示词，粘贴到 AI 客户端，再把【括号里的内容】改成自己的情况后发送。不清楚的内容可以直接写“不清楚”。</p><details class="reading-help"><summary>第一次使用：工具、材料和操作范围</summary><ol class="intro-list"><li>开发需要能读取项目文件、修改文件和运行程序的 AI 编程助手。只能聊天的工具可以讨论方案、起草文字，不能实际修改你的项目。</li><li>同一对话可以沿用已经确认的材料。换工具或请另一位助手独立评审时，要给出项目位置，以及任务书、评审意见等材料的路径或链接。</li><li>看清这次允许做到哪一步。开发、推送、提交 PR、合并、发版和部署分别有自己的范围。已有明确授权不必重复确认；需要扩大范围或可能损坏资料时，再交给你决定。</li></ol></details><h2>我现在要做什么？</h2><div class="quick-grid"><a class="quick-link" data-context id="quick-idea-prompt" href="#idea-prompt"><b>1.1</b><span>我有一个想法，先确定第一版做什么</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-build" href="#build"><b>4.2</b><span>先在本机做出能亲手试用的版本</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-iterate-implement" href="#iterate-implement"><b>7.5</b><span>意见已确认，开始修改并提交 PR</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-expectation-gap" href="#expectation-gap"><b>7.1</b><span>实际效果不是我想要的，先核对差在哪里</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-reproduce" href="#reproduce"><b>7.2</b><span>程序出错了，先找原因再修</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-feature-request" href="#feature-request"><b>7.3</b><span>我想增加或改善一个功能</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-ui-change" href="#ui-change"><b>7.4</b><span>我想调整界面、排版或操作体验</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-audit" href="#audit"><b>5.2</b><span>请独立 Agent 审方案或审 PR</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-release-plan" href="#release-plan"><b>6.1</b><span>准备发版，先选择交付方式</span><span aria-hidden="true">→</span></a></div><p class="scope-note">AI 的建议和多方共识都不能替你批准改动。复制指令前，先确认项目和这次范围。</p></section>
+<section class="hero" id="start" tabindex="-1"><p class="eyebrow">GPT 版 · Agentic Player One</p><h1>跟着提示词学开发</h1><p class="lead">说清你要什么，让 Agent 动手，你来判断和验收。</p><p>第一次做项目，从构思开始；已有项目，直接选你眼前的任务。七步是地图，每次小改动不用重走全程。</p><p class="intro-note">找到适合当前需要的任务，复制提示词到 AI 客户端，再把【括号里的内容】改成自己的情况后发送；需要说明时展开任务卡查看。不清楚的内容可以直接写“不清楚”。</p><details class="reading-help"><summary>第一次使用：工具、材料和操作范围</summary><ol class="intro-list"><li>开发需要能读取项目文件、修改文件和运行程序的 AI 编程助手。只能聊天的工具可以讨论方案、起草文字，不能实际修改你的项目。</li><li>同一对话可以沿用已经确认的材料。换工具或请另一位助手独立评审时，要给出项目位置，以及任务书、评审意见等材料的路径或链接。</li><li>看清这次允许做到哪一步。开发、推送、提交 PR、合并、发版和部署分别有自己的范围。已有明确授权不必重复确认；需要扩大范围或可能损坏资料时，再交给你决定。</li></ol></details><h2>我现在要做什么？</h2><div class="quick-grid"><a class="quick-link" data-context id="quick-idea-prompt" href="#idea-prompt"><b>1.1</b><span>我有一个想法，先确定第一版做什么</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-build" href="#build"><b>4.2</b><span>先在本机做出能亲手试用的版本</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-iterate-implement" href="#iterate-implement"><b>7.5</b><span>意见已确认，开始修改并提交 PR</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-expectation-gap" href="#expectation-gap"><b>7.1</b><span>实际效果不是我想要的，先核对差在哪里</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-reproduce" href="#reproduce"><b>7.2</b><span>程序出错了，先找原因再修</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-feature-request" href="#feature-request"><b>7.3</b><span>我想增加或改善一个功能</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-ui-change" href="#ui-change"><b>7.4</b><span>我想调整界面、排版或操作体验</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-iterate-review" href="#iterate-review"><b>7.6</b><span>PR 已提交，请另一位 AI 独立审查并测试</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-update-spec" href="#update-spec"><b>7.9</b><span>把已确认的新核心要求补进 SPEC</span><span aria-hidden="true">→</span></a><a class="quick-link" data-context id="quick-release-plan" href="#release-plan"><b>6.1</b><span>准备发版，先选择交付方式</span><span aria-hidden="true">→</span></a></div><p class="scope-note">AI 的建议和多方共识都不能替你批准改动。复制指令前，先确认项目和这次范围。</p></section>
 <section class="step" id="idea" tabindex="-1">
 <div class="section-heading"><span class="chapter-number">01</span><h2>构思</h2></div><p class="section-description">先说清想完成什么，第一版只确定一件核心功能。</p>
 <article class="task" id="idea-prompt" data-action="plan" data-number="1.1" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">1.1</span>我有一个想法，先确定第一版做什么</h3><span class="action">先讨论</span></summary><div class="task-body">
@@ -142,10 +162,10 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-github-research-github" data-term="github" href="#term-github"><b lang="en">GitHub</b> <span>代码托管与协作平台</span></a><a class="term-tag" id="tag-github-research-open-source" data-term="open-source" href="#term-open-source"><b lang="en">Open Source</b> <span>开源</span></a><a class="term-tag" id="tag-github-research-license" data-term="license" href="#term-license"><b lang="en">License</b> <span>使用许可</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-github-research" tabindex="0">我的目标：<mark>【完整目标和使用情况】</mark>。
 设备与约束：<mark>【设备／系统、预算、资料是否可发到外部；没有就写无特别要求】</mark>。
-先比较几种办法：调整现有设置、使用现成软件、修改已有项目，或者自己开发。搜索 <a class="word" id="word-github-research-0" data-term="github" href="#term-github">GitHub</a> 上目标相近的项目和可参考的代码，也查用户或玩家在论坛、社区中的实际反馈，提醒我可能没想到的问题。
-比较这些办法能否满足目标，以及费用、隐私和后续维护的代价。参考 <a class="word" id="word-github-research-1" data-term="open-source" href="#term-open-source">开源（Open Source）</a>代码前，核对 <a class="word" id="word-github-research-2" data-term="license" href="#term-license">使用许可（License）</a>，说明允许怎样使用、修改和分发。
-给出你最推荐的办法和理由、可核对的来源，区分资料所说、你实际检查的情况与推测。无法联网就明确说明，别编造搜索结果。
-只调研，不安装、不上传我的资料、不开发。只有某个疑点会影响方案选择时，才建议做一次小范围验证。</blockquote>
+比较调整设置、使用现成软件、修改已有项目和自行开发这几种办法，搜索 <a class="word" id="word-github-research-0" data-term="github" href="#term-github">GitHub</a> 上目标相近的项目、参考代码，以及用户或玩家在论坛和社区中的实际反馈，提醒我可能遗漏的需求。
+结合费用、隐私和维护代价推荐办法，参考 <a class="word" id="word-github-research-1" data-term="open-source" href="#term-open-source">开源（Open Source）</a>代码时核对 <a class="word" id="word-github-research-2" data-term="license" href="#term-license">使用许可（License）</a>，说明允许怎样使用、修改和分发。
+附可核对的来源，区分资料说明、实际检查与推测；关键疑点需要验证时，建议一次小范围实验。
+本次只调研，不安装、开发或上传我的资料。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>先看推荐是否解决你的真实任务。合适的现成工具就可以结束调研；不用为了练开发硬造一个。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-github-research-write-foundation" href="#write-foundation">3.1 把已确认的需求写成任务书和项目说明</a><a data-context id="next-github-research-spike" href="#spike">R.5 确实有关键疑点，做一次小范围验证</a></nav>
 </div></details><button class="copy" data-copy="prompt-github-research" id="copy-github-research">复制</button></article>
@@ -158,11 +178,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide example"><strong>例如</strong>植物记录第一版只在本机保存日期，不要账号和云同步；重开后数据要保留。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-write-foundation-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-write-foundation-acceptance" data-term="acceptance" href="#term-acceptance"><b lang="en">Acceptance Criteria</b> <span>验收标准</span></a><a class="term-tag" id="tag-write-foundation-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-write-foundation-agent-rules" data-term="agent-rules" href="#term-agent-rules"><b lang="en">AGENTS.md</b> <span>给 Agent 的项目规则</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-write-foundation" tabindex="0">项目：<mark>【新项目目录或已有仓库／路径】</mark>。
-我已确认：<mark>【目的、这次范围、保留项和重要约束】</mark>。
-已有项目先读文档和源码；新项目先核对目录与已确认的材料。请把需求写成简短的 <a class="word" id="word-write-foundation-0" data-term="spec" href="#term-spec">SPEC.md</a>，记录核心目的、使用场景、本次范围、暂不做的事、必须保留的原则，以及我能亲手核对的 <a class="word" id="word-write-foundation-1" data-term="acceptance" href="#term-acceptance">验收标准（Acceptance Criteria）</a>。
-起草或更新 <a class="word" id="word-write-foundation-2" data-term="readme" href="#term-readme">README.md</a>，说明用途和预计使用方式。采用当前客户端适用的 <a class="word" id="word-write-foundation-3" data-term="agent-rules" href="#term-agent-rules">AGENTS.md 或对应项目规则</a>，约定先读任务书、保护已有内容、怎样验证结果。准备适当的 .gitignore，并检查待提交内容和历史中是否有密码或密钥；忽略规则不能保护已经被 Git 跟踪的文件，也不能清除历史。
-已有项目优先维护原来的文档，不另建一套重复说明。确有需要时再补架构或数据文档，不要求我先编写程序内部的任务编号。
-列出还需要我决定的问题，并说明文件保存在哪里。本次只整理项目文档，不写业务功能、不推送或发布；与核心原则冲突的地方先和我讨论。</blockquote>
+我已确认：<mark>【目的、本次范围、保留项和重要约束】</mark>。
+先核对项目目录、已有文档与源码，把已确认需求写入 <a class="word" id="word-write-foundation-0" data-term="spec" href="#term-spec">SPEC.md</a>：核心目的、使用场景、本次范围、暂不做的事、保留原则，以及我能亲手核对的<a class="word" id="word-write-foundation-1" data-term="acceptance" href="#term-acceptance">验收标准（Acceptance Criteria）</a>。
+维护现有的 <a class="word" id="word-write-foundation-2" data-term="readme" href="#term-readme">README.md</a>，说明用途和使用方式；采用 <a class="word" id="word-write-foundation-3" data-term="agent-rules" href="#term-agent-rules">AGENTS.md 或当前客户端的项目规则</a>，约定阅读任务书、保护已有内容和验证结果，按需准备 .gitignore 及架构说明。
+检查待提交文件和历史中的密码、密钥等敏感信息，列出文件位置及还需我决定的问题。
+本次只更新必要项目文档，不改业务功能、不推送或发布，与核心原则冲突时先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>任务书应让你看懂做什么、不做什么、哪些原则不能变，以及怎样验收。后续换助手时，先请它阅读这些文档，再核对本次范围；文档能减少跑偏，仍需要实际验收。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-write-foundation-prototype" href="#prototype">3.2 先看界面草图，再决定怎样做</a><a data-context id="next-write-foundation-build" href="#build">4.2 先在本机做出能亲手试用的版本</a><a data-context id="next-write-foundation-handoff-build" href="#handoff-build">4.1 把前面共识整理成给执行 Agent 的开工提示词</a><a data-context id="next-write-foundation-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-write-foundation" id="copy-write-foundation">复制</button></article>
@@ -170,12 +190,12 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide when"><strong>什么时候用</strong>文字难以想象界面，或你准备调整布局、排版和操作。没有界面的项目可跳过。</p>
 <p class="guide fill"><strong>怎样填</strong>写项目位置、要看的页面和希望改善的操作，再写必须保留的功能。可以附参考图；没有图也能用文字描述。</p>
 <p class="guide example"><strong>例如</strong>植物列表每行显示名称和日期，手机上也能轻松点击，不增加新功能。</p>
-<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-prototype-prototype" data-term="prototype" href="#term-prototype"><b lang="en">Prototype</b> <span>原型／预览</span></a><a class="term-tag" id="tag-prototype-test-data" data-term="test-data" href="#term-test-data"><b lang="en">Test Data</b> <span>测试数据</span></a></div></div>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-prototype-test-data" data-term="test-data" href="#term-test-data"><b lang="en">Test Data</b> <span>测试数据</span></a><a class="term-tag" id="tag-prototype-prototype" data-term="prototype" href="#term-prototype"><b lang="en">Prototype</b> <span>原型／预览</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-prototype" tabindex="0">项目与界面目标：<mark>【项目位置、想改善的界面或操作】</mark>。
-必须保留：<mark>【原有功能、数据及其他限制】</mark>。
-先读规格和现有界面，给一个容易看懂的<a class="word" id="word-prototype-0" data-term="prototype" href="#term-prototype">原型（Prototype）</a>或预览，说明使用者会怎样操作、布局改变在哪里。
-需要制作文件时，只在独立预览位置使用<a class="word" id="word-prototype-1" data-term="test-data" href="#term-test-data">测试数据（Test Data）</a>，不替换正式界面、不读取真实资料。区分预览效果与已经实现的功能。
-给我查看方法和需要我选择的关键取舍。先让我确认，不提交真实功能、不推送、不上线。</blockquote>
+必须保留：<mark>【原有功能、数据及其他要求】</mark>。
+先读规格和现有界面，在独立预览位置用<a class="word" id="word-prototype-0" data-term="test-data" href="#term-test-data">测试数据（Test Data）</a>制作容易查看的<a class="word" id="word-prototype-1" data-term="prototype" href="#term-prototype">原型（Prototype）</a>，说明布局与操作的变化，标明哪些是演示效果。
+给我打开预览的方法和需要选择的关键取舍，兼顾窄屏、大字号与明暗主题。
+本次只制作独立预览，保留正式界面和真实资料，等我确认视觉后再实施功能，不推送或上线。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>按你实际使用的顺序查看预览，确认信息能否找到、按钮是否好操作。问清哪些只是展示、哪些已经能用，再决定采用哪种方案。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-prototype-write-foundation" href="#write-foundation">3.1 把已确认的需求写成任务书和项目说明</a><a data-context id="next-prototype-build" href="#build">4.2 先在本机做出能亲手试用的版本</a><a data-context id="next-prototype-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-prototype" id="copy-prototype">复制</button></article>
@@ -187,12 +207,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给执行者能访问的项目位置、已经确认的材料，以及这次允许做到哪一步：只做本机成果，还是开发后提交 PR。</p>
 <p class="guide example"><strong>例如</strong>把植物记录的构思和 SPEC 整理成一条指令，交给本地 Agent；先只做本机版。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-handoff-build-agent" data-term="agent" href="#term-agent"><b lang="en">Agent</b> <span>AI 编程助手</span></a><a class="term-tag" id="tag-handoff-build-prompt" data-term="prompt" href="#term-prompt"><b lang="en">Prompt</b> <span>提示词</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-handoff-build" tabindex="0">请把我们已经确认的构思、调研、规格和评审意见，整理成一段可直接交给执行<a class="word" id="word-handoff-build-0" data-term="agent" href="#term-agent">Agent</a>的<a class="word" id="word-handoff-build-1" data-term="prompt" href="#term-prompt">提示词（Prompt）</a>。
-项目位置：<mark>【仓库／本机目录；执行者暂时无法访问的材料请列出】</mark>。
-本次交付：<mark>【先做本机版本，或我已授权开发并提交 PR】</mark>。
-写清已经确认的目标、本次修改范围、不能改变的功能和数据、材料路径或链接、验收办法，以及这次允许做到哪一步。不要把 AI 的建议或尚未决定的事项写成我已经同意。
-单独列出还没决定的事项，提醒执行者先核对实际源码和当前进度。材料无法访问时说明需要补什么；交办内容中不要夹带私人资料或密钥。
-只生成可独立使用的交办提示词，不开始开发、不改文件、不推送。</blockquote>
+<blockquote class="prompt-text" id="prompt-handoff-build" tabindex="0">请把我们已确认的构思、调研、规格和评审意见，整理成一段可交给执行<a class="word" id="word-handoff-build-0" data-term="agent" href="#term-agent">Agent</a>的<a class="word" id="word-handoff-build-1" data-term="prompt" href="#term-prompt">提示词（Prompt）</a>。
+项目位置：<mark>【仓库／本机目录】</mark>。
+本次交付：<mark>【本机版本，或开发后提交 PR】</mark>。
+写清目标、确认范围、保留项、材料入口、验收办法和允许做到哪一步，另列尚待我决定的事项，方便执行者核对源码和进度。
+本次只生成交办提示词，不开发、改文件或推送，交办材料中保留必要上下文并移除私人资料和密钥。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>新对话只看到这段话和所附材料，也应知道改哪个项目、完成什么、到哪里停。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-handoff-build-build" href="#build">4.2 先在本机做出能亲手试用的版本</a><a data-context id="next-handoff-build-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-handoff-build" id="copy-handoff-build">复制</button></article>
@@ -202,29 +221,29 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide example"><strong>例如</strong>按植物记录 SPEC 做出本机页面，能保存名称和浇水日期，关闭重开后仍存在。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-build-git" data-term="git" href="#term-git"><b lang="en">Git</b> <span>版本管理</span></a><a class="term-tag" id="tag-build-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-build-test-data" data-term="test-data" href="#term-test-data"><b lang="en">Test Data</b> <span>测试数据</span></a><a class="term-tag" id="tag-build-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-build-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-build" tabindex="0">项目：<mark>【新项目目录或已有项目位置】</mark>。
-按我已确认的<mark>【规格／本次改动清单】</mark>完成本机版本，保留范围外的功能和数据。
-先核对项目目录、已有源码、尚未保存的修改和运行条件。新正式项目使用 <a class="word" id="word-build-0" data-term="git" href="#term-git">Git</a>记录版本；已有项目由你核对起点，选择合适的 <a class="word" id="word-build-1" data-term="branch" href="#term-branch">开发分支（Branch）</a>，不覆盖别人或我尚未保存的工作。
-完成这次范围内可从头用到尾的功能，用 <a class="word" id="word-build-2" data-term="test-data" href="#term-test-data">测试数据</a>实际运行，并按验收标准检查原有功能。修 Bug 时先验证原问题，再修复并补相关 <a class="word" id="word-build-3" data-term="regression" href="#term-regression">回归测试（Regression Test）</a>，检查原本正常的功能是否受到影响。
-通过后保存适合独立回退的本机<a class="word" id="word-build-4" data-term="commit" href="#term-commit">提交（Commit）</a>，同步必要的项目说明。不能运行或没有 Git 时如实报告，不假装通过。
-给我打开、使用和关闭的方法、两三步亲手验收方法、实际结果及未解决事项。本次停在本机，不推送、不发布、不部署。</blockquote>
+按我已确认的<mark>【规格／改动清单】</mark>完成本机版本。
+先核对源码、当前进度、已有修改和运行条件；新正式项目使用 <a class="word" id="word-build-0" data-term="git" href="#term-git">Git</a>记录版本，已有项目选择合适的<a class="word" id="word-build-1" data-term="branch" href="#term-branch">开发分支（Branch）</a>。
+用<a class="word" id="word-build-2" data-term="test-data" href="#term-test-data">测试数据</a>实际运行完整功能，按验收标准检查结果；修 Bug 时验证原问题并补相关<a class="word" id="word-build-3" data-term="regression" href="#term-regression">回归测试（Regression Test）</a>，功能和界面改动则检查约定效果与旧功能。
+通过检查后保存清楚的本机<a class="word" id="word-build-4" data-term="commit" href="#term-commit">提交（Commit）</a>；已确认的核心要求或验收标准变化，一并同步规格及必要说明。
+告诉我怎样打开、使用和关闭，附两三步亲手验收方法、实际结果及未解决事项。
+本次停在本机，不推送、发布或部署，保留范围外功能、已有修改与真实数据，扩大范围或可能损坏资料时先与我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>应拿到实际文件和启动入口，不只是一段聊天代码。按给出的输入试一次，再关掉重开。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-build-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-build-deliver-local" href="#deliver-local">6.2 只在本机使用，整理好文件和打开方法</a><a data-context id="next-build-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-build" id="copy-build">复制</button></article>
 <article class="task" id="implement-pr" data-action="pr" data-number="4.3" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">4.3</span>按确认方案开发、测试并提交 PR</h3><span class="action">开发并提 PR</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>目标与范围已由你拍板，并且这次已允许把成果推送到仓库、交付 PR。</p>
-<p class="guide fill"><strong>怎样填</strong>第一处给仓库地址或本机路径，第二处贴你已经同意实施的修改清单。可以附任务书、纪要或 Issue 链接；没有 Issue 也能开工。同一对话已说清的内容可以直接引用。</p>
-<p class="guide example"><strong>例如</strong>项目 cloud-mk/agentic-player-one。只实施我已确认的 GPT 改版方案，不改 Gemini；完成验证后提 PR，停在合并前。</p>
-<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-implement-pr-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-implement-pr-pr" data-term="pr" href="#term-pr"><b lang="en">Pull Request / PR</b> <span>合并请求</span></a><a class="term-tag" id="tag-implement-pr-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-implement-pr-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-implement-pr-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a><a class="term-tag" id="tag-implement-pr-draft" data-term="draft" href="#term-draft"><b lang="en">Draft PR</b> <span>草稿合并请求</span></a><a class="term-tag" id="tag-implement-pr-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-implement-pr-actions" data-term="actions" href="#term-actions"><b lang="en">GitHub Actions</b> <span>自动工作流平台</span></a><a class="term-tag" id="tag-implement-pr-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a></div></div>
+<p class="guide fill"><strong>怎样填</strong>给仓库地址或本机路径，贴上你已同意的修改清单，可以引用同一对话的共识，或附任务书、多方讨论、Issue 链接。</p>
+<p class="guide example"><strong>例如</strong>给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-implement-pr-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-implement-pr-pr" data-term="pr" href="#term-pr"><b lang="en">Pull Request / PR</b> <span>合并请求</span></a><a class="term-tag" id="tag-implement-pr-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-implement-pr-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-implement-pr-actions" data-term="actions" href="#term-actions"><b lang="en">GitHub Actions</b> <span>自动工作流平台</span></a><a class="term-tag" id="tag-implement-pr-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-implement-pr-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a><a class="term-tag" id="tag-implement-pr-draft" data-term="draft" href="#term-draft"><b lang="en">Draft PR</b> <span>草稿合并请求</span></a><a class="term-tag" id="tag-implement-pr-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-implement-pr" tabindex="0">项目：<mark>【仓库地址或本机项目位置】</mark>。
-我已确认实施：<mark>【我同意的修改清单；可附规格、纪要或 Issue 链接】</mark>。
-请先核对现有源码、项目规格、当前提交与未保存的改动，只实施确认项，保留其他功能和数据。自行确定合适起点，使用独立 <a class="word" id="word-implement-pr-0" data-term="branch" href="#term-branch">开发分支（Branch）</a>。如果已经有处理这件事的开放 <a class="word" id="word-implement-pr-1" data-term="pr" href="#term-pr">PR（Pull Request）</a>，就更新原 PR，不重复新建；PR 已经关闭时，先说明情况，不自行重开。
-完成开发和实际测试，检查原有功能。修 Bug 先复现目标问题，再修复并补<a class="word" id="word-implement-pr-2" data-term="regression" href="#term-regression">回归测试</a>；功能和 UI 调整按预期效果验证，不编造故障。必要时同步项目说明与获准变更的规格。
-检查通过后 <a class="word" id="word-implement-pr-3" data-term="commit" href="#term-commit">提交（Commit）</a>、<a class="word" id="word-implement-pr-4" data-term="push" href="#term-push">推送（Push）</a>，创建或更新 PR。Commit 保存本机改动，Push 把提交传到远端，PR 用来审查并讨论这批改动，三者不等于合并或发版。已有 <a class="word" id="word-implement-pr-5" data-term="draft" href="#term-draft">Draft PR（草稿合并请求）</a>时，核对尚未完成的事项，完成实现和验证后再标为可评审。
-推送前核对 <a class="word" id="word-implement-pr-6" data-term="diff" href="#term-diff">Diff</a>，确认没有无关或私密内容，并查看 <a class="word" id="word-implement-pr-7" data-term="actions" href="#term-actions">GitHub Actions</a>等自动工作流是否会触发上线或计费；没有相应授权就停在该操作前说明。
-报告实际改动、测试结果、未验证和未解决事项、<a class="word" id="word-implement-pr-8" data-term="hash" href="#term-hash">提交号（Commit Hash）</a>及 PR 链接，再给两三步我能照做的验收方法。如果必须扩大修改范围，或者可能损坏、丢失资料，先和我确认。
-本次停在 PR，不合并、不发布、不部署。</blockquote>
+我已确认实施：<mark>【修改清单；可附规格、多方讨论或 Issue 链接】</mark>。
+先读项目说明、规格和源码，核对当前提交与已有修改，选择合适起点，在独立<a class="word" id="word-implement-pr-0" data-term="branch" href="#term-branch">开发分支（Branch）</a>实施；已有相关开放<a class="word" id="word-implement-pr-1" data-term="pr" href="#term-pr">PR（Pull Request）</a>时继续更新原 PR。
+完成开发并实际测试：Bug 验证原问题并补<a class="word" id="word-implement-pr-2" data-term="regression" href="#term-regression">回归测试</a>，功能和 UI 按约定效果及原有功能验收；已确认的核心要求、规则或验收标准变化，一并更新 SPEC.md 和必要说明。
+核对<a class="word" id="word-implement-pr-3" data-term="diff" href="#term-diff">Diff</a>和提交身份的隐私设置，检查<a class="word" id="word-implement-pr-4" data-term="actions" href="#term-actions">GitHub Actions</a>等自动工作流的影响，通过后<a class="word" id="word-implement-pr-5" data-term="commit" href="#term-commit">提交（Commit）</a>、<a class="word" id="word-implement-pr-6" data-term="push" href="#term-push">推送（Push）</a>并创建或更新 PR；前者保存本机版本，后者同步到远端，PR 留给独立审查，已有<a class="word" id="word-implement-pr-7" data-term="draft" href="#term-draft">Draft PR（草稿合并请求）</a>在实现和验证完成后标为可评审。
+回报改动、实测与未验证项、未解决问题、<a class="word" id="word-implement-pr-8" data-term="hash" href="#term-hash">提交号（Commit Hash）</a>和 PR 链接，附两三步我能照做的验收方法。
+本次做到 PR 为止，不合并、发布或部署，保留无关改动和真实数据，扩大范围、资料损失或未授权上线与计费前先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>点开 PR 看改动范围，再按步骤验收。先确认真正实现了你的目标；测试绿灯本身不等于需求已满足。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-implement-pr-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-implement-pr-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-implement-pr-pr-update" href="#pr-update">7.6 按反馈继续修改这份 PR</a><a data-context id="next-implement-pr-merge" href="#merge">5.4 我已验收，授权合并这份 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-implement-pr-iterate-review" href="#iterate-review">7.6 PR 已提交，请另一位 AI 独立审查并测试</a><a data-context id="next-implement-pr-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-implement-pr-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-implement-pr-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-implement-pr-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a><a data-context id="next-implement-pr-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-implement-pr" id="copy-implement-pr">复制</button></article>
 </section>
 <section class="step" id="review" tabindex="-1">
@@ -234,53 +253,64 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给项目或 PR 链接，附上已经确认的目标或验收标准。如果你已经试过，把实际结果一并写上。</p>
 <p class="guide example"><strong>例如</strong>请说明这次植物记录实现了哪些功能，再带我试保存、重新打开和空名称的处理。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-pre-user-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-pre-user-acceptance" data-term="acceptance" href="#term-acceptance"><b lang="en">Acceptance Criteria</b> <span>验收标准</span></a><a class="term-tag" id="tag-pre-user-test-data" data-term="test-data" href="#term-test-data"><b lang="en">Test Data</b> <span>测试数据</span></a><a class="term-tag" id="tag-pre-user-edge-case" data-term="edge-case" href="#term-edge-case"><b lang="en">Edge Case</b> <span>边界情况</span></a><a class="term-tag" id="tag-pre-user-dry-run" data-term="dry-run" href="#term-dry-run"><b lang="en">Dry Run</b> <span>预演</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-pre-user" tabindex="0">请核对<mark>【项目位置／PR】</mark>与已确认的目标，先交底：说明实现了哪些功能、还有哪些没做，以及目前有哪些限制。
-对照<a class="word" id="word-pre-user-0" data-term="spec" href="#term-spec">SPEC.md</a>里的<a class="word" id="word-pre-user-1" data-term="acceptance" href="#term-acceptance">验收标准</a>，告诉我准确应该打开哪个版本、怎样打开，按顺序点哪里、填什么、应看到什么。
-先用<a class="word" id="word-pre-user-2" data-term="test-data" href="#term-test-data">测试数据</a>实际试正常操作，再试相关的<a class="word" id="word-pre-user-3" data-term="edge-case" href="#term-edge-case">边界情况（Edge Case）</a>和一个原有功能；说明失败后怎样继续、数据会不会丢失。
-区分你已实际运行的检查、只看代码的判断和未验证事项。<a class="word" id="word-pre-user-4" data-term="dry-run" href="#term-dry-run">Dry Run</a>只是预演，展示将做什么而不执行写入，不能代替真实运行和试用。
-给我两三步最关键的验收操作和可照抄的输入。等我试用，本次不改程序、不合并、不发布。</blockquote>
+<blockquote class="prompt-text" id="prompt-pre-user" tabindex="0">请核对<mark>【项目位置／PR】</mark>与已确认目标，先交底：实现了哪些功能、还有哪些没做、目前有哪些限制。
+对照 <a class="word" id="word-pre-user-0" data-term="spec" href="#term-spec">SPEC.md</a> 的<a class="word" id="word-pre-user-1" data-term="acceptance" href="#term-acceptance">验收标准</a>，说明应该打开哪个版本、怎样打开，以及按顺序点哪里、填什么、应看到什么。
+用<a class="word" id="word-pre-user-2" data-term="test-data" href="#term-test-data">测试数据</a>实际试正常操作、相关<a class="word" id="word-pre-user-3" data-term="edge-case" href="#term-edge-case">边界情况（Edge Case）</a>和旧功能，说明失败后的处理与数据保存情况。
+回报实际运行、代码检查与未验证项；<a class="word" id="word-pre-user-4" data-term="dry-run" href="#term-dry-run">Dry Run</a> 展示计划而不执行写入，真实运行结果另列，最后给两三步关键验收操作和可照抄的输入。
+本次只交底和隔离试用，保留项目与真实数据，不改程序、合并或发布，涉及外部写入或费用先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>把实际结果和预期逐项比对。不同就记录操作和现象交回助手，不用先学会读全部代码。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-pre-user-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-pre-user-pr-update" href="#pr-update">7.6 按反馈继续修改这份 PR</a><a data-context id="next-pre-user-merge" href="#merge">5.4 我已验收，授权合并这份 PR</a><a data-context id="next-pre-user-deliver-local" href="#deliver-local">6.2 只在本机使用，整理好文件和打开方法</a><a data-context id="next-pre-user-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-pre-user-review-pr" href="#review-pr">5.3 PR 已提交，请另一位 AI 独立审查并测试</a><a data-context id="next-pre-user-pr-update" href="#pr-update">7.7 按已确认反馈继续修改当前成果</a><a data-context id="next-pre-user-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-pre-user-deliver-local" href="#deliver-local">6.2 只在本机使用，整理好文件和打开方法</a><a data-context id="next-pre-user-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a></nav>
 </div></details><button class="copy" data-copy="prompt-pre-user" id="copy-pre-user">复制</button></article>
-<article class="task" id="audit" data-action="inspect" data-number="5.2" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.2</span>请独立 Agent 审方案或审 PR</h3><span class="action">先核查</span></summary><div class="task-body">
-<p class="guide when"><strong>什么时候用</strong>开工前想挑出方案遗漏，或开发后想让没参与编写的助手检查成果。</p>
-<p class="guide fill"><strong>怎样填</strong>给项目位置，贴上待审方案或 PR 链接，以及任务书和必要背景。新对话不能只写“审一下 #13”，要让助手知道是哪个仓库、哪份方案。</p>
-<p class="guide example"><strong>例如</strong>请独立检查植物工具的新增排序方案；或审查其 PR，确认没有改掉原有保存功能。</p>
-<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-audit-review" data-term="review" href="#term-review"><b lang="en">Code Review</b> <span>代码审查</span></a><a class="term-tag" id="tag-audit-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-audit-security" data-term="security" href="#term-security"><b lang="en">Security</b> <span>安全检查</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-audit" tabindex="0">项目与材料：<mark>【仓库／路径、方案或 PR、规格和必要上下文】</mark>。
-请独立评审，先说明审的是开工前方案，还是已经实现的成果，以及你实际能看到哪些材料。
-审方案时，检查目标、遗漏、假设、范围和验收是否清楚。审 PR 时进行 <a class="word" id="word-audit-0" data-term="review" href="#term-review">代码审查（Code Review）</a>：核对准确提交与 <a class="word" id="word-audit-1" data-term="diff" href="#term-diff">Diff</a>，检查实现是否符合任务书、是否超出范围，以及是否破坏原有功能或数据。
-做必要的<a class="word" id="word-audit-2" data-term="security" href="#term-security">安全检查（Security）</a>：秘密信息是否泄露、文件访问是否越权、重复操作或同时保存会不会覆盖资料、用户输入是否可能被错误当成代码执行。用影响和证据解释，不堆攻击术语。
-按必须修、建议、疑问和未验证分组，给具体位置与最短验证办法。只看代码不能写成已经实际跑过；不能独立或无法访问时如实说明。
-本次只读源码；需要运行检查时用可信项目的隔离测试副本和假数据。不改项目、不留言、不替用户批准或合并。</blockquote>
-<p class="guide look"><strong>收到回复怎么看</strong>先看证据、影响和能否复核，再看意见数量。缺少材料不是审查通过，也不是已证明有错。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-audit-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-audit-pr-update" href="#pr-update">7.6 按反馈继续修改这份 PR</a><a data-context id="next-audit-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+<article class="task" id="audit" data-action="inspect" data-number="5.2" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.2</span>开工前，请另一位 AI 独立审查方案</h3><span class="action">先核查</span></summary><div class="task-body">
+<p class="guide when"><strong>什么时候用</strong>方案已有草稿，希望在动手前发现需求遗漏和不必要的复杂设计。PR 已提交时，请用下一条成果评审。</p>
+<p class="guide fill"><strong>怎样填</strong>给项目位置、待审方案和已经确认的目标；跨对话时附原文或可访问链接。</p>
+<p class="guide example"><strong>例如</strong>独立审查植物记录的排序方案：是否解决找不到该浇水植物的问题，是否有更简单的办法。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-audit-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-audit-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-audit-acceptance" data-term="acceptance" href="#term-acceptance"><b lang="en">Acceptance Criteria</b> <span>验收标准</span></a></div></div>
+<blockquote class="prompt-text" id="prompt-audit" tabindex="0">项目与方案：<mark>【项目位置、方案及已确认目标】</mark>。
+请独立审查方案，对照 <a class="word" id="word-audit-0" data-term="spec" href="#term-spec">SPEC.md</a> 和 <a class="word" id="word-audit-1" data-term="readme" href="#term-readme">README.md</a>，检查目标、保留项、范围、关键假设及<a class="word" id="word-audit-2" data-term="acceptance" href="#term-acceptance">验收标准</a>是否清楚，指出遗漏和不必要的复杂设计。
+按必须调整、建议改进和需我决定的问题给出结论，说明依据、实际影响与推荐办法。
+本次只审方案和查阅项目，不改文件、不发表意见或执行开发。</blockquote>
+<p class="guide look"><strong>收到回复怎么看</strong>看意见是否有依据、是否帮助缩小不确定性。方案确认后再开发；已有 PR 则转成果评审。</p>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-audit-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-audit-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-audit-review-pr" href="#review-pr">5.3 PR 已提交，请另一位 AI 独立审查并测试</a></nav>
 </div></details><button class="copy" data-copy="prompt-audit" id="copy-audit">复制</button></article>
-<article class="task" id="gather" data-action="plan" data-number="5.3" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.3</span>汇总多方意见，帮我决定这次做什么</h3><span class="action">先讨论</span></summary><div class="task-body">
+<article class="task" id="review-pr" data-action="review-pr" data-number="5.3" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.3</span>PR 已提交，请另一位 AI 独立审查并测试</h3><span class="action">独立评审并留 Comment</span></summary><div class="task-body">
+<p class="guide when"><strong>什么时候用</strong>PR 已发出、尚未并入主线，需要独立检查实现、此前共识与实际效果。把这条交给没有参与编写的助手。</p>
+<p class="guide fill"><strong>怎样填</strong>给项目与 PR 链接，附已确认的修改清单或多方讨论；同一对话可引用已确认材料，没有额外材料就按项目文档核对。</p>
+<p class="guide example"><strong>例如</strong>独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-review-pr-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-review-pr-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-review-pr-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-review-pr-review" data-term="review" href="#term-review"><b lang="en">Code Review</b> <span>代码审查</span></a><a class="term-tag" id="tag-review-pr-security" data-term="security" href="#term-security"><b lang="en">Security</b> <span>安全检查</span></a><a class="term-tag" id="tag-review-pr-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-review-pr-comment" data-term="comment" href="#term-comment"><b lang="en">Comment</b> <span>评论／补充说明</span></a></div></div>
+<blockquote class="prompt-text" id="prompt-review-pr" tabindex="0">请独立评审<mark>【项目／仓库】</mark>的 PR<mark>【链接】</mark>。
+结合 <a class="word" id="word-review-pr-0" data-term="readme" href="#term-readme">README.md</a>、<a class="word" id="word-review-pr-1" data-term="spec" href="#term-spec">SPEC.md</a> 和我已确认的要求<mark>【修改清单、多方讨论或相关 Issue；没有额外材料就依据项目文档】</mark>，核对最新提交与<a class="word" id="word-review-pr-2" data-term="diff" href="#term-diff">Diff</a>，逐项检查有无遗漏、理解偏差、越界改动、Bug 和旧功能退化。
+查阅源码做<a class="word" id="word-review-pr-3" data-term="review" href="#term-review">代码审查（Code Review）</a>，结合项目用途做<a class="word" id="word-review-pr-4" data-term="security" href="#term-security">安全检查（Security）</a>，在独立副本运行相关测试，复核原有功能的<a class="word" id="word-review-pr-5" data-term="regression" href="#term-regression">回归测试</a>和隐私、数据保护。
+按必须修、建议改进、需我决定和未验证项给出结论，附具体位置、证据与复验方法，说明是否建议合并，并以<a class="word" id="word-review-pr-6" data-term="comment" href="#term-comment">Comment</a>方式在 PR 提交评审意见。
+本次只做独立评审、隔离测试和发表 Comment，不修改实现或合并，涉及真实资料、外部写入或费用先与我确认。</blockquote>
+<p class="guide look"><strong>收到回复怎么看</strong>先看评审对应哪个提交、证据是什么，再决定采纳哪些。Review 的 Comment 表示提供意见，Approve 表示认可，Request changes 表示要求修改；后两种由其他有权限账号使用。评审表态不替代你的合并授权，旧行级意见可能显示 Outdated（所指代码已变化），补改后仍要复审最新提交。</p>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-review-pr-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-review-pr-pr-update" href="#pr-update">7.7 按已确认反馈继续修改当前成果</a><a data-context id="next-review-pr-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-review-pr-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-review-pr-iterate-review" href="#iterate-review">7.6 PR 已提交，请另一位 AI 独立审查并测试</a></nav>
+</div></details><button class="copy" data-copy="prompt-review-pr" id="copy-review-pr">复制</button></article>
+<article class="task" id="gather" data-action="plan" data-number="5.4" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.4</span>汇总多方意见，帮我决定这次做什么</h3><span class="action">先讨论</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>几位 Agent、论坛或使用者意见已齐，需要去重、判断分歧并形成可拍板的清单。</p>
 <p class="guide fill"><strong>怎样填</strong>给项目目标和各方意见的原文或链接，再列出你已经同意的事项。尚未同意任何方案时，最后一处就写“尚未拍板”。</p>
-<p class="guide example"><strong>例如</strong>综合这次 APO 多方评审，区分必要改动、可选建议和证据不足，推荐本轮范围。</p>
+<p class="guide example"><strong>例如</strong>汇总其他 AI 对植物记录排序 PR 的意见，区分必须修的问题、可选建议和分歧，推荐本轮修改范围。</p>
 
-<blockquote class="prompt-text" id="prompt-gather" tabindex="0">项目与目标：<mark>【项目位置、当前目标和必须保留的原则】</mark>。
-多方材料：<mark>【评审意见、试用反馈、纪要或链接】</mark>。
-我已经明确同意：<mark>【已批准事项；没有就写尚未拍板】</mark>。
-请对照源码／规格核对意见，去掉重复，区分已证实问题、改进建议、分歧和未验证项。涉及不同版本时先指出，不把意见票数当证据。
-推荐本次范围与先后顺序，解释收益、代价及暂缓的影响。列出仍需我决定的实质问题，并给出你的建议。
-最后分别整理“已批准可执行”与“待我决定”的清单，附必要验收办法。会议或 AI 共识不自动等于我的授权。本次只汇总建议，不开发、不推送、不替我发言。</blockquote>
+<blockquote class="prompt-text" id="prompt-gather" tabindex="0">项目与目标：<mark>【项目位置、当前目标和保留原则】</mark>。
+多方材料：<mark>【评审意见、试用反馈、多方讨论或链接】</mark>。
+我已经同意：<mark>【已批准事项；没有就写尚未拍板】</mark>。
+对照源码与规格核验意见，去重并区分已证实问题、建议、分歧和未验证项，核对各方所评版本。
+推荐本次范围与先后顺序，解释收益、代价和暂缓的影响，列出仍需我决定的问题及你的建议。
+最后整理已批准可执行与待决定两份清单，附验收办法。
+本次只汇总和建议，不开发、推送或代我发表意见，多方讨论与 AI 共识仍由我决定是否采纳。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>看助手是否给出了自己的判断和理由，而不是只把大家的话拼起来。你应该能据此确定“这几项本次做，其他暂缓”；证据不足的意见先核查。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-gather-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-gather-pr-update" href="#pr-update">7.6 按反馈继续修改这份 PR</a><a data-context id="next-gather-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-gather-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-gather-pr-update" href="#pr-update">7.7 按已确认反馈继续修改当前成果</a><a data-context id="next-gather-audit" href="#audit">5.2 开工前，请另一位 AI 独立审查方案</a></nav>
 </div></details><button class="copy" data-copy="prompt-gather" id="copy-gather">复制</button></article>
-<article class="task" id="merge" data-action="merge" data-number="5.4" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.4</span>我已验收，授权合并这份 PR</h3><span class="action">单独授权合并</span></summary><div class="task-body">
+<article class="task" id="merge" data-action="merge" data-number="5.5" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">5.5</span>我已验收，授权合并这份 PR</h3><span class="action">单独授权合并</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>你已经实际验收指定 PR 的改动，并决定纳入目标分支。创建 PR 并不等于已批准合并。</p>
 <p class="guide fill"><strong>怎样填</strong>给 PR 链接，写明你亲手验收了哪些功能、结果怎样。助手应从之前的回报核对提交，不需要你猜提交号。若已同意它关闭关联 Issue，也一并说清。</p>
 <p class="guide example"><strong>例如</strong>我已验收这份植物记录 PR 的保存和排序功能，同意合并到约定目标，不发布。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-merge-merge" data-term="merge" href="#term-merge"><b lang="en">Merge</b> <span>合并</span></a><a class="term-tag" id="tag-merge-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a><a class="term-tag" id="tag-merge-checks" data-term="checks" href="#term-checks"><b lang="en">Checks</b> <span>自动检查结果</span></a><a class="term-tag" id="tag-merge-actions" data-term="actions" href="#term-actions"><b lang="en">GitHub Actions</b> <span>自动工作流平台</span></a><a class="term-tag" id="tag-merge-issue" data-term="issue" href="#term-issue"><b lang="en">Issue</b> <span>问题或建议记录</span></a><a class="term-tag" id="tag-merge-comment" data-term="comment" href="#term-comment"><b lang="en">Comment</b> <span>评论／补充说明</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-merge" tabindex="0">我已验收<mark>【PR 链接】</mark>的<mark>【确认通过的功能或结果】</mark>，同意<a class="word" id="word-merge-0" data-term="merge" href="#term-merge">合并（Merge）</a>到约定目标分支。
-先核对远端仍是我验收过的 <a class="word" id="word-merge-1" data-term="hash" href="#term-hash">提交（Commit Hash）</a>，目标分支和改动范围正确。检查 PR 的 <a class="word" id="word-merge-2" data-term="checks" href="#term-checks">Checks</a>：哪些检查实际运行、结果怎样、是否属于本项目必需项。<a class="word" id="word-merge-3" data-term="actions" href="#term-actions">GitHub Actions</a>是运行自动工作流的平台，Checks 是检查结果，不能混为一谈；没有设置检查、存在跳过或尚未验证的地方要如实说明，不把“没有失败”当通过。
-提交已变、存在阻断问题或合并会触发未授权上线时，先报告，不擅自换成最新版本或绕过规则。
-条件满足后完成合并，给我原 PR、目标分支和合并后准确提交链接。
-回报关联 <a class="word" id="word-merge-4" data-term="issue" href="#term-issue">Issue</a>的状态。我已同意关闭的，先核实问题已解决且符合项目关闭条件，再补写 <a class="word" id="word-merge-5" data-term="comment" href="#term-comment">Comment（评论）</a>，记录修复提交和验证依据后关闭。若按项目约定仍需发版、另一版本修复或后续验收，保留打开并说明。评论只是补充记录，不代表批准代码或合并。
-本次不自动删除分支、不发布、不部署。</blockquote>
+核对远端仍为已验收的<a class="word" id="word-merge-1" data-term="hash" href="#term-hash">提交（Commit Hash）</a>，复核独立评审的处理情况、目标分支与范围，查看<a class="word" id="word-merge-2" data-term="checks" href="#term-checks">Checks</a>哪些已通过、跳过或尚未运行，以及项目的必需检查；<a class="word" id="word-merge-3" data-term="actions" href="#term-actions">GitHub Actions</a>运行工作流，Checks 呈现检查结果。
+核查合并的自动工作流影响，条件满足后合并，回报 PR、目标分支与准确提交链接。
+已授权关闭的关联<a class="word" id="word-merge-4" data-term="issue" href="#term-issue">Issue</a>，在确认修复与项目关闭条件满足后，用<a class="word" id="word-merge-5" data-term="comment" href="#term-comment">Comment（评论）</a>补写修复提交和验证依据再关闭，其余说明待办。
+仅合并已验收提交并按已有授权处理 Issue，不删分支、发布或部署，提交变化、阻断问题或未授权上线与计费先交我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>确认 PR 确实合并、目标分支提交已核实。想让使用者拿到版本，还需要选择相应发布或上线任务。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-merge-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a><a data-context id="next-merge-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-merge" id="copy-merge">复制</button></article>
@@ -294,13 +324,14 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-release-plan-pages" data-term="pages" href="#term-pages"><b lang="en">GitHub Pages</b> <span>静态网站托管</span></a><a class="term-tag" id="tag-release-plan-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-release-plan-license" data-term="license" href="#term-license"><b lang="en">License</b> <span>使用许可</span></a><a class="term-tag" id="tag-release-plan-noreply" data-term="noreply" href="#term-noreply"><b lang="en">noreply Email</b> <span>GitHub 隐私邮箱</span></a><a class="term-tag" id="tag-release-plan-version" data-term="version" href="#term-version"><b lang="en">Version</b> <span>版本号</span></a><a class="term-tag" id="tag-release-plan-semver" data-term="semver" href="#term-semver"><b lang="en">SemVer</b> <span>语义化版本号</span></a><a class="term-tag" id="tag-release-plan-tag" data-term="tag" href="#term-tag"><b lang="en">Tag</b> <span>版本标签</span></a><a class="term-tag" id="tag-release-plan-release" data-term="release" href="#term-release"><b lang="en">Release</b> <span>发行版</span></a><a class="term-tag" id="tag-release-plan-notes" data-term="notes" href="#term-notes"><b lang="en">Changelog / Release Notes</b> <span>更新说明</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-release-plan" tabindex="0">项目与已验收成果：<mark>【项目位置／PR 或提交链接】</mark>。
 这次给<mark>【自己／指定的人／公众】</mark>使用，希望<mark>【本机文件或程序、源码下载、静态网站或线上服务；拿不准请推荐】</mark>。
-请检查当前准备情况，给我一份可以据此决定如何交付的方案：
-1. 选择合适的交付形式，解释是否需要构建、安装包、<a class="word" id="word-release-plan-0" data-term="pages" href="#term-pages">GitHub Pages</a>或服务器。只有本机使用时不必上传 GitHub；只保存源码不必创建 Release。公开或私有另按已确认范围处理，使用 Pages 则是在让静态网站上线。
-2. 核对<a class="word" id="word-release-plan-1" data-term="readme" href="#term-readme">README.md</a>是否讲清用途、依赖、打开／安装、使用和限制。
-3. 核对现有<a class="word" id="word-release-plan-2" data-term="license" href="#term-license">License</a>、第三方许可与署名；沿用已确认的许可，不默认改 MIT 或把公开等同于开源。需要我决定时给具体建议。
-4. 检查作者信息及邮箱隐私，必要时说明账户实际的<a class="word" id="word-release-plan-3" data-term="noreply" href="#term-noreply">GitHub noreply 邮箱</a>，不编造身份或要求公开私人邮箱。
-5. 明确准确源码、<a class="word" id="word-release-plan-4" data-term="version" href="#term-version">版本号（Version）</a>与交付物的对应；适用时建议<a class="word" id="word-release-plan-5" data-term="semver" href="#term-semver">SemVer</a>、<a class="word" id="word-release-plan-6" data-term="tag" href="#term-tag">Tag</a>、<a class="word" id="word-release-plan-7" data-term="release" href="#term-release">Release</a>、<a class="word" id="word-release-plan-8" data-term="notes" href="#term-notes">更新说明（Changelog / Release Notes）</a>及附件。说明自动发布或计费影响。
-列出已经具备、还缺什么、推荐执行哪一个发布任务。本次只检查并给方案，不修改文件、不打标签、不发布、不上线。</blockquote>
+请检查并推荐交付方案：
+1. 选择适合的形式，解释构建、安装包、<a class="word" id="word-release-plan-0" data-term="pages" href="#term-pages">GitHub Pages</a>或服务器的实际需要，区分源码保存、发布下载和网站上线。
+2. 核对 <a class="word" id="word-release-plan-1" data-term="readme" href="#term-readme">README.md</a> 是否讲清用途、依赖、打开或安装、使用和限制。
+3. 核对既有 <a class="word" id="word-release-plan-2" data-term="license" href="#term-license">License</a>、第三方条款和署名，说明本次可分发范围。
+4. 核对作者与提交者身份及邮箱隐私，采用账户实际提供的<a class="word" id="word-release-plan-3" data-term="noreply" href="#term-noreply">GitHub noreply 邮箱</a>并检查待发布历史。
+5. 对齐源码、<a class="word" id="word-release-plan-4" data-term="version" href="#term-version">版本号（Version）</a>与交付文件，按需采用 <a class="word" id="word-release-plan-5" data-term="semver" href="#term-semver">SemVer</a>、<a class="word" id="word-release-plan-6" data-term="tag" href="#term-tag">Tag</a>、<a class="word" id="word-release-plan-7" data-term="release" href="#term-release">Release</a>、<a class="word" id="word-release-plan-8" data-term="notes" href="#term-notes">更新说明（Changelog / Release Notes）</a>及附件，查明自动发布与计费影响。
+列出已具备、缺口和推荐执行的发布任务。
+本次只检查并给方案，不改文件、许可或可见性，不打标签、发布或上线。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>看清交付给谁、通过什么入口、拿到哪一版。需要补文档或改源码时先完成相应改动和检查，再发布已验收版本。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-release-plan-deliver-local" href="#deliver-local">6.2 只在本机使用，整理好文件和打开方法</a><a data-context id="next-release-plan-publish" href="#publish">6.3 把已验收版本发布成 GitHub 下载版</a><a data-context id="next-release-plan-deploy" href="#deploy">6.4 让这个静态网站或服务上线</a><a data-context id="next-release-plan-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-release-plan" id="copy-release-plan">复制</button></article>
@@ -309,12 +340,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给项目位置、已验收版本和使用设备。不知道是否需要安装包，可以让助手根据项目推荐最简单的交付方式。</p>
 <p class="guide example"><strong>例如</strong>植物记录给我自己用，请确定下次打开的入口，并确认原来的日期不会丢。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-deliver-local-build" data-term="build" href="#term-build"><b lang="en">Build</b> <span>构建</span></a><a class="term-tag" id="tag-deliver-local-artifact" data-term="artifact" href="#term-artifact"><b lang="en">Artifact</b> <span>构建产物／交付文件</span></a><a class="term-tag" id="tag-deliver-local-secret" data-term="secret" href="#term-secret"><b lang="en">Secret / API Key</b> <span>密码／令牌／密钥</span></a><a class="term-tag" id="tag-deliver-local-backup" data-term="backup" href="#term-backup"><b lang="en">Backup</b> <span>备份</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-deliver-local" tabindex="0">请把<mark>【项目位置及已验收的版本】</mark>准备成适用于<mark>【设备／系统】</mark>的本机交付。
-先核实准确源码和现有资料，选择最简单可靠的形式：能直接打开的文件就不要硬做安装包；需要<a class="word" id="word-deliver-local-0" data-term="build" href="#term-build">构建（Build）</a>时生成对应<a class="word" id="word-deliver-local-1" data-term="artifact" href="#term-artifact">交付文件（Artifact）</a>。
-使用独立输出位置，保留原项目、真实配置和数据。检查有没有混入<a class="word" id="word-deliver-local-2" data-term="secret" href="#term-secret">密码、令牌或密钥（Secret / API Key）</a>。
-换一个独立目录，只用交给我的文件，按项目说明实际打开，使用测试资料完成关键操作，关闭后再打开。说明还需要哪些外部工具或服务，以及哪些功能无法离线使用。
-给我交付路径、下次打开和关闭的方法、测试结果、未解决事项，以及独有数据的保存和<a class="word" id="word-deliver-local-3" data-term="backup" href="#term-backup">备份（Backup）</a>位置。若还得改源码或说明，先列明缺口再回到开发检查，不偷偷改变已验收版本。
-本次只交付本机成果，不推送、不发布到 GitHub、不部署。</blockquote>
+<blockquote class="prompt-text" id="prompt-deliver-local" tabindex="0">请把<mark>【项目位置及已验收版本】</mark>整理成适用于<mark>【设备／系统】</mark>的本机交付。
+核实准确源码，选择最简单可靠的形式，需要<a class="word" id="word-deliver-local-0" data-term="build" href="#term-build">构建（Build）</a>时在独立输出位置生成<a class="word" id="word-deliver-local-1" data-term="artifact" href="#term-artifact">交付文件（Artifact）</a>，检查是否混入<a class="word" id="word-deliver-local-2" data-term="secret" href="#term-secret">密码、令牌或密钥（Secret / API Key）</a>。
+换一个独立目录，只用交付文件按说明实际打开，用测试资料完成关键操作并关闭重开，说明外部工具、服务和离线限制。
+回报交付路径、打开与关闭方法、测试结果、缺口，以及独有数据的保存与<a class="word" id="word-deliver-local-3" data-term="backup" href="#term-backup">备份（Backup）</a>位置。
+本次只交付本机文件，不推送、发布到 GitHub 或部署，保留原项目和真实数据，需改已验收源码时先回报缺口。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>关掉开发工具后再按交付说明打开一次。源码目录能跑，不能证明交付包或离线文件也能跑。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-deliver-local-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a><a data-context id="next-deliver-local-expectation-gap" href="#expectation-gap">7.1 实际效果不是我想要的，先核对差在哪里</a><a data-context id="next-deliver-local-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a></nav>
 </div></details><button class="copy" data-copy="prompt-deliver-local" id="copy-deliver-local">复制</button></article>
@@ -323,11 +353,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给仓库地址，写清已经验收的成果、确认的版本或发布方案，以及让谁下载。助手负责核对准确提交和附件来源，不需要你猜提交号。</p>
 <p class="guide example"><strong>例如</strong>按已确认的源码发行方案，把验收通过的植物记录版本发布为 GitHub Release，不上线网站。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-publish-artifact" data-term="artifact" href="#term-artifact"><b lang="en">Artifact</b> <span>构建产物／交付文件</span></a><a class="term-tag" id="tag-publish-tag" data-term="tag" href="#term-tag"><b lang="en">Tag</b> <span>版本标签</span></a><a class="term-tag" id="tag-publish-release" data-term="release" href="#term-release"><b lang="en">Release</b> <span>发行版</span></a><a class="term-tag" id="tag-publish-notes" data-term="notes" href="#term-notes"><b lang="en">Changelog / Release Notes</b> <span>更新说明</span></a><a class="term-tag" id="tag-publish-deploy" data-term="deploy" href="#term-deploy"><b lang="en">Deploy</b> <span>部署／上线</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-publish" tabindex="0">我同意按已确认的发布方案，在<mark>【GitHub 仓库】</mark>发布<mark>【已验收成果及确认的版本／交付形式】</mark>。
-先核对准确提交、许可和第三方要求、README、作者信息与邮箱隐私，以及本次公开范围；核对自动工作流是否会引起未授权上线或计费。
-确认所需<a class="word" id="word-publish-0" data-term="artifact" href="#term-artifact">附件（Artifact）</a>来自该提交并实际复验，不能把开发目录的成功当作附件成功。若缺文件、测试失败或需要改源码／版本文件，先报告并回开发检查，不在发布步骤偷偷改动。
-条件满足后，为准确提交使用已确认的<a class="word" id="word-publish-1" data-term="tag" href="#term-tag">Tag</a>，创建<a class="word" id="word-publish-2" data-term="release" href="#term-release">GitHub Release</a>，写清<a class="word" id="word-publish-3" data-term="notes" href="#term-notes">更新说明</a>、限制、下载与使用方法。保留既有版本，不移动已发布标签；不要把未同意的版本标成稳定版。
-从使用者下载入口再检查文件与版本，给我发布链接、准确提交、附件和实测结果。网站或服务<a class="word" id="word-publish-4" data-term="deploy" href="#term-deploy">部署（Deploy）</a>另行授权，本次不执行。</blockquote>
+<blockquote class="prompt-text" id="prompt-publish" tabindex="0">我同意按确认方案，在<mark>【GitHub 仓库】</mark>发布<mark>【已验收成果及版本／交付形式】</mark>。
+核对准确提交、许可、第三方要求、README、作者与提交者的隐私邮箱、公开范围及自动工作流影响。
+从准确提交准备<a class="word" id="word-publish-0" data-term="artifact" href="#term-artifact">附件（Artifact）</a>并单独复验，条件满足后使用已确认的<a class="word" id="word-publish-1" data-term="tag" href="#term-tag">Tag</a>创建<a class="word" id="word-publish-2" data-term="release" href="#term-release">GitHub Release</a>，写清<a class="word" id="word-publish-3" data-term="notes" href="#term-notes">更新说明</a>、限制、下载与使用方法。
+从使用者下载入口再检查文件与版本，回报链接、准确提交、附件和实测结果，说明与网站或服务<a class="word" id="word-publish-4" data-term="deploy" href="#term-deploy">部署（Deploy）</a>的区别。
+本次只发布已验收版本，保留源码、既有版本和已发布标签，不部署，遇缺文件、验证失败或未授权上线与计费先停下确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>确认用户下载的确实是验收版本，说明和附件完整；GitHub Release 与网站上线是不同动作。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-publish-expectation-gap" href="#expectation-gap">7.1 实际效果不是我想要的，先核对差在哪里</a><a data-context id="next-publish-feature-request" href="#feature-request">7.3 我想增加或改善一个功能</a></nav>
 </div></details><button class="copy" data-copy="prompt-publish" id="copy-publish">复制</button></article>
@@ -336,29 +366,29 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给项目位置、已验收版本和目标网站或服务，写明允许更新哪些部分。服务器账号、费用或权限还没确定时，先回到发布准备讨论。</p>
 <p class="guide example"><strong>例如</strong>将已验收的静态植物记录页面发布到指定 GitHub Pages 地址，不改其他站点。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-deploy-deploy" data-term="deploy" href="#term-deploy"><b lang="en">Deploy</b> <span>部署／上线</span></a><a class="term-tag" id="tag-deploy-pages" data-term="pages" href="#term-pages"><b lang="en">GitHub Pages</b> <span>静态网站托管</span></a><a class="term-tag" id="tag-deploy-backup" data-term="backup" href="#term-backup"><b lang="en">Backup</b> <span>备份</span></a><a class="term-tag" id="tag-deploy-migration" data-term="migration" href="#term-migration"><b lang="en">Migration</b> <span>数据迁移</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-deploy" tabindex="0">我同意把<mark>【项目及已验收版本】</mark><a class="word" id="word-deploy-0" data-term="deploy" href="#term-deploy">部署（Deploy）</a>到<mark>【GitHub Pages／指定网站托管或服务器服务】</mark>；只更新<mark>【允许范围】</mark>。
-先确认目标、准确源码、运行条件、权限和费用，检查会影响哪些真实资料及其他服务。<a class="word" id="word-deploy-1" data-term="pages" href="#term-pages">GitHub Pages</a>等静态网站也属于上线，不把上传源码自动当作已获上线许可。
-保留必要<a class="word" id="word-deploy-2" data-term="backup" href="#term-backup">备份</a>和可验证的恢复办法；涉及<a class="word" id="word-deploy-3" data-term="migration" href="#term-migration">数据迁移（Migration）</a>时先用副本演练升级和恢复。按实际风险选择隔离试跑，不强迫简单静态站点建立多余环境。
-只部署已验收内容，不临时改源码、不改其他服务或证书。风险或权限缺口先说明，不能确认恢复和目标时停在相应操作前。
-上线后从真实访问入口检查版本和关键操作；报告访问地址、实测结果、未验证项，以及怎样恢复。不要把本机预演写成线上成功。</blockquote>
+<blockquote class="prompt-text" id="prompt-deploy" tabindex="0">我同意把<mark>【项目及已验收版本】</mark><a class="word" id="word-deploy-0" data-term="deploy" href="#term-deploy">部署（Deploy）</a>到<mark>【GitHub Pages／指定托管或服务器】</mark>，本次更新<mark>【允许范围】</mark>。
+核实目标、准确源码、运行条件、权限、费用及受影响的资料和服务，<a class="word" id="word-deploy-1" data-term="pages" href="#term-pages">GitHub Pages</a>静态网站也按上线核查。
+按实际风险准备<a class="word" id="word-deploy-2" data-term="backup" href="#term-backup">备份</a>和恢复办法；涉及<a class="word" id="word-deploy-3" data-term="migration" href="#term-migration">数据迁移（Migration）</a>时先用副本演练升级与恢复，再执行已确认部署。
+从真实访问入口检查版本和关键操作，回报地址、实测、未验证项及恢复方法。
+仅部署已验收内容，保留范围外服务、源码和真实数据，目标、恢复或权限不明确及超出已确认费用时先与我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>使用真正的网址或用户入口核对。涉及真实数据时，确认旧资料仍在、恢复办法实际可用。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-deploy-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-deploy-expectation-gap" href="#expectation-gap">7.1 实际效果不是我想要的，先核对差在哪里</a><a data-context id="next-deploy-recovery-plan" href="#recovery-plan">7.8 改坏了，先帮我评估怎样安全恢复</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-deploy-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-deploy-expectation-gap" href="#expectation-gap">7.1 实际效果不是我想要的，先核对差在哪里</a><a data-context id="next-deploy-recovery-plan" href="#recovery-plan">7.10 改坏了，先帮我评估怎样安全恢复</a></nav>
 </div></details><button class="copy" data-copy="prompt-deploy" id="copy-deploy">复制</button></article>
 </section>
 <section class="step" id="iterate" tabindex="-1">
-<div class="section-heading"><span class="chapter-number">07</span><h2>迭代</h2></div><p class="section-description">直接从使用中遇到的问题、功能或界面想法开始。</p>
+<div class="section-heading"><span class="chapter-number">07</span><h2>迭代</h2></div><p class="section-description">从使用问题或新想法出发：确认方案 → 开发提 PR → 独立审查和测试 → 汇总拍板 → 原 PR 补改 → 复审验收并授权合并；核心要求变化同步规格。交付新版回到 06 发布，暂不发布就收工保存。</p>
 <article class="task" id="expectation-gap" data-action="inspect" data-number="7.1" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.1</span>实际效果不是我想要的，先核对差在哪里</h3><span class="action">先核查</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>程序能运行，但结果、流程或体验没有满足真实需求；不确定是没理解还是程序错。</p>
 <p class="guide fill"><strong>怎样填</strong>先给项目名称及仓库地址或本机路径，再分别写你原本想达到的效果、实际使用的结果，以及必须保留的功能或数据。版本不清楚可以让助手查。</p>
 <p class="guide example"><strong>例如</strong>浇水日期能保存，但我看不出哪盆最久没浇；先检查已有说明和界面，不急着写代码。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-expectation-gap-acceptance" data-term="acceptance" href="#term-acceptance"><b lang="en">Acceptance Criteria</b> <span>验收标准</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-expectation-gap" tabindex="0">项目：<mark>【项目名称及仓库或本机路径】</mark>。
-我原本希望<mark>【预期目的和使用方式】</mark>，实际使用时<mark>【看到的结果或不方便之处】</mark>。请保留<mark>【不能改变的功能／数据】</mark>。
-先查当前版本、规格和相关源码，区分未实现的已定需求、新出现的需求，以及操作或设置问题。不预设一定是 Bug。
-用我的实际场景说明差距、核实依据和还没验证的部分，推荐最小而完整的改进范围及<a class="word" id="word-expectation-gap-0" data-term="acceptance" href="#term-acceptance">验收标准</a>。
-需要我选择的取舍请解释影响并给建议。本次只核查、提出方案，不改代码、不提交或推送；意见确认后再开工。</blockquote>
+我原本希望<mark>【目的和使用方式】</mark>，实际使用时<mark>【结果或不方便之处】</mark>，必须保留<mark>【功能／数据】</mark>。
+查当前版本、规格与相关源码，区分尚未实现的既定需求、新需求和操作或设置问题，用实际场景说明差距、依据与未验证部分。
+推荐最小完整的改进范围和<a class="word" id="word-expectation-gap-0" data-term="acceptance" href="#term-acceptance">验收标准</a>，指出哪些已确认核心要求需要更新到 SPEC.md，解释仍需我选择的取舍并给建议。
+本次只核查和提出方案，保留项目与真实资料，不改代码、提交或推送。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>先确认“我们想做的事是否相同”。一个技术上正常的程序也可能没有满足真正目的。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-expectation-gap-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-expectation-gap-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-expectation-gap-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-expectation-gap-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-expectation-gap-update-spec" href="#update-spec">7.9 把已确认的新核心要求补进 SPEC</a><a data-context id="next-expectation-gap-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-expectation-gap-issue" href="#issue">7.8 先把问题、功能或 UI 建议记下来</a></nav>
 </div></details><button class="copy" data-copy="prompt-expectation-gap" id="copy-expectation-gap">复制</button></article>
 <article class="task" id="reproduce" data-action="inspect" data-number="7.2" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.2</span>程序出错了，先找原因再修</h3><span class="action">先核查</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>报错、数据不对、启动失败或原本正常的功能坏了。无需先会读报错堆栈。</p>
@@ -367,11 +397,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-reproduce-log" data-term="log" href="#term-log"><b lang="en">Log</b> <span>运行日志</span></a><a class="term-tag" id="tag-reproduce-test-data" data-term="test-data" href="#term-test-data"><b lang="en">Test Data</b> <span>测试数据</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-reproduce" tabindex="0">项目：<mark>【仓库／本机路径；版本不清楚请帮我核对】</mark>。
 我做了<mark>【出错前的操作】</mark>，预期<mark>【结果】</mark>，实际<mark>【异常或报错】</mark>。
-先读相关源码和必要<a class="word" id="word-reproduce-0" data-term="log" href="#term-log">日志（Log）</a>，用<a class="word" id="word-reproduce-1" data-term="test-data" href="#term-test-data">测试数据</a>尝试复现；能复现就找最少操作步骤。以前正常过就比较相关版本，首次启动失败就检查启动条件。
-把事实、可能原因和未验证项分开，说明如何确认根本原因及最小修复范围。涉及真实资料时先说明安全验证办法，不拿正式数据试破坏性操作。
-无法复现就告诉我还缺什么，不把猜测当定位完成。给方案和验收办法，本次不改代码、不推送。</blockquote>
+先查相关源码与<a class="word" id="word-reproduce-0" data-term="log" href="#term-log">日志（Log）</a>，在隔离副本用<a class="word" id="word-reproduce-1" data-term="test-data" href="#term-test-data">测试数据</a>复现，找最少步骤；以前正常过就比较版本，首次启动失败就查启动条件。
+说明事实、可能原因、未验证项及确认根因的方法，给最小修复方案和验收办法，未复现时列出还缺的信息。
+本次只诊断和隔离测试，不改代码或推送，保留真实资料，外部写入与费用先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>确认 AI 真的试到了你遇到的现象。修复方案确认后，实施任务会要求复现、修复和相关回归检查。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-reproduce-issue" href="#issue">7.7 先把问题、功能或 UI 建议记下来</a><a data-context id="next-reproduce-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-reproduce-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-reproduce-issue" href="#issue">7.8 先把问题、功能或 UI 建议记下来</a><a data-context id="next-reproduce-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-reproduce-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-reproduce" id="copy-reproduce">复制</button></article>
 <article class="task" id="feature-request" data-action="inspect" data-number="7.3" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.3</span>我想增加或改善一个功能</h3><span class="action">先核查</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>使用后有新想法，或希望减少麻烦；不需要编造报错和 Bug 复现。</p>
@@ -381,79 +411,104 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <blockquote class="prompt-text" id="prompt-feature-request" tabindex="0">项目：<mark>【仓库或本机路径】</mark>。
 使用场景：<mark>【什么时候、谁需要做什么】</mark>。
 我希望<mark>【新增或改善的功能与预期效果】</mark>，必须保留<mark>【原功能、数据和限制】</mark>。
-请先读规格和现有源码，核对当前版本是否已有办法，推荐最小完整的改动范围，说明好处、代价与可能影响。
-给我能亲手检查的<a class="word" id="word-feature-request-0" data-term="acceptance" href="#term-acceptance">验收标准</a>；有界面取舍时先给容易理解的预览建议。没有 Bug 就不要编造故障复现。
-将已明确的内容与需要我决定的取舍分开。本次先评估，不改文件、不创建 Issue、不推送；需要记录或实施时我再选择对应任务。</blockquote>
+先读规格与源码，核对当前版本已有办法，推荐最小完整改动，解释好处、代价及影响，给我能亲手核对的<a class="word" id="word-feature-request-0" data-term="acceptance" href="#term-acceptance">验收标准</a>和必要预览建议。
+列出待我决定的取舍，以及确认后应补入 SPEC.md 的核心要求或规则。
+本次只评估，不改文件、创建 Issue 或推送。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>需求应该描述“想得到什么”，不要求你预先决定数据库、函数或分支。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-feature-request-prototype" href="#prototype">3.2 先看界面草图，再决定怎样做</a><a data-context id="next-feature-request-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-feature-request-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-feature-request-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-feature-request-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-feature-request-update-spec" href="#update-spec">7.9 把已确认的新核心要求补进 SPEC</a><a data-context id="next-feature-request-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-feature-request-issue" href="#issue">7.8 先把问题、功能或 UI 建议记下来</a></nav>
 </div></details><button class="copy" data-copy="prompt-feature-request" id="copy-feature-request">复制</button></article>
 <article class="task" id="ui-change" data-action="inspect" data-number="7.4" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.4</span>我想调整界面、排版或操作体验</h3><span class="action">先核查</span></summary><div class="task-body">
-<p class="guide when"><strong>什么时候用</strong>界面不够美观、信息难找、按钮难点，或想换一套展示方式。</p>
+<p class="guide when"><strong>什么时候用</strong>界面不够美观、信息难找或操作不便，准备先看一套新界面，再决定是否实施。</p>
 <p class="guide fill"><strong>怎样填</strong>给项目位置和具体页面，说明哪里难看、难找或不好操作，以及你希望的效果。可以附截图或参考图；没有图就描述一次实际使用过程。</p>
 <p class="guide example"><strong>例如</strong>植物名称和日期层次不清，手机按钮太挤；想更清楚简洁，保存行为和数据格式不变。</p>
 
 <blockquote class="prompt-text" id="prompt-ui-change" tabindex="0">项目和界面：<mark>【仓库／本机路径、页面或操作位置】</mark>。
-我不满意<mark>【当前排版、颜色或操作问题】</mark>，希望<mark>【期望效果；可附参考图】</mark>。
-请先查看现有界面、规格和相关实现，用实际使用场景指出哪些调整最有帮助，推荐一套范围明确的方案；必要时先做独立预览。
-保留<mark>【原功能、数据、兼容和其他限制】</mark>。根据这个界面检查窄屏、字号、键盘操作及原有交互，不为美观牺牲可读性和可用性。
-说明怎样比较改前改后、怎样亲手验收，以及哪些只是在预览中。先给建议，不替换正式界面、不改业务代码、不推送。</blockquote>
-<p class="guide look"><strong>收到回复怎么看</strong>明确哪些是视觉调整、哪些会改变操作或功能。预览好看之后，还要实际试用。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-ui-change-prototype" href="#prototype">3.2 先看界面草图，再决定怎样做</a><a data-context id="next-ui-change-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-ui-change-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+我不满意<mark>【排版、颜色或操作问题】</mark>，希望<mark>【期望效果；可附参考图】</mark>，必须保留<mark>【原功能、数据及兼容要求】</mark>。
+先读规格和相关实现，列清必须保留的功能入口和信息，用模拟数据在独立位置制作一至两套可查看的界面预览，兼顾窄屏、大字号、明暗和键盘操作。
+给我查看与比较的方法，说明新布局如何承接原有操作，以及有哪些取舍；我确认视觉后，再以定稿界面为蓝本衔接功能代码并做回归验证，核心要求变化同步 SPEC.md。
+本次只出独立预览，不替换正式界面、改业务代码或推送，保留真实数据并等待我确认视觉。</blockquote>
+<p class="guide look"><strong>收到回复怎么看</strong>先亲眼查看布局、信息层次与操作入口。认可后回复“按这套预览实施”，再用开工或继续修改任务完成代码与回归测试。</p>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-ui-change-prototype" href="#prototype">3.2 先看界面草图，再决定怎样做</a><a data-context id="next-ui-change-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-ui-change-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-ui-change" id="copy-ui-change">复制</button></article>
 <article class="task" id="iterate-implement" data-action="pr" data-number="7.5" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.5</span>意见已确认，开始修改并提交 PR</h3><span class="action">开发并提 PR</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>你已经和助手讨论清楚问题，看过必要的核查或评审，并决定这次修改哪些内容，允许做到 PR 为止。这里可以直接复制完整指令。</p>
-<p class="guide fill"><strong>怎样填</strong>第一处给仓库地址或本机路径，第二处贴你已经同意实施的修改清单。可以附任务书、纪要或 Issue 链接；没有 Issue 也能开工。同一对话已说清的内容可以直接引用。</p>
-<p class="guide example"><strong>例如</strong>项目 cloud-mk/agentic-player-one。只实施我已确认的 GPT 改版方案，不改 Gemini；完成验证后提 PR，停在合并前。</p>
-<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-iterate-implement-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-iterate-implement-pr" data-term="pr" href="#term-pr"><b lang="en">Pull Request / PR</b> <span>合并请求</span></a><a class="term-tag" id="tag-iterate-implement-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-iterate-implement-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-iterate-implement-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a><a class="term-tag" id="tag-iterate-implement-draft" data-term="draft" href="#term-draft"><b lang="en">Draft PR</b> <span>草稿合并请求</span></a><a class="term-tag" id="tag-iterate-implement-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-iterate-implement-actions" data-term="actions" href="#term-actions"><b lang="en">GitHub Actions</b> <span>自动工作流平台</span></a><a class="term-tag" id="tag-iterate-implement-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a></div></div>
+<p class="guide fill"><strong>怎样填</strong>给仓库地址或本机路径，贴上你已同意的修改清单，可以引用同一对话的共识，或附任务书、多方讨论、Issue 链接。</p>
+<p class="guide example"><strong>例如</strong>给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-iterate-implement-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-iterate-implement-pr" data-term="pr" href="#term-pr"><b lang="en">Pull Request / PR</b> <span>合并请求</span></a><a class="term-tag" id="tag-iterate-implement-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-iterate-implement-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-iterate-implement-actions" data-term="actions" href="#term-actions"><b lang="en">GitHub Actions</b> <span>自动工作流平台</span></a><a class="term-tag" id="tag-iterate-implement-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-iterate-implement-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a><a class="term-tag" id="tag-iterate-implement-draft" data-term="draft" href="#term-draft"><b lang="en">Draft PR</b> <span>草稿合并请求</span></a><a class="term-tag" id="tag-iterate-implement-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-iterate-implement" tabindex="0">项目：<mark>【仓库地址或本机项目位置】</mark>。
-我已确认实施：<mark>【我同意的修改清单；可附规格、纪要或 Issue 链接】</mark>。
-请先核对现有源码、项目规格、当前提交与未保存的改动，只实施确认项，保留其他功能和数据。自行确定合适起点，使用独立 <a class="word" id="word-iterate-implement-0" data-term="branch" href="#term-branch">开发分支（Branch）</a>。如果已经有处理这件事的开放 <a class="word" id="word-iterate-implement-1" data-term="pr" href="#term-pr">PR（Pull Request）</a>，就更新原 PR，不重复新建；PR 已经关闭时，先说明情况，不自行重开。
-完成开发和实际测试，检查原有功能。修 Bug 先复现目标问题，再修复并补<a class="word" id="word-iterate-implement-2" data-term="regression" href="#term-regression">回归测试</a>；功能和 UI 调整按预期效果验证，不编造故障。必要时同步项目说明与获准变更的规格。
-检查通过后 <a class="word" id="word-iterate-implement-3" data-term="commit" href="#term-commit">提交（Commit）</a>、<a class="word" id="word-iterate-implement-4" data-term="push" href="#term-push">推送（Push）</a>，创建或更新 PR。Commit 保存本机改动，Push 把提交传到远端，PR 用来审查并讨论这批改动，三者不等于合并或发版。已有 <a class="word" id="word-iterate-implement-5" data-term="draft" href="#term-draft">Draft PR（草稿合并请求）</a>时，核对尚未完成的事项，完成实现和验证后再标为可评审。
-推送前核对 <a class="word" id="word-iterate-implement-6" data-term="diff" href="#term-diff">Diff</a>，确认没有无关或私密内容，并查看 <a class="word" id="word-iterate-implement-7" data-term="actions" href="#term-actions">GitHub Actions</a>等自动工作流是否会触发上线或计费；没有相应授权就停在该操作前说明。
-报告实际改动、测试结果、未验证和未解决事项、<a class="word" id="word-iterate-implement-8" data-term="hash" href="#term-hash">提交号（Commit Hash）</a>及 PR 链接，再给两三步我能照做的验收方法。如果必须扩大修改范围，或者可能损坏、丢失资料，先和我确认。
-本次停在 PR，不合并、不发布、不部署。</blockquote>
+我已确认实施：<mark>【修改清单；可附规格、多方讨论或 Issue 链接】</mark>。
+先读项目说明、规格和源码，核对当前提交与已有修改，选择合适起点，在独立<a class="word" id="word-iterate-implement-0" data-term="branch" href="#term-branch">开发分支（Branch）</a>实施；已有相关开放<a class="word" id="word-iterate-implement-1" data-term="pr" href="#term-pr">PR（Pull Request）</a>时继续更新原 PR。
+完成开发并实际测试：Bug 验证原问题并补<a class="word" id="word-iterate-implement-2" data-term="regression" href="#term-regression">回归测试</a>，功能和 UI 按约定效果及原有功能验收；已确认的核心要求、规则或验收标准变化，一并更新 SPEC.md 和必要说明。
+核对<a class="word" id="word-iterate-implement-3" data-term="diff" href="#term-diff">Diff</a>和提交身份的隐私设置，检查<a class="word" id="word-iterate-implement-4" data-term="actions" href="#term-actions">GitHub Actions</a>等自动工作流的影响，通过后<a class="word" id="word-iterate-implement-5" data-term="commit" href="#term-commit">提交（Commit）</a>、<a class="word" id="word-iterate-implement-6" data-term="push" href="#term-push">推送（Push）</a>并创建或更新 PR；前者保存本机版本，后者同步到远端，PR 留给独立审查，已有<a class="word" id="word-iterate-implement-7" data-term="draft" href="#term-draft">Draft PR（草稿合并请求）</a>在实现和验证完成后标为可评审。
+回报改动、实测与未验证项、未解决问题、<a class="word" id="word-iterate-implement-8" data-term="hash" href="#term-hash">提交号（Commit Hash）</a>和 PR 链接，附两三步我能照做的验收方法。
+本次做到 PR 为止，不合并、发布或部署，保留无关改动和真实数据，扩大范围、资料损失或未授权上线与计费前先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>点开 PR 看改动范围，再按步骤验收。先确认真正实现了你的目标；测试绿灯本身不等于需求已满足。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-iterate-implement-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-iterate-implement-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-iterate-implement-pr-update" href="#pr-update">7.6 按反馈继续修改这份 PR</a><a data-context id="next-iterate-implement-merge" href="#merge">5.4 我已验收，授权合并这份 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-iterate-implement-iterate-review" href="#iterate-review">7.6 PR 已提交，请另一位 AI 独立审查并测试</a><a data-context id="next-iterate-implement-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-iterate-implement-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-iterate-implement-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-iterate-implement-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a><a data-context id="next-iterate-implement-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-iterate-implement" id="copy-iterate-implement">复制</button></article>
-<article class="task" id="pr-update" data-action="pr-update" data-number="7.6" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.6</span>按反馈继续修改这份 PR</h3><span class="action">补改同一 PR</span></summary><div class="task-body">
-<p class="guide when"><strong>什么时候用</strong>已有进行中的 PR，审查或亲手试用又发现需要改进的地方。</p>
-<p class="guide fill"><strong>怎样填</strong>给原 PR 链接，列出你已经同意继续处理的反馈。引用会议纪要或 Issue 时附可访问的链接，不要只写一个没有出处的编号。</p>
+<article class="task" id="iterate-review" data-action="review-pr" data-number="7.6" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.6</span>PR 已提交，请另一位 AI 独立审查并测试</h3><span class="action">独立评审并留 Comment</span></summary><div class="task-body">
+<p class="guide when"><strong>什么时候用</strong>PR 已发出、尚未并入主线，需要独立检查实现、此前共识与实际效果。把这条交给没有参与编写的助手。</p>
+<p class="guide fill"><strong>怎样填</strong>给项目与 PR 链接，附已确认的修改清单或多方讨论；同一对话可引用已确认材料，没有额外材料就按项目文档核对。</p>
+<p class="guide example"><strong>例如</strong>独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-iterate-review-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-iterate-review-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-iterate-review-diff" data-term="diff" href="#term-diff"><b lang="en">Diff</b> <span>改动对比</span></a><a class="term-tag" id="tag-iterate-review-review" data-term="review" href="#term-review"><b lang="en">Code Review</b> <span>代码审查</span></a><a class="term-tag" id="tag-iterate-review-security" data-term="security" href="#term-security"><b lang="en">Security</b> <span>安全检查</span></a><a class="term-tag" id="tag-iterate-review-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-iterate-review-comment" data-term="comment" href="#term-comment"><b lang="en">Comment</b> <span>评论／补充说明</span></a></div></div>
+<blockquote class="prompt-text" id="prompt-iterate-review" tabindex="0">请独立评审<mark>【项目／仓库】</mark>的 PR<mark>【链接】</mark>。
+结合 <a class="word" id="word-iterate-review-0" data-term="readme" href="#term-readme">README.md</a>、<a class="word" id="word-iterate-review-1" data-term="spec" href="#term-spec">SPEC.md</a> 和我已确认的要求<mark>【修改清单、多方讨论或相关 Issue；没有额外材料就依据项目文档】</mark>，核对最新提交与<a class="word" id="word-iterate-review-2" data-term="diff" href="#term-diff">Diff</a>，逐项检查有无遗漏、理解偏差、越界改动、Bug 和旧功能退化。
+查阅源码做<a class="word" id="word-iterate-review-3" data-term="review" href="#term-review">代码审查（Code Review）</a>，结合项目用途做<a class="word" id="word-iterate-review-4" data-term="security" href="#term-security">安全检查（Security）</a>，在独立副本运行相关测试，复核原有功能的<a class="word" id="word-iterate-review-5" data-term="regression" href="#term-regression">回归测试</a>和隐私、数据保护。
+按必须修、建议改进、需我决定和未验证项给出结论，附具体位置、证据与复验方法，说明是否建议合并，并以<a class="word" id="word-iterate-review-6" data-term="comment" href="#term-comment">Comment</a>方式在 PR 提交评审意见。
+本次只做独立评审、隔离测试和发表 Comment，不修改实现或合并，涉及真实资料、外部写入或费用先与我确认。</blockquote>
+<p class="guide look"><strong>收到回复怎么看</strong>先看评审对应哪个提交、证据是什么，再决定采纳哪些。Review 的 Comment 表示提供意见，Approve 表示认可，Request changes 表示要求修改；后两种由其他有权限账号使用。评审表态不替代你的合并授权，旧行级意见可能显示 Outdated（所指代码已变化），补改后仍要复审最新提交。</p>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-iterate-review-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-iterate-review-pr-update" href="#pr-update">7.7 按已确认反馈继续修改当前成果</a><a data-context id="next-iterate-review-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-iterate-review-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-iterate-review-review-pr" href="#review-pr">5.3 PR 已提交，请另一位 AI 独立审查并测试</a></nav>
+</div></details><button class="copy" data-copy="prompt-iterate-review" id="copy-iterate-review">复制</button></article>
+<article class="task" id="pr-update" data-action="pr-update" data-number="7.7" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.7</span>按已确认反馈继续修改当前成果</h3><span class="action">继续补改</span></summary><div class="task-body">
+<p class="guide when"><strong>什么时候用</strong>试用或评审后继续补改，既适用于已有 PR，也适用于尚未上传的本机项目。</p>
+<p class="guide fill"><strong>怎样填</strong>填原 PR 链接或本机位置，再贴你已认可的具体反馈，可附多方讨论或 Issue 链接。</p>
 <p class="guide example"><strong>例如</strong>在同一植物记录 PR 中修好排序后日期显示问题，保留其他改动，更新原请求。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-pr-update-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-pr-update-regression" data-term="regression" href="#term-regression"><b lang="en">Regression Test</b> <span>回归测试</span></a><a class="term-tag" id="tag-pr-update-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-pr-update-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a><a class="term-tag" id="tag-pr-update-hash" data-term="hash" href="#term-hash"><b lang="en">Commit Hash</b> <span>提交号</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-pr-update" tabindex="0">请在<mark>【进行中的 PR 链接】</mark>中，只处理我已同意的<mark>【评审／试用反馈清单】</mark>。
-先核对最新提交、原<a class="word" id="word-pr-update-0" data-term="branch" href="#term-branch">来源分支</a>、规格和已有改动，避免覆盖别人工作；请求已关闭或范围不一致时先说明，不自行重开。
-按反馈复核问题，完成修改和相关<a class="word" id="word-pr-update-1" data-term="regression" href="#term-regression">回归测试</a>，确认旧功能与数据仍正常。新功能或 UI 意见按预期效果验证，不强造报错。
-检查通过后<a class="word" id="word-pr-update-2" data-term="commit" href="#term-commit">提交</a>并<a class="word" id="word-pr-update-3" data-term="push" href="#term-push">推送</a>到原分支，更新同一 PR，不另开重复请求；未授权的自动上线或计费影响先说明。
-给我原链接、新<a class="word" id="word-pr-update-4" data-term="hash" href="#term-hash">提交号</a>、逐项处理结果、测试与未验证项、未解决事项，以及两三步重新验收方法。
-不替我发评论、批准、合并、发布或部署。</blockquote>
+<blockquote class="prompt-text" id="prompt-pr-update" tabindex="0">当前成果：<mark>【进行中的 PR 链接，或尚未提 PR 的本机项目位置】</mark>。
+我已同意继续处理：<mark>【评审／试用反馈清单】</mark>。
+核对最新提交、原<a class="word" id="word-pr-update-0" data-term="branch" href="#term-branch">开发分支</a>、规格与已有修改，按反馈补改并做相关<a class="word" id="word-pr-update-1" data-term="regression" href="#term-regression">回归测试</a>，确认旧功能与数据仍正常；核心要求、规则或验收标准变化一并同步 SPEC.md。
+检查通过后<a class="word" id="word-pr-update-2" data-term="commit" href="#term-commit">提交</a>；已有开放 PR 时，核查自动工作流与隐私内容再<a class="word" id="word-pr-update-3" data-term="push" href="#term-push">推送</a>回原分支更新同一 PR，尚未提 PR 的只保存本机提交。
+回报逐项处理结果、<a class="word" id="word-pr-update-4" data-term="hash" href="#term-hash">新提交号</a>、原 PR 链接或本机位置、实测与未验证项，以及重新验收步骤。
+本次只完成已确认补改，不重开已关闭 PR、另开重复 PR 或擅自推送本机项目，不合并、发布或部署，保留其他工作与真实资料，范围变化或未授权上线与计费先确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>链接可以不变，提交号会更新。应重新检查受影响的行为，不能沿用旧提交的通过结论。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-pr-update-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-pr-update-audit" href="#audit">5.2 请独立 Agent 审方案或审 PR</a><a data-context id="next-pr-update-merge" href="#merge">5.4 我已验收，授权合并这份 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-pr-update-iterate-review" href="#iterate-review">7.6 PR 已提交，请另一位 AI 独立审查并测试</a><a data-context id="next-pr-update-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-pr-update-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-pr-update-merge" href="#merge">5.5 我已验收，授权合并这份 PR</a><a data-context id="next-pr-update-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a><a data-context id="next-pr-update-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-pr-update" id="copy-pr-update">复制</button></article>
-<article class="task" id="issue" data-action="record" data-number="7.7" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.7</span>先把问题、功能或 UI 建议记下来</h3><span class="action">记录建议</span></summary><div class="task-body">
+<article class="task" id="issue" data-action="record" data-number="7.8" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.8</span>先把问题、功能或 UI 建议记下来</h3><span class="action">记录建议</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>暂不想开发，但明确希望留档、跟踪或让其他人评审。没有 GitHub 仓库也可先整理草稿。</p>
 <p class="guide fill"><strong>怎样填</strong>给仓库地址或本机路径，再写简短标题和详细情况。Bug 写操作步骤、预期与实际；功能或 UI 建议写使用场景、当前不足与期望效果。</p>
 <p class="guide example"><strong>例如</strong>记录植物列表支持按最后浇水日期排序的建议；先不改代码。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-issue-issue" data-term="issue" href="#term-issue"><b lang="en">Issue</b> <span>问题或建议记录</span></a><a class="term-tag" id="tag-issue-comment" data-term="comment" href="#term-comment"><b lang="en">Comment</b> <span>评论／补充说明</span></a><a class="term-tag" id="tag-issue-secret" data-term="secret" href="#term-secret"><b lang="en">Secret / API Key</b> <span>密码／令牌／密钥</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-issue" tabindex="0">项目：<mark>【GitHub 仓库或本机项目路径；没有仓库请说明】</mark>。
-我同意记录这件事。简短主题：<mark>【标题】</mark>。
-详细说明：<mark>【Bug 的操作／预期／实际，或功能／UI 的使用场景、当前不足与期望效果】</mark>。
-已有目标仓库时，先搜索相关 <a class="word" id="word-issue-0" data-term="issue" href="#term-issue">Issues</a>，包括已关闭记录。同一主题确有新信息时，用 <a class="word" id="word-issue-1" data-term="comment" href="#term-comment">Comment（评论）</a>补充到原记录；没有新信息就只返回原链接，没有同主题再新建。使用仓库已有的合适标签。Issue 记录一件待跟踪的事，Comment 是给已有记录补充信息，不需要为每条意见另开 Issue。
-没有仓库或无法写入时，只在对话里给可用草稿，不为记建议另建仓库。移除私人资料与<a class="word" id="word-issue-2" data-term="secret" href="#term-secret">密钥</a>，不确定是否适合发出就先给我看。
-报告实际创建／补充的链接或草稿，以及怎样看进展。本次不改代码、不推送代码、不发布。</blockquote>
+<blockquote class="prompt-text" id="prompt-issue" tabindex="0">项目：<mark>【GitHub 仓库或本机项目位置】</mark>。
+我同意记录这件事，主题：<mark>【标题】</mark>。
+详细说明：<mark>【Bug 的操作／预期／实际，或功能／UI 的场景、当前不足与期望效果】</mark>。
+搜索已有相关<a class="word" id="word-issue-0" data-term="issue" href="#term-issue">Issues</a>，包括已关闭记录；同主题有新信息就用<a class="word" id="word-issue-1" data-term="comment" href="#term-comment">Comment（评论）</a>补充，无新信息返回原链接，没有同主题再新建，并使用已有合适标签。
+整理可复核的内容，移除私人资料与<a class="word" id="word-issue-2" data-term="secret" href="#term-secret">密钥</a>，回报记录链接和后续查看方法。
+本次只记录问题或建议，不改代码、推送代码或发布，发布范围不明确时先让我核对内容。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>核对真正记录了什么。Issue 表示待跟踪的事项，不表示功能已实现，也不是开工的必备前提。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-issue-reproduce" href="#reproduce">7.2 程序出错了，先找原因再修</a><a data-context id="next-issue-feature-request" href="#feature-request">7.3 我想增加或改善一个功能</a><a data-context id="next-issue-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-issue-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-issue-reproduce" href="#reproduce">7.2 程序出错了，先找原因再修</a><a data-context id="next-issue-feature-request" href="#feature-request">7.3 我想增加或改善一个功能</a><a data-context id="next-issue-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a><a data-context id="next-issue-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-issue" id="copy-issue">复制</button></article>
-<article class="task" id="recovery-plan" data-action="inspect" data-number="7.8" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.8</span>改坏了，先帮我评估怎样安全恢复</h3><span class="action">先核查</span></summary><div class="task-body">
+<article class="task" id="update-spec" data-action="documents" data-number="7.9" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.9</span>把已确认的新核心要求补进 SPEC</h3><span class="action">整理项目文档</span></summary><div class="task-body">
+<p class="guide when"><strong>什么时候用</strong>讨论后新增或改变了长期目标、核心规则、保留原则或验收标准，希望先把这些决定写进项目规格。普通 Bug 修复沿用原规格即可。</p>
+<p class="guide fill"><strong>怎样填</strong>给项目位置，贴出已经确认的新要求；说明新增、替换哪条规则，以及哪些原有原则继续保留。尚未决定的意见留在讨论里。</p>
+<p class="guide example"><strong>例如</strong>植物记录以后必须保持离线可用，新增日期排序不能丢旧记录；把这两条已确认要求补到 SPEC 的原则和验收章节。</p>
+<div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-update-spec-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a><a class="term-tag" id="tag-update-spec-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-update-spec-acceptance" data-term="acceptance" href="#term-acceptance"><b lang="en">Acceptance Criteria</b> <span>验收标准</span></a></div></div>
+<blockquote class="prompt-text" id="prompt-update-spec" tabindex="0">项目：<mark>【仓库或本机位置】</mark>。
+已确认的新核心要求：<mark>【目的、规则或验收标准变化】</mark>，继续保留：<mark>【原有原则】</mark>。
+先读现有 <a class="word" id="word-update-spec-0" data-term="spec" href="#term-spec">SPEC.md</a>、<a class="word" id="word-update-spec-1" data-term="readme" href="#term-readme">README.md</a> 和相关实现，把已确认变化写进原有对应章节，核对目标、范围与<a class="word" id="word-update-spec-2" data-term="acceptance" href="#term-acceptance">验收标准</a>是否一致，按需同步项目说明。
+回报修改位置、变更摘要及仍需我决定的冲突。
+本次只更新必要文档，不改业务代码、推送或发布，保留未获准改变的原则，出现实质冲突先与我确认。</blockquote>
+<p class="guide look"><strong>收到回复怎么看</strong>检查新要求是否写入正确章节、能否验收，以及旧原则是否仍保留。之后按已确认范围实施或继续补改，修好原本承诺的行为不需要另造新规格。</p>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-update-spec-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a><a data-context id="next-update-spec-pr-update" href="#pr-update">7.7 按已确认反馈继续修改当前成果</a><a data-context id="next-update-spec-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
+</div></details><button class="copy" data-copy="prompt-update-spec" id="copy-update-spec">复制</button></article>
+<article class="task" id="recovery-plan" data-action="inspect" data-number="7.10" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">7.10</span>改坏了，先帮我评估怎样安全恢复</h3><span class="action">先核查</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>想回到原来正常的状态，但担心丢掉后续代码或已经保存的新资料。</p>
 <p class="guide fill"><strong>怎样填</strong>给项目位置，描述上次正常时的情况、现在的问题，以及必须保留的后续修改和新资料。不知道应该回到哪一版，就让助手先查历史。</p>
 <p class="guide example"><strong>例如</strong>排序改版后旧记录显示不对，想先恢复正常，但不能丢掉今天新增的植物。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-recovery-plan-rollback" data-term="rollback" href="#term-rollback"><b lang="en">Rollback</b> <span>回滚／恢复</span></a><a class="term-tag" id="tag-recovery-plan-backup" data-term="backup" href="#term-backup"><b lang="en">Backup</b> <span>备份</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-recovery-plan" tabindex="0">项目：<mark>【仓库或本机路径】</mark>。
-我想恢复到<mark>【已知正常的行为或版本；不清楚请帮我查】</mark>，现在的问题是<mark>【现象】</mark>。必须保留<mark>【后续修改、新数据和其他内容】</mark>。
-先核对版本历史、未提交工作、真实配置与数据位置，区分撤销源码和恢复数据的影响。不要假定<a class="word" id="word-recovery-plan-0" data-term="rollback" href="#term-rollback">回滚（Rollback）</a>代码就能找回资料。
-检查是否有可用<a class="word" id="word-recovery-plan-1" data-term="backup" href="#term-backup">备份</a>，推荐最小风险的恢复方案，说明会保留、改变或失去什么，以及怎样验证。
-先给我可确认的具体方案，不重置、不删除、不改写历史、不恢复正式数据，也不推送或上线。</blockquote>
+我想恢复到<mark>【已知正常行为或版本；不清楚请帮我查】</mark>，现在<mark>【问题现象】</mark>，必须保留<mark>【后续修改、新数据和其他内容】</mark>。
+核对历史、未提交工作、配置和数据位置，分别评估源码<a class="word" id="word-recovery-plan-0" data-term="rollback" href="#term-rollback">回滚（Rollback）</a>与数据恢复，检查可用<a class="word" id="word-recovery-plan-1" data-term="backup" href="#term-backup">备份</a>。
+推荐最小风险方案，说明会保留、改变或失去什么，以及怎样验证。
+本次只评估恢复方案，不重置、删除、改写历史、恢复正式数据、推送或上线。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>先弄清哪些资料会受影响，再批准恢复。尤其不能用一次强制重置解决所有问题。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-recovery-plan-execute-recovery" href="#execute-recovery">R.7 恢复方案已确认，请执行并核验结果</a><a data-context id="next-recovery-plan-reproduce" href="#reproduce">7.2 程序出错了，先找原因再修</a></nav>
 </div></details><button class="copy" data-copy="prompt-recovery-plan" id="copy-recovery-plan">复制</button></article>
@@ -465,10 +520,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给项目位置，选择只保存本机，或者把已经获准推送的开发分支同步到 GitHub。没有允许上传时，就写“仅本机”。</p>
 <p class="guide example"><strong>例如</strong>今天先收工，只保存本机成果，告诉我下次打开哪里继续。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-save-commit" data-term="commit" href="#term-commit"><b lang="en">Commit</b> <span>提交</span></a><a class="term-tag" id="tag-save-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-save" tabindex="0">项目：<mark>【项目位置】</mark>。本次保存范围：<mark>【仅本机，或已授权同步到 GitHub 的当前开发分支】</mark>。
-核对工作区、已有修改和版本历史，只把本次可分离且检查通过的成果保存为清楚的<a class="word" id="word-save-0" data-term="commit" href="#term-commit">Commit</a>，不夹带别人的工作或私人资料；不能安全分离或验证未过时保留原状并说明。
-只有我已明确允许同步时才 <a class="word" id="word-save-1" data-term="push" href="#term-push">Push</a>当前开发分支。推送前检查是否会触发未授权上线或计费，遇到这些影响先停止该操作并说明；推送后核对远端提交，不合并或发布。真实数据、上传文件和配置另行说明怎样保留，不把 Git 当作全部资料的备份。
-在对话里简报：成果在哪里、保存了哪些、实际检查了什么、下次还缺什么材料；给必要的项目路径和提交信息。不要额外生成重复报告或写入密钥。</blockquote>
+<blockquote class="prompt-text" id="prompt-save" tabindex="0">项目：<mark>【项目位置】</mark>；保存范围：<mark>【仅本机，或已授权同步到 GitHub 当前开发分支】</mark>。
+核对工作区与历史，把本次可分离、检查通过的成果保存为清楚的<a class="word" id="word-save-0" data-term="commit" href="#term-commit">Commit</a>，说明尚未完成的工作。
+按确认范围<a class="word" id="word-save-1" data-term="push" href="#term-push">Push</a>当前开发分支，事先检查上传内容和自动工作流影响，完成后核对远端提交；真实数据、上传文件与配置另行说明保留办法。
+在对话里回报成果位置、保存状态、实际检查和下次继续所需材料。
+本次只按确认范围保存，不合并或发布，保留他人改动与独有资料，未授权上线、计费或无法安全分离的工作先和我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>下次应能找到准确项目和版本。只在聊天里说“完成”不等于文件已保存。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-save-resume-prompt" href="#resume-prompt">R.2 换电脑或换对话后，从正确版本接着做</a><a data-context id="next-save-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a></nav>
 </div></details><button class="copy" data-copy="prompt-save" id="copy-save">复制</button></article>
@@ -477,10 +533,10 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给仓库地址或项目目录，贴上之前的交接信息，并说明这次准备继续什么。缺少材料就写清缺什么，不要把真实密码或密钥贴进对话。</p>
 <p class="guide example"><strong>例如</strong>从这份仓库和昨天的交接开始，核对植物记录上次做到哪里，再继续已确认的排序需求。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-resume-prompt-readme" data-term="readme" href="#term-readme"><b lang="en">README.md</b> <span>项目说明</span></a><a class="term-tag" id="tag-resume-prompt-spec" data-term="spec" href="#term-spec"><b lang="en">SPEC.md</b> <span>项目规格／任务书</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-resume-prompt" tabindex="0">请接手<mark>【仓库地址或本机项目位置】</mark>。已有交接与本次目标：<mark>【材料、最后确认的状态及要继续的事】</mark>。
-先读<a class="word" id="word-resume-prompt-0" data-term="readme" href="#term-readme">README.md</a>、<a class="word" id="word-resume-prompt-1" data-term="spec" href="#term-spec">SPEC.md</a>和适用项目规则，核对当前分支、提交与未保存工作。需要取得副本或同步时使用正常的 Git 获取方式，进度分叉就先比较，不强制覆盖。
-列出本机缺少的依赖或配置名称，不要求把真实密钥发进聊天。说明哪些数据仅在旧设备，不能只靠源码恢复。
-告诉我实际接到了哪一版、能否运行和下一项已经获准的任务；目的或材料不清楚时只问必要问题。先完成接手核对，不擅自扩展功能、推送或上线。</blockquote>
+<blockquote class="prompt-text" id="prompt-resume-prompt" tabindex="0">请接手<mark>【仓库地址或本机项目位置】</mark>，已有交接和本次目标：<mark>【材料、最后确认状态及要继续的事】</mark>。
+先读<a class="word" id="word-resume-prompt-0" data-term="readme" href="#term-readme">README.md</a>、<a class="word" id="word-resume-prompt-1" data-term="spec" href="#term-spec">SPEC.md</a>和项目规则，核对当前分支、提交与已有修改，按需正常获取或同步源码，比较分叉进度。
+列出缺少的依赖和配置名称，查明哪些独有数据仍在旧设备，告诉我实际接到哪一版、能否运行、接下来哪项工作已经获准。
+本次只核对接手状态，保留已有改动与数据，不强制覆盖、扩展功能、推送或上线，密钥沿用安全配置方式。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>先对齐项目、版本和独有数据，再继续开发；不要把“仓库能打开”当作程序已经能跑。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-resume-prompt-setup" href="#setup">R.3 接手已有项目，先按说明跑起来</a><a data-context id="next-resume-prompt-build" href="#build">4.2 先在本机做出能亲手试用的版本</a><a data-context id="next-resume-prompt-iterate-implement" href="#iterate-implement">7.5 意见已确认，开始修改并提交 PR</a></nav>
 </div></details><button class="copy" data-copy="prompt-resume-prompt" id="copy-resume-prompt">复制</button></article>
@@ -490,10 +546,9 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide example"><strong>例如</strong>我在 Windows 上拿到植物工具源码，请按说明用假数据启动，不先改功能。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-setup-dependency" data-term="dependency" href="#term-dependency"><b lang="en">Dependency</b> <span>依赖</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-setup" tabindex="0">项目：<mark>【仓库或目录】</mark>；设备与系统：<mark>【实际环境】</mark>。
-先读项目说明和规则，查明运行所需的<a class="word" id="word-setup-0" data-term="dependency" href="#term-dependency">依赖（Dependency）</a>、版本和启动方式，区分已经具备与缺少的条件。
-只为可信项目在适当的独立环境准备必要依赖；额外权限、系统设置、真实账户或费用不在本次授权内，遇到这些先说明。
-使用测试数据实际启动，告诉我打开、使用、关闭的方法。失败时给具体卡住的位置和必要信息，不假装修好了，也不先改业务功能。
-本次只准备运行并报告，不推送、不发布、不部署。</blockquote>
+读项目说明和规则，查明<a class="word" id="word-setup-0" data-term="dependency" href="#term-dependency">依赖（Dependency）</a>、版本及启动方式，核对已有与缺少的运行条件。
+在合适的独立环境准备可信项目所需依赖，用测试数据实际启动，给我打开、使用和关闭方法，以及失败位置或未验证事项。
+本次只准备运行，不改业务功能、推送或上线，涉及额外权限、系统设置、真实账户或费用先与我确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>拿到可以照做的打开入口和实际运行结果，而不只是一串软件名。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-setup-build" href="#build">4.2 先在本机做出能亲手试用的版本</a><a data-context id="next-setup-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-setup-reproduce" href="#reproduce">7.2 程序出错了，先找原因再修</a></nav>
 </div></details><button class="copy" data-copy="prompt-setup" id="copy-setup">复制</button></article>
@@ -503,10 +558,11 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide example"><strong>例如</strong>把本机植物工具保存到我指定的私有仓库，保留本地历史，不发布下载版。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-first-push-github" data-term="github" href="#term-github"><b lang="en">GitHub</b> <span>代码托管与协作平台</span></a><a class="term-tag" id="tag-first-push-repo" data-term="repo" href="#term-repo"><b lang="en">Repository / Repo</b> <span>仓库</span></a><a class="term-tag" id="tag-first-push-default-branch" data-term="default-branch" href="#term-default-branch"><b lang="en">Default Branch / main</b> <span>默认分支／main</span></a><a class="term-tag" id="tag-first-push-push" data-term="push" href="#term-push"><b lang="en">Push</b> <span>推送</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-first-push" tabindex="0">我同意把<mark>【本机项目路径】</mark>保存到 <a class="word" id="word-first-push-0" data-term="github" href="#term-github">GitHub</a> 的<mark>【账号／目标仓库】</mark>，可见性为<mark>【已确认的私有或公开】</mark>。
-先核对账户、作者身份、目录和仓库边界，查明是否已有 Git 历史和远端，不误建嵌套仓库或覆盖同名项目。
-检查待上传文件与历史中是否有密钥、私人资料、无关文件及自动上线影响；.gitignore 不能代替实际检查。作者邮箱按账户真实设置处理，可使用 GitHub 提供的 noreply 邮箱。
-条件明确后创建或使用目标 <a class="word" id="word-first-push-1" data-term="repo" href="#term-repo">Repository（仓库）</a>，核对 <a class="word" id="word-first-push-2" data-term="default-branch" href="#term-default-branch">默认分支（Default Branch）</a>的名称，不能假定它一定叫 main，或默认认为里面的代码已经稳定。保留有效历史并正常 <a class="word" id="word-first-push-3" data-term="push" href="#term-push">推送</a>，核对远端准确提交和可见性。不确定身份、可见性或会影响已有仓库时先说明。
-给我仓库与提交链接、实际公开范围和仍需本机保留的独有资料。本次不改功能、不创建 Release、不启用 Pages、不部署。</blockquote>
+核对账户、目录、仓库边界、已有历史和远端，使用目标<a class="word" id="word-first-push-1" data-term="repo" href="#term-repo">Repository（仓库）</a>或创建确认的新仓库。
+检查上传内容与历史中的密钥、私人资料和无关文件，核实作者和提交者均采用账户确认的隐私邮箱，检查自动工作流影响。
+核对<a class="word" id="word-first-push-2" data-term="default-branch" href="#term-default-branch">默认分支（Default Branch）</a>名称和当前用途，保留有效历史并正常<a class="word" id="word-first-push-3" data-term="push" href="#term-push">推送</a>，回读远端准确提交与可见性。
+回报仓库与提交链接、实际公开范围和仍需本机保留的独有资料。
+本次只按确认可见性保存项目，不改功能、覆盖已有仓库、创建 Release、启用 Pages 或部署，身份不明或未授权上线与计费先确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>核对账号、可见性和真实上传结果。保存源码、发布下载版、上线网站是不同任务。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-first-push-implement-pr" href="#implement-pr">4.3 按确认方案开发、测试并提交 PR</a><a data-context id="next-first-push-release-plan" href="#release-plan">6.1 准备发版，先选择交付方式</a></nav>
 </div></details><button class="copy" data-copy="prompt-first-push" id="copy-first-push">复制</button></article>
@@ -515,11 +571,10 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>写清哪一个疑点会影响选择、看到什么结果才算可行，以及允许的联网和费用范围。只验证这个疑点，不要求先开发完整功能。</p>
 <p class="guide example"><strong>例如</strong>确认天气 API 是否真提供所需字段；只用公开样例或已有免费授权，不调用付费账户。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-spike-poc" data-term="poc" href="#term-poc"><b lang="en">PoC</b> <span>小范围可行性验证</span></a><a class="term-tag" id="tag-spike-api" data-term="api" href="#term-api"><b lang="en">API</b> <span>服务接口</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-spike" tabindex="0">请验证<mark>【会影响选择的具体问题】</mark>；通过条件是<mark>【要证明的结果】</mark>。
-允许范围：<mark>【本机／已获准的联网或费用额度；没有额外许可就写仅本机】</mark>。
-设计一次小范围的 <a class="word" id="word-spike-0" data-term="poc" href="#term-poc">PoC（可行性验证）</a>，只检查这个疑点，使用独立测试位置和假数据。涉及 <a class="word" id="word-spike-1" data-term="api" href="#term-api">API</a>、账户、隐私、额度或外部写入时，严格遵守允许范围。
-实际执行能够安全完成的验证，区分证据、推测和未验证部分，告诉我是否改变推荐方案。不能做就说明原因，不编结果。
-不把实验代码当正式功能，不改主项目、不推送、不部署；用完清理已确认无用的测试产物并说明保留项。</blockquote>
+<blockquote class="prompt-text" id="prompt-spike" tabindex="0">请验证<mark>【影响方案选择的疑点】</mark>，通过条件：<mark>【要证明的结果】</mark>，允许范围：<mark>【仅本机，或已确认的联网／费用范围】</mark>。
+设计小范围<a class="word" id="word-spike-0" data-term="poc" href="#term-poc">PoC（可行性验证）</a>，在独立位置用假数据检查疑点，核对<a class="word" id="word-spike-1" data-term="api" href="#term-api">API</a>等外部服务的用量和写入影响。
+实际执行并回报证据、推测、未验证项及是否改变推荐方案，用完清理确认无用的实验产物并说明保留项。
+本次只做独立验证，不改主项目、推送或部署，账户、隐私、外部写入和费用遵守已确认范围。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>结论应回答那个具体疑点，不是一份庞大的新项目或泛泛的“可行”。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-spike-github-research" href="#github-research">2.1 搜 GitHub 和用户社区，比较办法并找盲点</a><a data-context id="next-spike-write-foundation" href="#write-foundation">3.1 把已确认的需求写成任务书和项目说明</a></nav>
 </div></details><button class="copy" data-copy="prompt-spike" id="copy-spike">复制</button></article>
@@ -528,24 +583,23 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide fill"><strong>怎样填</strong>给项目位置，说清哪一版需要保留、本次想试什么，以及是否需要两版同时运行。这条会实现实验功能；只想准备分支时要明确说明先不开发。</p>
 <p class="guide example"><strong>例如</strong>保留原植物工具，同时试一种新的月历界面，实验不要读取我的真实记录。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-experiment-local-branch" data-term="branch" href="#term-branch"><b lang="en">Branch</b> <span>分支</span></a><a class="term-tag" id="tag-experiment-local-prerelease" data-term="prerelease" href="#term-prerelease"><b lang="en">Pre-release</b> <span>预发布版</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-experiment-local" tabindex="0">项目：<mark>【仓库或本机路径】</mark>。保留<mark>【稳定版本／当前行为】</mark>；实验目标：<mark>【想试的方向】</mark>。
-先核对源码、已有工作和真实资料位置，从确认的稳定起点建立独立<a class="word" id="word-experiment-local-0" data-term="branch" href="#term-branch">实验分支</a>。需要同时运行时由你选择合适的独立目录办法，不让我先学分支参数。
-隔离配置、测试资料和存储位置，不能只凭代码分支就声称数据已隔离。按实验目标做最小完整实现并实际测试。
-回报独立入口、保存位置、实际验证与已知限制，确认稳定使用未受影响。本次只在本机实验，不推送、不合并、不发布。
-以后要交给他人试用时，再评估是否适合<a class="word" id="word-experiment-local-1" data-term="prerelease" href="#term-prerelease">Pre-release</a>，另行获得相应发布授权。</blockquote>
+<blockquote class="prompt-text" id="prompt-experiment-local" tabindex="0">项目：<mark>【仓库或本机路径】</mark>，保留<mark>【稳定版本／当前行为】</mark>，实验目标：<mark>【想试的方向】</mark>。
+核对源码、已有工作和资料位置，从确认起点建立独立<a class="word" id="word-experiment-local-0" data-term="branch" href="#term-branch">实验分支</a>，需要同时运行时自行选择适当的独立工作目录。
+分开配置、测试数据和存储位置，完成最小完整实验并实际测试，检查稳定版本仍能正常使用。
+回报独立入口、保存位置、实测与限制，说明以后是否适合用<a class="word" id="word-experiment-local-1" data-term="prerelease" href="#term-prerelease">Pre-release</a>给他人试用。
+本次只在本机实验，不推送、合并或发布，保留稳定版、已有改动和真实数据。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>检查两版实际读写的位置，不要只看窗口或分支名称不同。</p>
-<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-experiment-local-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-experiment-local-gather" href="#gather">5.3 汇总多方意见，帮我决定这次做什么</a></nav>
+<nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-experiment-local-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-experiment-local-gather" href="#gather">5.4 汇总多方意见，帮我决定这次做什么</a></nav>
 </div></details><button class="copy" data-copy="prompt-experiment-local" id="copy-experiment-local">复制</button></article>
 <article class="task" id="execute-recovery" data-action="recover" data-number="R.7" tabindex="-1"><details><summary><h3 class="task-title"><span class="task-number">R.7</span>恢复方案已确认，请执行并核验结果</h3><span class="action">按方案恢复</span></summary><div class="task-body">
 <p class="guide when"><strong>什么时候用</strong>已通过“先评估恢复”核对影响，现在明确批准具体恢复方案。这是实际恢复，不是在副本中演练。</p>
-<p class="guide fill"><strong>怎样填</strong>给项目位置和你确认的具体方案，列出必须保留的后续修改、新资料和配置。尚不清楚会改变什么时，先回到 7.8 评估，不发送执行指令。</p>
+<p class="guide fill"><strong>怎样填</strong>给项目位置和已确认的具体恢复方案，列出必须保留的后续修改、新资料与配置；尚未确定方案时先用“评估怎样安全恢复”。</p>
 <p class="guide example"><strong>例如</strong>同意按刚确认的方案撤销排序改动，保留今天新增记录，恢复后试保存与重开。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-execute-recovery-backup" data-term="backup" href="#term-backup"><b lang="en">Backup</b> <span>备份</span></a><a class="term-tag" id="tag-execute-recovery-rollback" data-term="rollback" href="#term-rollback"><b lang="en">Rollback</b> <span>回滚／恢复</span></a></div></div>
-<blockquote class="prompt-text" id="prompt-execute-recovery" tabindex="0">项目：<mark>【仓库或本机路径】</mark>。我同意执行已核对的<mark>【具体恢复方案及材料】</mark>。
-必须保留：<mark>【后续代码、未提交工作、真实数据和其他指定内容】</mark>。
-执行前再次确认目标、当前状态和必要<a class="word" id="word-execute-recovery-0" data-term="backup" href="#term-backup">备份</a>未发生变化。按已批准范围做可验证的<a class="word" id="word-execute-recovery-1" data-term="rollback" href="#term-rollback">恢复（Rollback）</a>；源码撤销与数据恢复分别处理，不扩大到硬重置、强推或无关删除。
-如果当前状态已经改变，或者可能丢失我要求保留的资料，先停止相关操作并说明。完成后实际检查原问题、指定保留的内容和关键旧功能，报告结果，以及这次恢复依据的版本或备份位置。
-本次只执行已批准的本机恢复。推送、线上恢复、发布或部署若不在确认方案中，不执行。</blockquote>
+<blockquote class="prompt-text" id="prompt-execute-recovery" tabindex="0">项目：<mark>【仓库或本机路径】</mark>，我同意执行<mark>【已核对的具体恢复方案及材料】</mark>，必须保留<mark>【后续代码、未提交工作、真实数据和指定内容】</mark>。
+再次核对目标、当前状态与必要<a class="word" id="word-execute-recovery-0" data-term="backup" href="#term-backup">备份</a>，按确认方案执行<a class="word" id="word-execute-recovery-1" data-term="rollback" href="#term-rollback">恢复（Rollback）</a>，分别处理源码与数据。
+完成后实际检查原问题、指定保留项与关键旧功能，回报结果和对应版本或备份位置。
+本次只执行已确认的本机恢复，不扩大到硬重置、强推、无关删除或线上操作，状态变化或可能丢失指定资料时先停下确认。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>确认问题恢复且保留项仍然完整；操作命令成功不等于数据已经核对。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-execute-recovery-pre-user" href="#pre-user">5.1 先交底，再带我亲手验收</a><a data-context id="next-execute-recovery-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-execute-recovery" id="copy-execute-recovery">复制</button></article>
@@ -555,9 +609,10 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <p class="guide example"><strong>例如</strong>检查植物工具的下载和输出目录，区分可重建产物与仅本机存在的记录。</p>
 <div class="task-tools"><div class="term-tags" aria-label="这段指令用到的概念"><a class="term-tag" id="tag-clean-artifact" data-term="artifact" href="#term-artifact"><b lang="en">Artifact</b> <span>构建产物／交付文件</span></a></div></div>
 <blockquote class="prompt-text" id="prompt-clean" tabindex="0">请检查<mark>【完整目录路径】</mark>，必须保留<mark>【指定内容】</mark>。
-先核实实际路径、链接、归属和是否仍在使用，区分源码与版本历史、可重建<a class="word" id="word-clean-0" data-term="artifact" href="#term-artifact">产物</a>、缓存，以及独有配置、数据库、上传资料与备份。
-清理仓库副本时还要核对未推送提交、独有分支／标签、未提交及未跟踪或被忽略的资料。不要把“Git 忽略”当作“无价值”。
-在对话里列出可删除、需确认和必须保留的范围、理由与可恢复来源，避免输出密钥。本次只评估，不移动、不删除、不额外生成清理报告文件。</blockquote>
+核对实际位置、用途、链接和占用情况，区分源码与历史、可重建<a class="word" id="word-clean-0" data-term="artifact" href="#term-artifact">产物</a>、缓存，以及独有配置、数据库、上传资料和备份。
+仓库副本另查未推送提交、独有分支与标签、已有改动及未跟踪或被忽略的资料，说明有价值内容的可恢复来源。
+在对话里列出可删、待确认与必须保留的范围和理由。
+本次只评估，不移动或删除文件，保留独有资料并避免输出密钥。</blockquote>
 <p class="guide look"><strong>收到回复怎么看</strong>先确认有无唯一资料和实际使用者，再决定删除范围；大文件也可能不可替代。</p>
 <nav class="next" aria-label="下一步"><strong>下一步</strong><a data-context id="next-clean-save" href="#save">R.1 今天先收工，保存成果并说明下次怎么继续</a></nav>
 </div></details><button class="copy" data-copy="prompt-clean" id="copy-clean">复制</button></article>
@@ -619,7 +674,7 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
 <footer><p><a href="Agentic-Player-One-GPT-en.html" lang="en" hreflang="en">English</a> · <a href="Agentic-Player-One-GPT-zh-CN.md">Markdown 原文</a></p><p>保留项目名称、商标与 Agentic Player One License 1.2。 <a href="../LICENSE">LICENSE</a> · <a href="../TRADEMARK.md">TRADEMARK</a> · <a href="../index.html">Agentic Player One</a></p></footer></main></div>
 <aside class="tooltip" id="term-tooltip" role="tooltip" hidden><p id="tooltip-definition"></p><a id="tooltip-full" data-context href="#glossary">查看完整词条</a></aside>
 <div class="source-return" id="source-return" hidden><span id="source-label"></span><button id="return-button">返回来源</button></div><p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
-<script type="application/json" id="reader-data">{"ui":{"lang":"zh-CN","title":"跟着提示词学开发","edition":"GPT 版 · Agentic Player One","subtitle":"说清你要什么，让 Agent 动手，你来判断和验收。","intro":"第一次做项目，从构思开始；已有项目，直接选你眼前的任务。七步是地图，每次小改动不用重走全程。","instructions":["找到适合当前需要的任务，展开并复制提示词，粘贴到 AI 客户端，再把【括号里的内容】改成自己的情况后发送。不清楚的内容可以直接写“不清楚”。","开发需要能读取项目文件、修改文件和运行程序的 AI 编程助手。只能聊天的工具可以讨论方案、起草文字，不能实际修改你的项目。","同一对话可以沿用已经确认的材料。换工具或请另一位助手独立评审时，要给出项目位置，以及任务书、评审意见等材料的路径或链接。","看清这次允许做到哪一步。开发、推送、提交 PR、合并、发版和部署分别有自己的范围。已有明确授权不必重复确认；需要扩大范围或可能损坏资料时，再交给你决定。"],"markdownInstructions":["找到适合当前需要的任务，把代码框中的提示词复制到 AI 客户端，再把【括号里的内容】改成自己的情况后发送。不清楚的内容可以直接写“不清楚”。"],"markdownGlossary":"这里解释提示词中实际用到的概念。可以通过每条指令上方的概念链接查词，也可以直接搜索词表；正文中的操作和解释应当相互对应。","modes":["手册","术语","提示词"],"light":"浅色","dark":"深色","oldLinks":"旧链接说明","quick":"我现在要做什么？","map":"七步学习地图","when":"什么时候用","fill":"怎样填","example":"例如","look":"收到回复怎么看","next":"下一步","copy":"复制","copied":"已复制","copyFailed":"自动复制失败；请选择提示词正文，手动复制。","terms":"这段指令用到的概念","glossary":"术语词表","glossaryIntro":"只解释本手册实际指令用到、帮助你决定或验收的概念。正文下划线与顶部标签指向同一词条；悬停或键盘聚焦可先看短解。","full":"查看完整词条","return":"返回来源","back":"返回","menu":"目录","font":"字号","theme":"切换明暗","md":"Markdown 原文","language":"English","start":"任务入口","source":"来源","legacy":"你打开的是旧版链接。对应任务已重新编写，请读清下面的区别，再选择当前任务。不要沿用旧条目的授权范围。","dismiss":"关闭提示","resources":"需要时查官方说明","license":"保留项目名称、商标与 Agentic Player One License 1.2。","scope":"AI 的建议和多方共识都不能替你批准改动。复制指令前，先确认项目和这次范围。","actions":{"plan":"先讨论","inspect":"先核查","research":"先调研","documents":"整理项目文档","preview":"独立预览","handoff":"生成交办指令","local":"本机开发","pr":"开发并提 PR","acceptance":"交底与试用","merge":"单独授权合并","release-plan":"只准备发布方案","local-delivery":"只交付本机","release":"授权发布","deploy":"授权部署","pr-update":"补改同一 PR","record":"记录建议","save":"按范围保存","resume":"接手核对","setup":"准备运行","upload":"首次保存 GitHub","experiment":"独立验证","recover":"按方案恢复"}},"terms":{"agent":{"definition":"能读取项目、调用工具、修改文件并验证结果的 AI 助手。只有聊天能力的工具可以做规划，不能假装已经操作你的电脑。"},"prompt":{"definition":"你发给 AI 的任务说明。说清想做什么、项目在哪里、可以参考哪些材料、要交付什么，以及这次允许做到哪一步。"},"mvp":{"definition":"先把最关键的一个使用场景完整做通，已经值得使用的第一版。例如浇水记录先能保存、查看日期，提醒以后再加。"},"use-case":{"definition":"谁在什么情况下，想用程序完成什么事。例如在给植物浇水后记录日期，而不是泛泛地说“要好用”。"},"non-goals":{"definition":"明确暂不实现的功能和不改变的范围，防止一个小需求越做越大。以后仍可重新讨论。"},"acceptance":{"definition":"判断功能做对了的具体条件，要能亲手核对。例如保存后关闭再打开，记录仍然存在。"},"edge-case":{"definition":"正常流程以外值得考虑的情形，例如留空、连点两次、断网或中途退出。只选择与当前任务有关的情况。"},"spec":{"definition":"保存项目的核心目的、范围、非目标和验收标准。它帮助下一位助手理解什么不能随意改变。"},"readme":{"definition":"给使用者和接手者看的入口，说明项目做什么、怎样打开或安装、如何使用及获取帮助。"},"agent-rules":{"definition":"一些编程助手会读取的项目执行约定，例如先读规格、怎样测试。不同客户端可能使用其他文件，不必复制多份同样内容。"},"prototype":{"definition":"开发完整功能前，用草图或可点击样稿确认布局和操作。看起来能点不等于真实功能已经完成。"},"github":{"definition":"保存 Git 仓库、讨论问题、审查改动和提供发布下载的平台。使用 Git 不一定需要注册 GitHub。"},"repo":{"definition":"项目文件及其 Git 版本历史。给助手仓库链接或本机项目路径，能避免它改错项目。"},"license":{"definition":"规定别人可以怎样使用、修改和分发内容。公开可见不等于可以任意使用；复用代码还要核对第三方许可。"},"open-source":{"definition":"源码按相应开源许可提供使用、修改和分发权利。仍须遵守许可条件，不等于没有版权。"},"api":{"definition":"程序向另一项服务请求资料或操作的入口。例如天气接口可能有费用、额度和隐私约束。"},"dependency":{"definition":"程序运行或构建需要的其他工具和软件包。接手项目时由 Agent 查明版本及安装方式，不让用户猜。"},"git":{"definition":"记录项目改动并帮助比较、恢复源码的工具。Git 不会自动备份未提交文件、数据库或上传资料。"},"branch":{"definition":"一条独立的修改路线，让改动先接受检查，再决定是否并入主线。分支本身不能隔离共用的真实数据库。"},"default-branch":{"definition":"仓库默认显示、通常作为 PR 合并目标的分支，常见名称是 main，也可以是别的名字。名称和稳定性是两回事，要看项目约定及实际验证结果。"},"commit":{"definition":"Git 中保存的一次源码改动记录。提交在本机完成，不代表已经上传或发布。"},"hash":{"definition":"识别某次准确提交的编号。由 Agent 核对并回报，用户通常不用事先手填。"},"push":{"definition":"把本机提交传到远端仓库。它可能触发自动检查或网站更新，Agent 应先核对工作流。"},"pr":{"definition":"把一批改动交出来审查，并请求并入目标分支。创建 PR 不等于已经合并，也不等于用户已拿到新版。"},"draft":{"definition":"表明还没准备好正式评审或合并的 PR。可以提前展示进展，但不能把草稿当作已经完成。实现与验证完成后，再标为可评审。"},"diff":{"definition":"展示两个版本之间增加、删除或修改的内容。用来检查是否只做了已确认的任务。"},"review":{"definition":"对照需求和实际源码检查改动，寻找遗漏、越界、错误和数据风险。开工前的方案评审看目标与思路，开发后的代码审查看实现及证据；评论或赞同不自动代替用户验收。"},"checks":{"definition":"GitHub 上针对某次提交展示的检查结果，例如构建、测试和代码扫描。可能来自 GitHub Actions 或其他集成。要分清通过、失败、跳过、等待和未设置；绿灯不能代替用户验收。"},"actions":{"definition":"按推送、PR 等事件运行自动工作流的平台，可以执行测试、构建，也可能发布网站或服务。Actions 负责运行流程，Checks 展示检查结果；推送前要查清会触发什么。"},"merge":{"definition":"把经过检查的改动纳入目标分支。合并前需核对仍是已验收的提交，也要知道会不会自动上线。"},"issue":{"definition":"跟踪 Bug、需求和改进建议的记录。它可以帮助协作，但不是每次修改必须先创建的工单。"},"comment":{"definition":"在已有 Issue 或 PR 下补充事实、建议、进展或验证依据。同一主题有新信息时可以补评论，不必重复建 Issue。普通评论不等于正式批准 PR，也不执行合并。"},"regression":{"definition":"改完以后检查原本正常的功能是否仍然正常。修 Bug 时还应证明相关测试能抓到那个问题。"},"test-data":{"definition":"专门用来试程序的示例资料。测试副本应和日常真实资料分开，免得一次试用改坏正式数据。"},"dry-run":{"definition":"支持该模式的操作只展示将做什么，不实际执行写入。它不能证明真实程序已经运行正确。"},"build":{"definition":"把源码制作成要交付的程序或网站文件。有些静态 HTML 本来就能打开，无需额外构建。"},"artifact":{"definition":"构建或打包得到的文件，例如安装包或网站目录。要实际检查使用者拿到的文件能否运行。不是所有临时产物都能直接交付，也不能只因叫产物就删除，其中仍可能有唯一资料。"},"version":{"definition":"面向使用者识别不同发行版本的名称。需能对应准确源码和交付文件，不能只写“最新”。"},"semver":{"definition":"一种按主版本、次版本、修订号表达兼容性变化的约定，例如 1.2.3。适用时使用，不强迫所有项目改变现有规则。"},"tag":{"definition":"给准确提交一个便于识别的名字，例如 v1.2.0。已经发布的标签不应被悄悄移动到另一份源码。"},"release":{"definition":"GitHub 上与标签关联的发布说明和可选下载附件。把源码推上 GitHub 不会自动创建 Release。"},"prerelease":{"definition":"向愿意试用的人提供、尚未作为稳定版交付的版本。需说明适合谁试、已知问题和如何回到稳定版。"},"notes":{"definition":"告诉使用者这版改变了什么、有什么限制，以及升级时要注意什么。应依据实际改动，不编造功能。"},"pages":{"definition":"从仓库发布 HTML、CSS 和 JavaScript 静态网站的服务。启用它会让网站上线，不只是保存源码。"},"noreply":{"definition":"GitHub 提供的提交身份邮箱，可减少暴露个人邮箱。使用账户实际提供的地址，不由 AI 编造。"},"deploy":{"definition":"让选定版本在网站或服务中实际运行。它与源码合并、创建发行版是不同的操作和授权。"},"backup":{"definition":"独立保存且验证能恢复的资料副本。数据库、上传文件和真实配置可能不在 Git 历史里。"},"migration":{"definition":"让已有数据适应新版结构或搬到新位置的过程。确有需要时先在副本演练，保留恢复办法。"},"rollback":{"definition":"把行为或版本恢复到确认过的状态。源码撤销不一定能恢复已经改变的数据，必须先评估影响。"},"secret":{"definition":"能让别人访问账户或服务的凭据。不要写入代码历史、公开提示词或截图；示例只留占位。"},"log":{"definition":"程序留下的运行消息。排错只提供必要片段，先移除个人资料和密钥，不要求新手一开始就懂报错堆栈。"},"security":{"definition":"核对秘密信息、文件访问权限和数据保护等风险。用户可提出清楚的保护要求，不必先学底层攻击术语。"},"poc":{"definition":"为一个关键疑点做最小实验，例如某接口是否真能返回所需资料。不是每个项目都必须做。"}},"tasks":{"idea-prompt":"1.1 我有一个想法，先确定第一版做什么","existing":"1.2 我正在用的工具，已经有这个功能吗？","github-research":"2.1 搜 GitHub 和用户社区，比较办法并找盲点","write-foundation":"3.1 把已确认的需求写成任务书和项目说明","prototype":"3.2 先看界面草图，再决定怎样做","handoff-build":"4.1 把前面共识整理成给执行 Agent 的开工提示词","build":"4.2 先在本机做出能亲手试用的版本","implement-pr":"4.3 按确认方案开发、测试并提交 PR","pre-user":"5.1 先交底，再带我亲手验收","audit":"5.2 请独立 Agent 审方案或审 PR","gather":"5.3 汇总多方意见，帮我决定这次做什么","merge":"5.4 我已验收，授权合并这份 PR","release-plan":"6.1 准备发版，先选择交付方式","deliver-local":"6.2 只在本机使用，整理好文件和打开方法","publish":"6.3 把已验收版本发布成 GitHub 下载版","deploy":"6.4 让这个静态网站或服务上线","expectation-gap":"7.1 实际效果不是我想要的，先核对差在哪里","reproduce":"7.2 程序出错了，先找原因再修","feature-request":"7.3 我想增加或改善一个功能","ui-change":"7.4 我想调整界面、排版或操作体验","iterate-implement":"7.5 意见已确认，开始修改并提交 PR","pr-update":"7.6 按反馈继续修改这份 PR","issue":"7.7 先把问题、功能或 UI 建议记下来","recovery-plan":"7.8 改坏了，先帮我评估怎样安全恢复","save":"R.1 今天先收工，保存成果并说明下次怎么继续","resume-prompt":"R.2 换电脑或换对话后，从正确版本接着做","setup":"R.3 接手已有项目，先按说明跑起来","first-push":"R.4 把已有本机项目第一次保存到 GitHub","spike":"R.5 确实有关键疑点，做一次小范围验证","experiment-local":"R.6 保留好用的版本，独立试一个方向","execute-recovery":"R.7 恢复方案已确认，请执行并核验结果","clean":"R.8 先看哪些文件能清理，不急着删"},"legacy":{"spec-prompt":{"target":"write-foundation","description":"旧条目只在对话里起草任务书，不修改文件。现在的 3.1 会整理并写入项目文档；如果你只想讨论草稿，请明确说明先不写文件。"},"local-finish":{"target":"deliver-local","description":"旧条目主要核对下次打开的入口并补充说明。现在的 6.2 还可以构建程序、生成交付文件；请先确认你是否需要这些操作。"},"branch-new":{"target":"experiment-local","description":"旧条目只建立实验分支，不实现功能。现在的 R.6 会在隔离位置实现并测试实验功能；如果只想准备分支，不要直接发送这条实施指令。"},"restore":{"target":"execute-recovery","description":"旧条目只在新目录试恢复，保留原件。现在的 R.7 会执行你已确认的恢复方案，可能改变本机项目或数据。没有确认具体方案时，先用 7.8 评估恢复，不要直接执行。"}}}</script><script>(() => {
+<script type="application/json" id="reader-data">{"ui":{"lang":"zh-CN","title":"跟着提示词学开发","edition":"GPT 版 · Agentic Player One","subtitle":"说清你要什么，让 Agent 动手，你来判断和验收。","intro":"第一次做项目，从构思开始；已有项目，直接选你眼前的任务。七步是地图，每次小改动不用重走全程。","instructions":["找到适合当前需要的任务，复制提示词到 AI 客户端，再把【括号里的内容】改成自己的情况后发送；需要说明时展开任务卡查看。不清楚的内容可以直接写“不清楚”。","开发需要能读取项目文件、修改文件和运行程序的 AI 编程助手。只能聊天的工具可以讨论方案、起草文字，不能实际修改你的项目。","同一对话可以沿用已经确认的材料。换工具或请另一位助手独立评审时，要给出项目位置，以及任务书、评审意见等材料的路径或链接。","看清这次允许做到哪一步。开发、推送、提交 PR、合并、发版和部署分别有自己的范围。已有明确授权不必重复确认；需要扩大范围或可能损坏资料时，再交给你决定。"],"markdownInstructions":["找到适合当前需要的任务，把代码框中的提示词复制到 AI 客户端，再把【括号里的内容】改成自己的情况后发送。不清楚的内容可以直接写“不清楚”。"],"markdownGlossary":"这里解释提示词中实际用到的概念。可以通过每条指令上方的概念链接查词，也可以直接搜索词表；正文中的操作和解释应当相互对应。","modes":["手册","术语","提示词"],"light":"浅色","dark":"深色","oldLinks":"旧链接说明","quick":"我现在要做什么？","map":"七步学习地图","when":"什么时候用","fill":"怎样填","example":"例如","look":"收到回复怎么看","next":"下一步","copy":"复制","copied":"已复制","copyFailed":"自动复制失败；请选择提示词正文，手动复制。","terms":"这段指令用到的概念","glossary":"术语词表","glossaryIntro":"只解释本手册实际指令用到、帮助你决定或验收的概念。正文下划线与顶部标签指向同一词条；悬停或键盘聚焦可先看短解。","full":"查看完整词条","return":"返回来源","back":"返回","menu":"目录","font":"字号","theme":"切换明暗","md":"Markdown 原文","language":"English","start":"任务入口","source":"来源","legacy":"你打开的是旧版链接。对应任务已重新编写，请读清下面的区别，再选择当前任务。不要沿用旧条目的授权范围。","dismiss":"关闭提示","resources":"需要时查官方说明","license":"保留项目名称、商标与 Agentic Player One License 1.2。","scope":"AI 的建议和多方共识都不能替你批准改动。复制指令前，先确认项目和这次范围。","actions":{"plan":"先讨论","inspect":"先核查","research":"先调研","documents":"整理项目文档","preview":"独立预览","handoff":"生成交办指令","local":"本机开发","pr":"开发并提 PR","acceptance":"交底与试用","merge":"单独授权合并","release-plan":"只准备发布方案","local-delivery":"只交付本机","release":"授权发布","deploy":"授权部署","pr-update":"继续补改","review-pr":"独立评审并留 Comment","record":"记录建议","save":"按范围保存","resume":"接手核对","setup":"准备运行","upload":"首次保存 GitHub","experiment":"独立验证","recover":"按方案恢复"}},"terms":{"agent":{"definition":"能读取项目、调用工具、修改文件并验证结果的 AI 助手。只有聊天能力的工具可以做规划，不能假装已经操作你的电脑。"},"prompt":{"definition":"你发给 AI 的任务说明。说清想做什么、项目在哪里、可以参考哪些材料、要交付什么，以及这次允许做到哪一步。"},"mvp":{"definition":"先把最关键的一个使用场景完整做通，已经值得使用的第一版。例如浇水记录先能保存、查看日期，提醒以后再加。"},"use-case":{"definition":"谁在什么情况下，想用程序完成什么事。例如在给植物浇水后记录日期，而不是泛泛地说“要好用”。"},"non-goals":{"definition":"明确暂不实现的功能和不改变的范围，防止一个小需求越做越大。以后仍可重新讨论。"},"acceptance":{"definition":"判断功能做对了的具体条件，要能亲手核对。例如保存后关闭再打开，记录仍然存在。"},"edge-case":{"definition":"正常流程以外值得考虑的情形，例如留空、连点两次、断网或中途退出。只选择与当前任务有关的情况。"},"spec":{"definition":"保存项目的核心目的、范围、非目标和验收标准。它帮助下一位助手理解什么不能随意改变。"},"readme":{"definition":"给使用者和接手者看的入口，说明项目做什么、怎样打开或安装、如何使用及获取帮助。"},"agent-rules":{"definition":"一些编程助手会读取的项目执行约定，例如先读规格、怎样测试。不同客户端可能使用其他文件，不必复制多份同样内容。"},"prototype":{"definition":"开发完整功能前，用草图或可点击样稿确认布局和操作。看起来能点不等于真实功能已经完成。"},"github":{"definition":"保存 Git 仓库、讨论问题、审查改动和提供发布下载的平台。使用 Git 不一定需要注册 GitHub。"},"repo":{"definition":"项目文件及其 Git 版本历史。给助手仓库链接或本机项目路径，能避免它改错项目。"},"license":{"definition":"规定别人可以怎样使用、修改和分发内容。公开可见不等于可以任意使用；复用代码还要核对第三方许可。"},"open-source":{"definition":"源码按相应开源许可提供使用、修改和分发权利。仍须遵守许可条件，不等于没有版权。"},"api":{"definition":"程序向另一项服务请求资料或操作的入口。例如天气接口可能有费用、额度和隐私约束。"},"dependency":{"definition":"程序运行或构建需要的其他工具和软件包。接手项目时由 Agent 查明版本及安装方式，不让用户猜。"},"git":{"definition":"记录项目改动并帮助比较、恢复源码的工具。Git 不会自动备份未提交文件、数据库或上传资料。"},"branch":{"definition":"一条独立的修改路线，让改动先接受检查，再决定是否并入主线。分支本身不能隔离共用的真实数据库。"},"default-branch":{"definition":"仓库默认显示、通常作为 PR 合并目标的分支，常见名称是 main，也可以是别的名字。名称和稳定性是两回事，要看项目约定及实际验证结果。"},"commit":{"definition":"Git 中保存的一次源码改动记录。提交在本机完成，不代表已经上传或发布。"},"hash":{"definition":"识别某次准确提交的编号。由 Agent 核对并回报，用户通常不用事先手填。"},"push":{"definition":"把本机提交传到远端仓库。它可能触发自动检查或网站更新，Agent 应先核对工作流。"},"pr":{"definition":"把一批改动交出来审查，并请求并入目标分支。创建 PR 不等于已经合并，也不等于用户已拿到新版。"},"draft":{"definition":"表明还没准备好正式评审或合并的 PR。可以提前展示进展，但不能把草稿当作已经完成。实现与验证完成后，再标为可评审。"},"diff":{"definition":"展示两个版本之间增加、删除或修改的内容。用来检查是否只做了已确认的任务。"},"review":{"definition":"对照需求和实际源码检查改动，寻找遗漏、越界、错误和数据风险。开工前的方案评审看目标与思路，开发后的代码审查看实现及证据；评论或赞同不自动代替用户验收。"},"checks":{"definition":"GitHub 上针对某次提交展示的检查结果，例如构建、测试和代码扫描。可能来自 GitHub Actions 或其他集成。要分清通过、失败、跳过、等待和未设置；绿灯不能代替用户验收。"},"actions":{"definition":"按推送、PR 等事件运行自动工作流的平台，可以执行测试、构建，也可能发布网站或服务。Actions 负责运行流程，Checks 展示检查结果；推送前要查清会触发什么。"},"merge":{"definition":"把经过检查的改动纳入目标分支。合并前需核对仍是已验收的提交，也要知道会不会自动上线。"},"issue":{"definition":"跟踪 Bug、需求和改进建议的记录。它可以帮助协作，但不是每次修改必须先创建的工单。"},"comment":{"definition":"在已有 Issue 或 PR 下补充事实、建议、进展或验证依据。同一主题有新信息时可以补评论，不必重复建 Issue。普通评论不等于正式批准 PR，也不执行合并。"},"regression":{"definition":"改完以后检查原本正常的功能是否仍然正常。修 Bug 时还应证明相关测试能抓到那个问题。"},"test-data":{"definition":"专门用来试程序的示例资料。测试副本应和日常真实资料分开，免得一次试用改坏正式数据。"},"dry-run":{"definition":"支持该模式的操作只展示将做什么，不实际执行写入。它不能证明真实程序已经运行正确。"},"build":{"definition":"把源码制作成要交付的程序或网站文件。有些静态 HTML 本来就能打开，无需额外构建。"},"artifact":{"definition":"构建或打包得到的文件，例如安装包或网站目录。要实际检查使用者拿到的文件能否运行。不是所有临时产物都能直接交付，也不能只因叫产物就删除，其中仍可能有唯一资料。"},"version":{"definition":"面向使用者识别不同发行版本的名称。需能对应准确源码和交付文件，不能只写“最新”。"},"semver":{"definition":"一种按主版本、次版本、修订号表达兼容性变化的约定，例如 1.2.3。适用时使用，不强迫所有项目改变现有规则。"},"tag":{"definition":"给准确提交一个便于识别的名字，例如 v1.2.0。已经发布的标签不应被悄悄移动到另一份源码。"},"release":{"definition":"GitHub 上与标签关联的发布说明和可选下载附件。把源码推上 GitHub 不会自动创建 Release。"},"prerelease":{"definition":"向愿意试用的人提供、尚未作为稳定版交付的版本。需说明适合谁试、已知问题和如何回到稳定版。"},"notes":{"definition":"告诉使用者这版改变了什么、有什么限制，以及升级时要注意什么。应依据实际改动，不编造功能。"},"pages":{"definition":"从仓库发布 HTML、CSS 和 JavaScript 静态网站的服务。启用它会让网站上线，不只是保存源码。"},"noreply":{"definition":"GitHub 提供的提交身份邮箱，可减少暴露个人邮箱。使用账户实际提供的地址，不由 AI 编造。"},"deploy":{"definition":"让选定版本在网站或服务中实际运行。它与源码合并、创建发行版是不同的操作和授权。"},"backup":{"definition":"独立保存且验证能恢复的资料副本。数据库、上传文件和真实配置可能不在 Git 历史里。"},"migration":{"definition":"让已有数据适应新版结构或搬到新位置的过程。确有需要时先在副本演练，保留恢复办法。"},"rollback":{"definition":"把行为或版本恢复到确认过的状态。源码撤销不一定能恢复已经改变的数据，必须先评估影响。"},"secret":{"definition":"能让别人访问账户或服务的凭据。不要写入代码历史、公开提示词或截图；示例只留占位。"},"log":{"definition":"程序留下的运行消息。排错只提供必要片段，先移除个人资料和密钥，不要求新手一开始就懂报错堆栈。"},"security":{"definition":"核对秘密信息、文件访问权限和数据保护等风险。用户可提出清楚的保护要求，不必先学底层攻击术语。"},"poc":{"definition":"为一个关键疑点做最小实验，例如某接口是否真能返回所需资料。不是每个项目都必须做。"}},"tasks":{"idea-prompt":"1.1 我有一个想法，先确定第一版做什么","existing":"1.2 我正在用的工具，已经有这个功能吗？","github-research":"2.1 搜 GitHub 和用户社区，比较办法并找盲点","write-foundation":"3.1 把已确认的需求写成任务书和项目说明","prototype":"3.2 先看界面草图，再决定怎样做","handoff-build":"4.1 把前面共识整理成给执行 Agent 的开工提示词","build":"4.2 先在本机做出能亲手试用的版本","implement-pr":"4.3 按确认方案开发、测试并提交 PR","pre-user":"5.1 先交底，再带我亲手验收","audit":"5.2 开工前，请另一位 AI 独立审查方案","review-pr":"5.3 PR 已提交，请另一位 AI 独立审查并测试","gather":"5.4 汇总多方意见，帮我决定这次做什么","merge":"5.5 我已验收，授权合并这份 PR","release-plan":"6.1 准备发版，先选择交付方式","deliver-local":"6.2 只在本机使用，整理好文件和打开方法","publish":"6.3 把已验收版本发布成 GitHub 下载版","deploy":"6.4 让这个静态网站或服务上线","expectation-gap":"7.1 实际效果不是我想要的，先核对差在哪里","reproduce":"7.2 程序出错了，先找原因再修","feature-request":"7.3 我想增加或改善一个功能","ui-change":"7.4 我想调整界面、排版或操作体验","iterate-implement":"7.5 意见已确认，开始修改并提交 PR","iterate-review":"7.6 PR 已提交，请另一位 AI 独立审查并测试","pr-update":"7.7 按已确认反馈继续修改当前成果","issue":"7.8 先把问题、功能或 UI 建议记下来","update-spec":"7.9 把已确认的新核心要求补进 SPEC","recovery-plan":"7.10 改坏了，先帮我评估怎样安全恢复","save":"R.1 今天先收工，保存成果并说明下次怎么继续","resume-prompt":"R.2 换电脑或换对话后，从正确版本接着做","setup":"R.3 接手已有项目，先按说明跑起来","first-push":"R.4 把已有本机项目第一次保存到 GitHub","spike":"R.5 确实有关键疑点，做一次小范围验证","experiment-local":"R.6 保留好用的版本，独立试一个方向","execute-recovery":"R.7 恢复方案已确认，请执行并核验结果","clean":"R.8 先看哪些文件能清理，不急着删"},"legacy":{"spec-prompt":{"target":"write-foundation","description":"旧条目只在对话里起草任务书，不修改文件。现在的 3.1 会整理并写入项目文档；如果你只想讨论草稿，请明确说明先不写文件。"},"local-finish":{"target":"deliver-local","description":"旧条目主要核对下次打开的入口并补充说明。现在的 6.2 还可以构建程序、生成交付文件；请先确认你是否需要这些操作。"},"branch-new":{"target":"experiment-local","description":"旧条目只建立实验分支，不实现功能。现在的 R.6 会在隔离位置实现并测试实验功能；如果只想准备分支，不要直接发送这条实施指令。"},"restore":{"target":"execute-recovery","description":"旧条目只在新目录试恢复，保留原件。现在的 R.7 会执行你已确认的恢复方案，可能改变本机项目或数据。没有确认具体方案时，先用“评估怎样安全恢复”，不要直接执行。"}}}</script><script>(() => {
   'use strict';
   const data = JSON.parse(document.getElementById('reader-data').textContent);
   const root = document.documentElement;
@@ -632,10 +687,12 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
   let restoringFocus = false;
   let hideTimer;
   const copyTimers = new WeakMap();
+  let selectedTheme = null;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   try {
     const prefs = JSON.parse(localStorage.getItem('apo-gpt-reader') || '{}');
-    if (['light','dark'].includes(prefs.theme)) root.dataset.theme = prefs.theme;
-    if ([100,125,150,200].includes(prefs.font)) setFont(prefs.font);
+    if (['light','dark'].includes(prefs.theme)) selectedTheme = prefs.theme;
+    if ([80,90,100,110,125,150,200].includes(prefs.font)) setFont(prefs.font);
   } catch {}
   function setFont(value) {
     root.style.setProperty('--reader-size', `${value}%`);
@@ -643,21 +700,42 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
     document.getElementById('font-size').value = String(value);
   }
   function savePrefs() {
-    try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: root.dataset.theme || 'light', font: Number(document.getElementById('font-size').value) })); } catch {}
+    try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: selectedTheme, font: Number(document.getElementById('font-size').value) })); } catch {}
   }
   document.getElementById('font-size').addEventListener('change', event => { setFont(Number(event.target.value)); savePrefs(); hideTip(); });
   function renderTheme() { document.getElementById('theme-toggle').textContent = root.dataset.theme === 'dark' ? `☀ ${data.ui.light}` : `☾ ${data.ui.dark}`; }
   renderTheme();
-  document.getElementById('theme-toggle').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; renderTheme(); savePrefs(); });
+  systemTheme.addEventListener('change', () => {
+    if (selectedTheme) return;
+    root.dataset.theme = systemTheme.matches ? 'dark' : 'light';
+    renderTheme();
+  });
+  document.getElementById('theme-toggle').addEventListener('click', () => { selectedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = selectedTheme; renderTheme(); savePrefs(); });
   function setMode(value) {
     const mode = ['full','terms','words'].includes(value) ? value : 'full';
     document.body.dataset.mode = mode;
     document.querySelectorAll('button[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     hideTip();
   }
+  let readingPlace = null;
   document.querySelectorAll('button[data-mode]').forEach(button => button.addEventListener('click', () => {
-    setMode(button.dataset.mode);
-    document.getElementById(button.dataset.mode === 'terms' ? 'glossary' : 'start').scrollIntoView({block:'start'});
+    const previous = document.body.dataset.mode || 'full';
+    const mode = button.dataset.mode;
+    if (previous === mode) return;
+    if (previous !== 'terms') {
+      const header = document.querySelector('.topbar');
+      const top = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().bottom : 0;
+      const visible = node => { const r = node.getBoundingClientRect(); return node.getClientRects().length && r.bottom > top && r.top < innerHeight; };
+      const linked = document.getElementById(decode(location.hash))?.closest('.task');
+      const current = linked && visible(linked) ? linked : [...document.querySelectorAll('.task')].find(node => visible(node) && node.getBoundingClientRect().bottom > top + 32) || [...document.querySelectorAll('main > section')].find(visible);
+      readingPlace = current ? { id:current.id, top:current.getBoundingClientRect().top } : null;
+    }
+    setMode(mode);
+    if (mode === 'terms') document.getElementById('glossary').scrollIntoView({block:'start'});
+    else if (readingPlace) {
+      const current = document.getElementById(readingPlace.id);
+      window.scrollBy({ top:current.getBoundingClientRect().top - readingPlace.top, behavior:'instant' });
+    }
   }));
   document.getElementById('menu-toggle').addEventListener('click', event => {
     const open = document.getElementById('sidebar').classList.toggle('open');
@@ -709,7 +787,7 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
     const focus = saved?.focusId && document.getElementById(saved.focusId);
     if (Number.isFinite(saved?.y)) window.scrollTo({ top: saved.y, behavior:'instant' });
     else target.scrollIntoView({ block:'start', behavior:'instant' });
-    restoringFocus = Boolean(saved);
+    restoringFocus = Boolean(saved && (Number.isFinite(saved.y) || saved.focusId));
     if (restoringFocus) tipsSuppressed = true;
     const visibleFocus = focus && focus.getClientRects().length && !focus.closest('[hidden]');
     (visibleFocus ? focus : target).focus({ preventScroll:true });
@@ -785,6 +863,7 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch') return;
     const element = event.target.closest('a[data-term]');
+    if (input === 'keyboard' && document.activeElement?.matches('a[data-term]') && document.activeElement !== element) return;
     if (element) showTip(element);
     else if (tooltip.contains(event.target)) clearTimeout(hideTimer);
   });
@@ -794,10 +873,12 @@ body[data-mode=terms] main>section:not(#glossary),body[data-mode=words] #glossar
     if (input === 'touch') hideTip();
   }, true);
   document.addEventListener('pointermove', event => {
-    if (!tipsSuppressed || event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') return;
+    input = 'pointer';
+    const suppressed = tipsSuppressed;
     tipsSuppressed = false;
     const element = event.target.closest('a[data-term]');
-    if (element) showTip(element);
+    if (element && (suppressed || element !== trigger)) showTip(element);
   }, { passive:true });
   document.addEventListener('pointerout', event => {
     if (event.target.closest('a[data-term]') || tooltip.contains(event.target)) hideTimer = setTimeout(hideTip, 180);

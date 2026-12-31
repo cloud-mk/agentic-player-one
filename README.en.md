@@ -35,7 +35,7 @@ Enjoy the journey!
 | Edition | Read online (HTML) | Read on GitHub (Markdown) | Best for |
 | --- | --- | --- | --- |
 | **GPT** (choose a complete task) | [Read online](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-en.html) | [Read on GitHub](gpt/Agentic-Player-One-GPT-en.md) | Start with a real need; follow examples, filling guidance, reply checks and next steps, including an agreed plan through implementation, tests and a PR |
-| **Gemini** (33 prompts) | [Read online](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-en.html) | [Read on GitHub](gemini/Agentic-Player-One-Gemini-en.md) | Taking a shorter route through all seven stages, with quick references for common tasks (like a crisp, no-nonsense dad) |
+| **Gemini** (concise practical tasks) | [Read online](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-en.html) | [Read on GitHub](gemini/Agentic-Player-One-Gemini-en.md) | Taking a shorter route through all seven stages, with quick references for common tasks (like a crisp, no-nonsense dad) |
 
 Pick either edition to get started. Each has its own numbering.
 

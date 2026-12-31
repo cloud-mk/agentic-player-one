@@ -41,11 +41,11 @@ test('local-only, plan, implementation, review, PR update and external execution
   const expectActions = { build:'local', 'release-plan':'release-plan', gather:'plan', audit:'inspect', reproduce:'inspect', 'feature-request':'inspect', 'ui-change':'inspect', 'iterate-implement':'pr', 'pr-update':'pr-update', merge:'merge', publish:'release', deploy:'deploy' };
   for (const [id,action] of Object.entries(expectActions)) assert.equal(tasks.find(t=>t.id===id).action,action,id);
   const get=id=>plain(tasks.find(t=>t.id===id).zh.prompt);
-  assert.match(get('build'),/停在本机，不推送、不发布、不部署/);
-  assert.match(get('gather'),/会议或 AI 共识不自动等于我的授权/);
-  assert.match(get('iterate-implement'),/本次停在 PR，不合并、不发布、不部署/);
-  assert.match(get('pr-update'),/更新同一 PR，不另开重复请求/);
-  assert.match(get('publish'),/不在发布步骤偷偷改动/);
+  assert.match(get('build'),/停在本机，不推送、发布或部署/);
+  assert.match(get('gather'),/多方讨论与 AI 共识仍由我决定是否采纳/);
+  assert.match(get('iterate-implement'),/做到 PR 为止，不合并、发布或部署/);
+  assert.match(get('pr-update'),/原分支更新同一 PR/);
+  assert.match(get('publish'),/只发布已验收版本，保留源码/);
 });
 test('fixed prompt words own the concept tags; placeholder-only words cannot become bound terms', () => {
   for (const task of tasks) {

@@ -104,7 +104,7 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
       await page.locator('#next-gather-iterate-implement').click();
       await pause(page);
       assert.ok(page.url().endsWith('#iterate-implement'));
-      assert.ok((await page.locator('#source-label').textContent()).startsWith('5.3 '));
+      assert.ok((await page.locator('#source-label').textContent()).startsWith(`${tasks.find(t=>t.id==='gather').number} `));
       await page.locator('#return-button').click();
       await pause(page);
       assert.ok(page.url().endsWith('#gather'));
@@ -122,10 +122,13 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
       assert.match(instruction,/我已确认实施/);
       assert.match(instruction,/创建或更新 PR/);
       assert.doesNotMatch(instruction,/【分支名|【Issue 编号/);
-      await page.locator('#next-iterate-implement-pr-update').click();
+      await page.locator('#next-iterate-implement-iterate-review').click();
+      await pause(page);
+      assert.ok(page.url().endsWith('#iterate-review'));
+      await page.locator('#next-iterate-review-pr-update').click();
       await pause(page);
       assert.ok(page.url().endsWith('#pr-update'));
-      assert.match(await page.locator('#prompt-pr-update').textContent(),/更新同一 PR，不另开重复请求/);
+      assert.match(await page.locator('#prompt-pr-update').textContent(),/原分支更新同一 PR/);
     });
     await t.test('local project and handoff routes are complete, with delivery planning separate from publication', async () => {
       for (const [from,to] of [['idea-prompt','github-research'],['github-research','write-foundation'],['write-foundation','build'],['build','pre-user'],['pre-user','deliver-local'],['release-plan','publish'],['release-plan','deploy']]) {
@@ -137,8 +140,8 @@ test('offline HTML reader: complete tasks, clipboard, concepts, navigation and a
       await navigate(page,'handoff-build');
       const handoff=await page.locator('#prompt-handoff-build').textContent();
       assert.match(handoff,/项目位置/);
-      assert.match(handoff,/验收办法，以及这次允许做到哪一步/);
-      assert.match(handoff,/只生成可独立使用的交办提示词/);
+      assert.match(handoff,/验收办法和允许做到哪一步/);
+      assert.match(handoff,/只生成交办提示词/);
     });
     await t.test('retired entry links ask the reader to choose instead of silently switching the authorized action', async () => {
       await page.goto(`${url('zh')}#experiment-compare`);

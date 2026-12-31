@@ -11,10 +11,12 @@
   let restoringFocus = false;
   let hideTimer;
   const copyTimers = new WeakMap();
+  let selectedTheme = null;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   try {
     const prefs = JSON.parse(localStorage.getItem('apo-gpt-reader') || '{}');
-    if (['light','dark'].includes(prefs.theme)) root.dataset.theme = prefs.theme;
-    if ([100,125,150,200].includes(prefs.font)) setFont(prefs.font);
+    if (['light','dark'].includes(prefs.theme)) selectedTheme = prefs.theme;
+    if ([80,90,100,110,125,150,200].includes(prefs.font)) setFont(prefs.font);
   } catch {}
   function setFont(value) {
     root.style.setProperty('--reader-size', `${value}%`);
@@ -22,21 +24,42 @@
     document.getElementById('font-size').value = String(value);
   }
   function savePrefs() {
-    try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: root.dataset.theme || 'light', font: Number(document.getElementById('font-size').value) })); } catch {}
+    try { localStorage.setItem('apo-gpt-reader', JSON.stringify({ theme: selectedTheme, font: Number(document.getElementById('font-size').value) })); } catch {}
   }
   document.getElementById('font-size').addEventListener('change', event => { setFont(Number(event.target.value)); savePrefs(); hideTip(); });
   function renderTheme() { document.getElementById('theme-toggle').textContent = root.dataset.theme === 'dark' ? `☀ ${data.ui.light}` : `☾ ${data.ui.dark}`; }
   renderTheme();
-  document.getElementById('theme-toggle').addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; renderTheme(); savePrefs(); });
+  systemTheme.addEventListener('change', () => {
+    if (selectedTheme) return;
+    root.dataset.theme = systemTheme.matches ? 'dark' : 'light';
+    renderTheme();
+  });
+  document.getElementById('theme-toggle').addEventListener('click', () => { selectedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = selectedTheme; renderTheme(); savePrefs(); });
   function setMode(value) {
     const mode = ['full','terms','words'].includes(value) ? value : 'full';
     document.body.dataset.mode = mode;
     document.querySelectorAll('button[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     hideTip();
   }
+  let readingPlace = null;
   document.querySelectorAll('button[data-mode]').forEach(button => button.addEventListener('click', () => {
-    setMode(button.dataset.mode);
-    document.getElementById(button.dataset.mode === 'terms' ? 'glossary' : 'start').scrollIntoView({block:'start'});
+    const previous = document.body.dataset.mode || 'full';
+    const mode = button.dataset.mode;
+    if (previous === mode) return;
+    if (previous !== 'terms') {
+      const header = document.querySelector('.topbar');
+      const top = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().bottom : 0;
+      const visible = node => { const r = node.getBoundingClientRect(); return node.getClientRects().length && r.bottom > top && r.top < innerHeight; };
+      const linked = document.getElementById(decode(location.hash))?.closest('.task');
+      const current = linked && visible(linked) ? linked : [...document.querySelectorAll('.task')].find(node => visible(node) && node.getBoundingClientRect().bottom > top + 32) || [...document.querySelectorAll('main > section')].find(visible);
+      readingPlace = current ? { id:current.id, top:current.getBoundingClientRect().top } : null;
+    }
+    setMode(mode);
+    if (mode === 'terms') document.getElementById('glossary').scrollIntoView({block:'start'});
+    else if (readingPlace) {
+      const current = document.getElementById(readingPlace.id);
+      window.scrollBy({ top:current.getBoundingClientRect().top - readingPlace.top, behavior:'instant' });
+    }
   }));
   document.getElementById('menu-toggle').addEventListener('click', event => {
     const open = document.getElementById('sidebar').classList.toggle('open');
@@ -88,7 +111,7 @@
     const focus = saved?.focusId && document.getElementById(saved.focusId);
     if (Number.isFinite(saved?.y)) window.scrollTo({ top: saved.y, behavior:'instant' });
     else target.scrollIntoView({ block:'start', behavior:'instant' });
-    restoringFocus = Boolean(saved);
+    restoringFocus = Boolean(saved && (Number.isFinite(saved.y) || saved.focusId));
     if (restoringFocus) tipsSuppressed = true;
     const visibleFocus = focus && focus.getClientRects().length && !focus.closest('[hidden]');
     (visibleFocus ? focus : target).focus({ preventScroll:true });
@@ -164,6 +187,7 @@
   document.addEventListener('pointerover', event => {
     if (event.pointerType === 'touch') return;
     const element = event.target.closest('a[data-term]');
+    if (input === 'keyboard' && document.activeElement?.matches('a[data-term]') && document.activeElement !== element) return;
     if (element) showTip(element);
     else if (tooltip.contains(event.target)) clearTimeout(hideTimer);
   });
@@ -173,10 +197,12 @@
     if (input === 'touch') hideTip();
   }, true);
   document.addEventListener('pointermove', event => {
-    if (!tipsSuppressed || event.pointerType === 'touch') return;
+    if (event.pointerType === 'touch') return;
+    input = 'pointer';
+    const suppressed = tipsSuppressed;
     tipsSuppressed = false;
     const element = event.target.closest('a[data-term]');
-    if (element) showTip(element);
+    if (element && (suppressed || element !== trigger)) showTip(element);
   }, { passive:true });
   document.addEventListener('pointerout', event => {
     if (event.target.closest('a[data-term]') || tooltip.contains(event.target)) hideTimer = setTimeout(hideTip, 180);

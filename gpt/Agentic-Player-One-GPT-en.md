@@ -20,7 +20,8 @@ Start at Ideate for a new project. For an existing one, choose the task in front
 - [7.2 Something is broken. Find the cause before fixing it](#reproduce)
 - [7.3 I want to add or improve a feature](#feature-request)
 - [7.4 I want a clearer interface, layout or interaction](#ui-change)
-- [5.2 Ask an independent agent to review a plan or PR](#audit)
+- [7.6 The PR is open. Ask another AI to review and test it](#iterate-review)
+- [7.9 Add confirmed core requirements to SPEC](#update-spec)
 - [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 AI advice and reviewer consensus do not approve work on your behalf. Confirm the project and scope before copying an instruction.
@@ -119,10 +120,10 @@ Concepts used in this prompt: [GitHub](#term-github) · [License](#term-license)
 ```text
 My goal: [complete goal and use situation].
 Devices and constraints: [device/system, budget and whether data may leave it; say if none].
-Compare changing settings, existing software, adapting a project and building something. Search GitHub for similar ideas and reference code, and user or player forums and communities for discussions. Point out blind spots I missed.
-Compare useful options, costs, privacy and maintenance. Check the license and restrictions before reusing open-source code.
-Recommend a path with reasons and verifiable sources. Separate what documentation says, what you actually inspected and what you infer. If you cannot browse, say so rather than inventing search results.
-Research only: do not install, upload my data or develop. Propose a minimal experiment first if a material uncertainty needs one.
+Compare changing settings, existing software, adapting a project and building it. Search GitHub for related projects and reference code, and user or player communities for real feedback and overlooked needs.
+Recommend an option considering cost, privacy and maintenance. Check the license before using open-source code and explain reuse, modification and distribution terms.
+Include verifiable sources and distinguish documentation, actual checks and inference; propose a small experiment for a decision-changing uncertainty.
+Research only: do not install, develop or upload my data.
 ```
 
 **How to judge the reply:** Choose what solves the real task. A suitable existing tool can end the research; you do not have to build for its own sake.
@@ -147,15 +148,15 @@ Have the AI record the agreed principles and acceptance conditions.
 
 **For example:** The first plant log stores dates locally, without accounts or cloud sync. Records must survive reopening.
 
-Concepts used in this prompt: [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules)
 
 ```text
 Project: [new project directory or existing repository/path].
 I have confirmed: [purpose, scope, things to preserve and important constraints].
-Read existing documents and source; for a new project, check the location and agreed material first. Record a short SPEC.md with purpose, use cases, scope, non-goals, principles to preserve and observable acceptance criteria.
-Draft or update README.md for purpose and intended use. Use AGENTS.md or the current client’s project rules to require reading the spec, preserving existing work and checking results. Prepare an appropriate .gitignore and inspect pending content and history for credentials. Ignore rules do not protect already tracked files or remove history.
-Update existing documents rather than creating parallel specifications. Add architecture or data documents only when needed; do not make me invent internal task numbers.
-Identify substantive decisions I still need to make and the file locations. Change foundation documents only: no feature code, push or publication. Explain conflicts with core principles first.
+Check the directory, existing documents and source. Record the confirmed purpose, use cases, scope, non-goals, principles and observable acceptance criteria in SPEC.md.
+Maintain README.md for purpose and use, and AGENTS.md or the current client’s project rules for reading the spec, preserving work and verifying results. Prepare .gitignore and architecture notes as needed.
+Inspect pending files and history for credentials and other sensitive information. Report file locations and decisions I still need to make.
+Update necessary project documents only; do not edit features, push or publish, and confirm conflicts with core principles first.
 ```
 
 **How to judge the reply:** Judge the foundation by whether you understand the goal, exclusions and acceptance conditions, not how technical it sounds.
@@ -178,10 +179,10 @@ Concepts used in this prompt: [Prototype](#term-prototype) · [Test Data](#term-
 
 ```text
 Project and interface goal: [location and interface or interaction to improve].
-Preserve: [existing behavior, data and other constraints].
-Read the spec and current interface. Show an understandable prototype or preview and explain how a user would operate it and what changes.
-If preview files are needed, use test data in a separate preview location. Do not replace the real interface or access real records. Distinguish the preview from implemented features.
-Tell me how to view it and which significant choices I should make. Wait for acceptance before changing real features, pushing or going live.
+Preserve: [existing behavior, data and other requirements].
+Read the spec and current interface. Make a viewable prototype in a separate preview location using test data. Explain layout and interaction changes and identify demo-only behavior.
+Give opening instructions and meaningful choices, considering narrow screens, larger text and light/dark themes.
+Create a separate preview only, preserving the real interface and records; wait for my visual approval before implementing features, pushing or going live.
 ```
 
 **How to judge the reply:** Follow a real user’s sequence through the preview. Check interactions and preserved behavior, not just an attractive image.
@@ -210,11 +211,10 @@ Concepts used in this prompt: [Prompt](#term-prompt) · [Agent](#term-agent)
 
 ```text
 Turn our confirmed idea, research, specification and review decisions into a standalone prompt for an execution agent.
-Project location: [repository/local directory; identify material not yet accessible to the executor].
-Delivery: [local version first, or I have authorized development through a PR].
-Include the agreed goal, scope, behavior and data to preserve, material paths or links, acceptance checks and authorized stopping point. Do not turn AI suggestions or undecided opinions into my approval.
-List genuine open decisions separately and require checking the actual source and current state. State what inaccessible material is needed and remove private details and credentials.
-Generate the handoff prompt only. Do not develop, edit files or push.
+Project location: [repository/local directory].
+Delivery: [local version, or development through a PR].
+Include the agreed goal, scope, preserved behavior, material locations, acceptance checks and permitted stopping point. List undecided matters separately so the executor can check source and progress.
+Generate the handoff prompt only, without development, file edits or pushing; retain necessary context and remove private details and credentials.
 ```
 
 **How to judge the reply:** A fresh conversation with just this instruction and its attachments should know the project, goal and stopping point.
@@ -237,11 +237,12 @@ Concepts used in this prompt: [Git](#term-git) · [Branch](#term-branch) · [Tes
 
 ```text
 Project: [new directory or existing project location].
-Implement the local version from my confirmed [specification/change list], preserving unrelated behavior and data.
-Check the directory, source, existing edits and runtime requirements. Use Git checkpoints for a new formal project; for existing work, choose the appropriate development branch and starting point without overwriting anyone’s unsaved work.
-Complete the feature end to end and run it with test data. Check the acceptance criteria and existing behavior. For a bug, verify the original failure, fix it and add a relevant regression test.
-Once verified, save a coherent, reversible local commit and update necessary instructions. Report inability to run or use Git honestly.
-Give opening, use and closing instructions, two or three acceptance steps, observed results and remaining issues. Stop locally: no push, release or deployment.
+Implement a local version from my confirmed [specification/change list].
+Check source, progress, existing edits and runtime requirements. Use Git for a new formal project and an appropriate development branch for existing work.
+Run the complete behavior with test data and check acceptance criteria. For bugs, verify the failure and add a relevant regression test; check intended effects and existing behavior for features and UI changes.
+After verification, save a coherent local commit and synchronize confirmed changes to core requirements or acceptance criteria with the spec and necessary instructions.
+Give opening, use and closing instructions, two or three acceptance steps, observed results and unresolved items.
+Stop locally without pushing, releasing or deploying; preserve unrelated features, edits and real data, and confirm scope expansion or data-loss risks first.
 ```
 
 **How to judge the reply:** Expect actual files and a usable entry point, not just code in chat. Try the supplied input and close and reopen the app.
@@ -256,26 +257,25 @@ Give opening, use and closing instructions, two or three acceptance steps, obser
 
 **When to use it:** You have approved the scope and authorized pushing the result and creating a PR.
 
-**What to fill in:** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
+**What to fill in:** Give the location and approved changes. Reference agreed context in this chat, a spec, group discussion or Issue URL.
 
-**For example:** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
+**For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
 
 ```text
 Project: [repository URL or local project location].
-I have approved: [the changes I agree to implement; optionally attach a spec, minutes or Issue URL].
-Check the source, specification, current revision and unsaved work first. Implement only the approved changes, preserving other behavior and data. Choose an appropriate starting point and independent development branch. Update the corresponding open PR if one exists; do not automatically reopen a closed request.
-Implement and actually test the result, including existing behavior. For a bug, reproduce the target failure, fix it and add a regression test. For features or UI changes, verify the intended result instead of inventing a failure. Update necessary instructions and approved specification changes.
-After checks pass, commit, push and create or update the PR. A commit records local changes, a push sends commits to the remote, and a PR proposes changes for discussion and review; none of these means merging or releasing. For an existing Draft PR, check outstanding work and mark it ready for review only after implementation and validation are complete.
-Before pushing, check the diff for unrelated or private content and inspect GitHub Actions and other workflows for deployment or charges. Stop before the triggering action if that effect is not authorized.
-Report changes, observed tests, unverified and unresolved items, the commit ID, the PR URL and two or three steps I can follow to accept the result. Explain material scope conflicts or risks to real data first.
-Stop at the PR. Do not merge, release or deploy.
+I have approved: [change list; optionally attach a spec, group discussion or Issue URL].
+Read project instructions, spec and source. Check the revision and existing edits, choose a suitable starting point and implement on an independent development branch; update the related open PR when one exists.
+Implement and actually test: verify bugs and add regression tests, and check intended effects and existing behavior for features and UI changes. Synchronize confirmed changes to core requirements, rules or acceptance criteria with SPEC.md and necessary instructions.
+Check the diff, commit identity privacy and GitHub Actions or other automatic effects. After verification, commit, push and create or update the PR: commits save local versions, pushing sends them to the remote, and the PR is for independent review. Mark an existing Draft PR ready once implementation and validation are complete.
+Report changes, executed and unverified checks, remaining problems, the commit ID and PR URL, with two or three acceptance steps I can follow.
+Stop at the PR without merging, releasing or deploying; preserve unrelated edits and real data, and confirm scope expansion, data loss or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
 
-**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [7.6 The PR is open. Ask another AI to review and test it](#iterate-review) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [6.1 Choose a delivery format and prepare a proper release](#release-plan) · [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="review"></a>
 
@@ -295,50 +295,74 @@ Understand what was implemented, try it yourself and decide what follows.
 
 **For example:** Explain the plant-log features and guide me through saving, reopening and submitting an empty name.
 
-Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run)
+Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Edge Case](#term-edge-case) · [Test Data](#term-test-data) · [Dry Run](#term-dry-run)
 
 ```text
-Check [project location/PR] against the agreed goal. Explain in everyday words what is implemented, what is not and the limitations.
-Use the acceptance criteria in SPEC.md to identify the exact version to open and how. Give ordered clicks, inputs and expected results.
-Actually try normal operation with test data, a relevant edge case and an existing feature. Explain recovery and data preservation after a failure.
-Separate checks you ran, conclusions from code inspection and unverified items. A dry run previews intended actions without performing writes; it cannot replace actual execution and trials.
-Give me two or three essential acceptance steps and copyable input. Wait for my trial: do not edit, merge or publish in this task.
+Check [project location/PR] against the agreed goal. Explain what is implemented, what remains and current limitations.
+Use the acceptance criteria in SPEC.md to identify the version, opening instructions, ordered clicks, inputs and expected results.
+Actually try normal operation, a relevant edge case and existing behavior with test data. Explain recovery and saved records after a failure.
+Report executed checks, code inspection and unverified items separately; a dry run previews a plan without performing writes, so list real execution separately. Give two or three essential acceptance steps and copyable input.
+Explain and test in isolation only, preserving the project and real data without feature edits, merging or publication; confirm external writes or charges first.
 ```
 
 **How to judge the reply:** Compare actual and expected results. Send the steps and observations back when they differ; you do not have to read every line of code.
 
-**Next:** [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge) · [6.2 Prepare a local result I can reliably reopen later](#deliver-local) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
+**Next:** [5.3 The PR is open. Ask another AI to review and test it](#review-pr) · [7.7 Amend the current work using approved feedback](#pr-update) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [6.2 Prepare a local result I can reliably reopen later](#deliver-local) · [6.1 Choose a delivery format and prepare a proper release](#release-plan)
 
 <a id="audit"></a>
 
-### 5.2 Ask an independent agent to review a plan or PR
+### 5.2 Ask another AI to review the plan before work begins
 
 **Inspect first**
 
-**When to use it:** You want an outside check before development or an implementation review by an agent that did not write it.
+**When to use it:** You have a draft plan and want to find omissions or unnecessary complexity before implementation. Use the next task for a submitted PR.
 
-**What to fill in:** Supply the project, proposal or PR, spec and relevant context. A bare Issue number is not enough in a fresh chat.
+**What to fill in:** Give the location, plan and agreed goal; include text or accessible links when changing chats.
 
-**For example:** Review the plant-log sorting proposal, or its PR, and check that existing saving still works.
+**For example:** Review whether the plant-log sorting plan helps find plants that need water and whether there is a simpler option.
 
-Concepts used in this prompt: [Code Review](#term-review) · [Diff](#term-diff) · [Security](#term-security)
+Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
 
 ```text
-Project and material: [repository/path, proposal or PR, spec and necessary context].
-Review independently. State whether you are reviewing a plan or an implementation and what you can actually access.
-For a plan, check the goal, omissions, assumptions, scope and acceptance conditions. For a PR, perform a code review: identify the exact revision and diff and check implementation, scope, existing behavior and data.
-Include relevant security checks: exposed credentials, unauthorized file access, repeated or simultaneous saves overwriting data, or input wrongly interpreted as code. Explain consequences and evidence without a list of attack jargon.
-Group findings as required fixes, suggestions, questions and unverified items. Give locations and the shortest useful validation. Do not describe code inspection as an executed test. Say if independence or access is unavailable.
-Keep source read-only. Run necessary checks only in an isolated copy of a trusted project with test data. Do not edit the project, post, approve or merge on the user’s behalf.
+Project and plan: [location, proposal and agreed goal].
+Review the plan independently against SPEC.md and README.md. Check goals, preserved behavior, scope, key assumptions and acceptance criteria, identifying omissions and unnecessary complexity.
+Give required adjustments, suggested improvements and decisions for me, with evidence, practical effects and recommendations.
+Review the plan and inspect the project only; do not edit files, post feedback or implement.
 ```
 
-**How to judge the reply:** Judge evidence, consequence and reproducibility before counting opinions. Missing material is neither a pass nor proof of a defect.
+**How to judge the reply:** Look for evidence and useful decisions. Approve a plan before development; use the implementation review once a PR exists.
 
-**Next:** [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [5.3 The PR is open. Ask another AI to review and test it](#review-pr)
+
+<a id="review-pr"></a>
+
+### 5.3 The PR is open. Ask another AI to review and test it
+
+**Review and post Comment**
+
+**When to use it:** A PR is open but not merged, and you want an independent check of implementation, decisions and behavior. Give this to an agent that did not write the change.
+
+**What to fill in:** Give the project, PR and approved requirements or group discussion; reference confirmed context in the same chat, or use project documents when there is no extra material.
+
+**For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
+
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+
+```text
+Independently review PR [URL] in [project/repository].
+Use README.md, SPEC.md and my approved requirements [change list, group discussion or related Issue; otherwise use project documents]. Check the latest commit and diff for omissions, misinterpretation, scope expansion, bugs and regressions.
+Perform a code review and relevant security checks in context, run tests in an independent copy and check existing-behavior regression tests, privacy and data preservation.
+Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the review on the PR as a Comment.
+Review, test in isolation and post a Comment only, without implementation edits or merging; confirm real-record access, external writes or charges first.
+```
+
+**How to judge the reply:** Check the reviewed commit and evidence before adopting suggestions. Review Comment provides feedback, Approve signals acceptance and Request changes asks for revisions; the latter two use another permitted account. Reviews do not replace your merge authorization. Old inline comments may become Outdated when their code changes; re-review the latest commit after amendments.
+
+**Next:** [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.7 Amend the current work using approved feedback](#pr-update) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [7.6 The PR is open. Ask another AI to review and test it](#iterate-review)
 
 <a id="gather"></a>
 
-### 5.3 Combine the reviews and help me choose this task’s scope
+### 5.4 Combine the reviews and help me choose this task’s scope
 
 **Discuss first**
 
@@ -346,24 +370,25 @@ Keep source read-only. Run necessary checks only in an isolated copy of a truste
 
 **What to fill in:** Give the goal, opinions and anything you have explicitly approved. Do not treat unapproved suggestions as accepted work.
 
-**For example:** Combine the APO reviews, distinguish necessary fixes from optional suggestions, and recommend the next bounded task.
+**For example:** Combine independent reviews of the plant-log sorting PR, distinguish required fixes, optional suggestions and disagreements, and recommend a bounded update.
 
 ```text
 Project and goal: [location, current goal and principles to preserve].
-Material: [reviews, trial feedback, minutes or links].
-I have explicitly approved: [approved work, or say no decision yet].
-Check the opinions against source/specification, remove duplicates and separate confirmed problems, suggestions, disagreements and unverified claims. Identify different revisions; votes are not evidence.
-Recommend this task’s scope and order, explaining benefits, costs and the consequence of deferring work. List substantive decisions I still need to make and your recommendation.
-Finish with separate approved-for-execution and awaiting-my-decision lists, including acceptance checks. A meeting or AI consensus is not automatically my authorization. Summarize and recommend only: no development, push or posting for me.
+Material: [reviews, trial feedback, group discussion or links].
+I have approved: [approved work, or say no decision yet].
+Verify opinions against source and spec, remove duplicates and separate confirmed problems, suggestions, disagreements and unverified items. Check which revision each person reviewed.
+Recommend scope and order, explaining benefits, costs and consequences of deferral. List remaining decisions with your recommendation.
+Finish with approved-for-execution and awaiting-decision lists and acceptance checks.
+Summarize and recommend only, without development, pushing or posting for me; adoption of group discussion and AI consensus remains my decision.
 ```
 
 **How to judge the reply:** You should be able to select a clear set of changes. Ask for investigation where evidence is missing instead of accepting every suggestion.
 
-**Next:** [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.2 Ask an independent agent to review a plan or PR](#audit)
+**Next:** [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.7 Amend the current work using approved feedback](#pr-update) · [5.2 Ask another AI to review the plan before work begins](#audit)
 
 <a id="merge"></a>
 
-### 5.4 I accepted this PR. Merge it into the agreed target
+### 5.5 I accepted this PR. Merge it into the agreed target
 
 **Authorize a merge**
 
@@ -376,12 +401,11 @@ Finish with separate approved-for-execution and awaiting-my-decision lists, incl
 Concepts used in this prompt: [Merge](#term-merge) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Issue](#term-issue) · [Comment](#term-comment)
 
 ```text
-I accepted [PR URL] for [features/results I verified] and authorize merging it into the agreed target branch.
-First confirm the remote still contains the commit ID I accepted and that the target and scope are correct. Inspect the PR's Checks: what ran, its result and which checks this project requires. GitHub Actions runs automated workflows; Checks report results. They are different. Report absent, skipped or unverified checks honestly; no recorded failure is not a passing result.
-If the revision changed, blockers remain or merging would cause unauthorized deployment, report that first. Do not silently substitute the latest version or bypass rules.
-When conditions are met, merge and give the PR, target branch and exact resulting commit URL.
-Report linked Issue status. For issues I authorized you to close, verify resolution and the project's closure conditions, add a Comment recording the fix commit and validation evidence, then close. Leave issues open if project closure conditions still require a release, another edition's fix or further acceptance. A comment is a record, not approval of code or a merge.
-Do not automatically delete branches, release or deploy.
+I accepted [PR URL] for [features/results I verified] and authorize merging into the agreed target branch.
+Confirm the remote is still the accepted commit ID. Check review resolutions, target and scope, and which Checks passed, were skipped or have not run, including required checks; GitHub Actions runs workflows while Checks presents results.
+Inspect automatic effects of merging. When conditions are met, merge and report the PR, target branch and exact resulting commit URL.
+For linked Issues I authorized you to close, confirm the fix and project closure conditions, add a Comment with the fix commit and validation evidence, then close; explain remaining work for others.
+Merge the accepted revision and handle Issues within existing authorization only, without deleting branches, releasing or deploying; confirm revision changes, blockers or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** Verify that the PR really merged and the target revision is identified. Delivering it to users is a separate release or deployment task.
@@ -411,13 +435,14 @@ Concepts used in this prompt: [GitHub Pages](#term-pages) · [README.md](#term-r
 ```text
 Project and accepted result: [location/PR or commit URL].
 Audience: [myself/specified people/the public]. Delivery: [local files or application, source download, static website or online service; recommend if unsure].
-Inspect and propose a delivery plan I can approve:
-1. Recommend a suitable format. Explain whether a build, installer, GitHub Pages or server is needed. Local-only use does not require GitHub, and source storage does not require a Release. Keep public/private visibility a separate agreed decision; Pages means publishing a static site.
-2. Check that README.md explains purpose, dependencies, opening/installation, use and limitations.
-3. Check the existing license, third-party terms and attribution. Preserve confirmed licensing; do not default to MIT or equate public with open source. Give concrete options when I must decide.
-4. Check author information and email privacy. Explain the account’s actual GitHub noreply email where useful; do not invent an identity or require a public personal address.
-5. Match exact source, version and deliverables. Where appropriate, recommend SemVer, a tag, release, changelog/release notes and attachments. Identify automatic publication or billing effects.
-State what is ready, what is missing and which execution task to use. Inspect and plan only: no file edits, tags, publication or deployment.
+Inspect and recommend a delivery plan:
+1. Choose a suitable format and explain the actual need for a build, installer, GitHub Pages or server; distinguish storing source, publishing downloads and going live.
+2. Check that README.md covers purpose, dependencies, opening/installation, use and limitations.
+3. Check the existing license, third-party terms and attribution, and explain the distribution scope.
+4. Check author and committer identity and email privacy using the account’s actual GitHub noreply email, including the history to be published.
+5. Align source, version and deliverables, using SemVer, a tag, release, changelog/release notes and attachments as appropriate; check automatic publication and charges.
+State what is ready, what is missing and which release task to use.
+Inspect and plan only; do not edit files, licensing or visibility, create tags, publish or deploy.
 ```
 
 **How to judge the reply:** Know the audience, entry point and exact version. Complete and verify necessary documentation or source changes before releasing an accepted version.
@@ -440,11 +465,10 @@ Concepts used in this prompt: [Build](#term-build) · [Artifact](#term-artifact)
 
 ```text
 Prepare [project location and accepted version] for local use on [device/system].
-Verify the exact source and existing records. Choose the simplest reliable format: do not force an installer for files that open directly. If a build is required, produce the appropriate artifact.
-Use a separate output location and preserve the project, real configuration and data. Check for accidental secrets or API keys.
-Use a separate directory containing only the files delivered to me. Follow the instructions to actually open it, perform key operations with test records, close and reopen. Explain remaining external dependencies and non-offline parts.
-Give the delivery path, future opening/closing instructions, test results, remaining issues and the location of unique data and its backup. If source or instructions still need changes, identify the gap and return to development and review rather than silently changing the accepted version.
-Deliver locally only: no push, GitHub publication or deployment.
+Verify exact source and choose the simplest reliable format. When a build is needed, generate the artifact in a separate output location and check for passwords, tokens or keys.
+In another directory, use only delivered files to open the result, complete key tasks with test data and close and reopen it. Explain external tools, services and offline limits.
+Report delivery paths, opening/closing instructions, tests, gaps and local data and backup locations.
+Deliver local files only, without pushing, publishing to GitHub or deploying; preserve the original project and real data, and report gaps requiring accepted-source changes first.
 ```
 
 **How to judge the reply:** Close the development tools and open the delivered result from its instructions. A working source folder does not prove a package works.
@@ -466,11 +490,11 @@ Deliver locally only: no push, GitHub publication or deployment.
 Concepts used in this prompt: [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
 
 ```text
-I approve publishing [accepted result and confirmed version/delivery format] in [GitHub repository] using our approved release plan.
-Verify the exact commit, licensing and third-party obligations, README, author information, email privacy and intended audience. Check for automatic deployment or billing effects not authorized here.
-Verify any required artifacts actually came from that commit and work; success in a development folder is not an artifact test. If files are missing, tests fail or source/version files need edits, report the gap and return to development and review. Do not change source silently during release.
-When ready, use the agreed tag for the exact commit and create a GitHub Release with release notes, limitations, download and use instructions. Preserve earlier versions and published tags; do not label an unapproved edition stable.
-Recheck files and version through the user’s download entry point. Return the release URL, exact commit, attachments and observed results. Deployment requires separate authorization and is outside this task.
+I authorize publishing [accepted result and version/delivery format] in [GitHub repository] under the agreed plan.
+Verify the exact commit, license, third-party terms, README, author and committer privacy emails, visibility and automatic workflow effects.
+Prepare artifacts from that commit and test them separately. When ready, use the confirmed tag to create a GitHub Release with release notes, limitations, downloads and use instructions.
+Recheck files and version from the user’s download entry point. Report URLs, exact commit, artifacts and observed results, distinguishing this from website or service deployment.
+Publish the accepted version only, preserving source, existing releases and published tags without deployment; confirm missing files, failed verification or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** Check that users receive the accepted version with complete instructions and attachments. A release and a live website are separate deliveries.
@@ -492,22 +516,22 @@ Recheck files and version through the user’s download entry point. Return the 
 Concepts used in this prompt: [Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Migration](#term-migration)
 
 ```text
-I authorize deploying [project and accepted version] to [GitHub Pages/specified hosting or server service], changing only [approved scope].
-Verify the destination, exact source, requirements, permissions and costs, including effects on real data and other services. GitHub Pages is also a live deployment; uploading source does not automatically authorize it.
-Keep necessary backups and a verifiable recovery method. Rehearse any data migration and recovery on a copy first. Choose isolated trials according to actual risk rather than forcing extra environments onto a simple static site.
-Deploy only accepted content. Do not edit source on the fly or change other services or certificates. Explain material risks or missing permissions and stop before affected operations when the target or recovery is uncertain.
-Check the version and key behavior through the real public/user entry point after deployment. Report the URL, observations, unverified items and recovery method. Do not call a local rehearsal a successful deployment.
+I authorize deploying [project and accepted version] to [GitHub Pages/hosting/server], changing [approved scope].
+Verify target, exact source, runtime, permissions, cost and affected records/services; check a GitHub Pages static site as a live deployment too.
+Prepare a backup and recovery method appropriate to the risk. For a migration, rehearse upgrade and recovery on a copy before the agreed deployment.
+Check version and key behavior through the real access URL. Report the address, observed tests, unverified items and recovery method.
+Deploy accepted content only, preserving unrelated services, source and real data; confirm unclear targets, recovery or permissions and costs beyond the approved scope first.
 ```
 
 **How to judge the reply:** Verify the real URL or user entry point. Where real data is involved, check existing records and recovery.
 
-**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.8 Something went wrong. Plan a safe recovery first](#recovery-plan)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [7.1 It works, but the result is not what I wanted](#expectation-gap) · [7.10 Something went wrong. Plan a safe recovery first](#recovery-plan)
 
 <a id="iterate"></a>
 
 ## 07 Iterate
 
-Start with a real mismatch, bug, feature request or interface idea.
+Start with feedback or a new idea: agree a plan → implement a PR → independent review and tests → choose feedback → amend → re-review, accept and authorize merging. Update the spec for core changes; return to Release for a new delivery, or save and pause.
 
 <a id="expectation-gap"></a>
 
@@ -525,15 +549,15 @@ Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
 
 ```text
 Project: [name and repository or local path].
-I expected [goal and way of using it], but in actual use [result or difficulty]. Preserve [behavior/data that must not change].
-Inspect the current version, spec and relevant source. Distinguish an agreed but missing requirement, a new need, and an operation or settings issue. Do not assume it is a bug.
-Explain the gap using my real use case, evidence and unverified points. Recommend a small complete improvement with acceptance criteria.
-Explain material trade-offs and your recommendation. Inspect and propose only: no code changes, commits or push. Wait for the selected scope before implementation.
+I expected [goal and use] but experienced [result or difficulty]. Preserve [behavior/data].
+Inspect the current version, spec and relevant source. Distinguish unimplemented agreed requirements, new needs and usage/settings problems, explaining the gap, evidence and unverified items through my real scenario.
+Recommend a minimal complete improvement and acceptance criteria. Identify confirmed core requirements that need updating in SPEC.md and explain remaining choices with recommendations.
+Inspect and propose only, preserving the project and real records without code edits, commits or pushing.
 ```
 
 **How to judge the reply:** Check that you and the agent mean the same goal. Technically functioning software can still miss the user’s purpose.
 
-**Next:** [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.9 Add confirmed core requirements to SPEC](#update-spec) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.8 Record a problem, feature request or UI suggestion first](#issue)
 
 <a id="reproduce"></a>
 
@@ -550,16 +574,16 @@ Explain material trade-offs and your recommendation. Inspect and propose only: n
 Concepts used in this prompt: [Log](#term-log) · [Test Data](#term-test-data)
 
 ```text
-Project: [repository/local path; help identify the version if unknown].
-I [actions before the failure], expected [result], but got [actual behavior/error].
-Inspect relevant source and useful logs and try to reproduce with test data. If reproduced, find the shortest steps. Compare versions if it worked before; check startup conditions for a first-launch failure.
-Separate facts, candidate causes and unverified items. Explain how to confirm the root cause and the smallest repair scope. Propose safe verification before any trial involving real data; do not destructively test production records.
-If it cannot be reproduced, say what is missing rather than claiming a diagnosis. Return a proposal and acceptance checks only. Do not edit code or push.
+Project: [repository/local path; identify the version if unclear].
+I did [steps before failure], expected [result] and saw [error or actual behavior].
+Inspect source and logs and reproduce with test data in an isolated copy, finding the shortest steps. Compare versions if it worked before; check setup for first-launch failures.
+Explain facts, possible causes, unverified items and how to confirm the root cause. Give a minimal fix plan and acceptance checks, or missing information when reproduction fails.
+Diagnose and test in isolation only, without code edits or pushing; preserve real records and confirm external writes or charges first.
 ```
 
 **How to judge the reply:** Check whether the agent actually observed your failure. Once a repair is approved, the implementation task requires reproduction and relevant regression checks.
 
-**Next:** [7.7 Record a problem, feature request or UI suggestion first](#issue) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [7.8 Record a problem, feature request or UI suggestion first](#issue) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="feature-request"></a>
 
@@ -577,16 +601,16 @@ Concepts used in this prompt: [Acceptance Criteria](#term-acceptance)
 
 ```text
 Project: [repository or local path].
-Use situation: [who needs to do what and when].
-I want [new or improved feature and result]. Preserve [existing behavior, data and constraints].
-Read the spec and source first, check whether the current version already offers a solution, and recommend a small complete scope with benefits, costs and likely effects.
-Give observable acceptance criteria and propose a simple preview for material interface choices. Do not invent a failure when this is not a bug.
-Separate known requirements from trade-offs I must decide. Assess only: do not edit files, create an Issue or push. I will select a recording or implementation task when needed.
+Use case: [who needs to do what and when].
+I want [feature or improvement and intended effect], preserving [existing behavior, data and constraints].
+Read the spec and source and check existing options. Recommend a minimal complete change, explain benefits, costs and effects, and give observable acceptance criteria and useful preview suggestions.
+List choices for me and core requirements or rules to add to SPEC.md once confirmed.
+Assess only; do not edit files, create an Issue or push.
 ```
 
 **How to judge the reply:** Describe the result you need rather than guessing databases, functions or branches.
 
-**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.9 Add confirmed core requirements to SPEC](#update-spec) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.8 Record a problem, feature request or UI suggestion first](#issue)
 
 <a id="ui-change"></a>
 
@@ -594,7 +618,7 @@ Separate known requirements from trade-offs I must decide. Assess only: do not e
 
 **Inspect first**
 
-**When to use it:** The interface looks poor, information is hard to find, controls are awkward or you want a different presentation.
+**When to use it:** The interface looks poor or is awkward, and you want to see a new design before implementation.
 
 **What to fill in:** Describe the location, what is unsatisfactory and desired effect. Add screenshots or references if available; text is enough to begin.
 
@@ -602,15 +626,15 @@ Separate known requirements from trade-offs I must decide. Assess only: do not e
 
 ```text
 Project and interface: [repository/local path and page or interaction].
-I dislike [layout, colors or interaction] and want [desired effect; optional reference].
-Inspect the existing interface, spec and implementation. Explain the most useful changes for the real use case and recommend a bounded proposal, with a separate preview if needed.
-Preserve [behavior, data, compatibility and other constraints]. Check narrow screens, text size, keyboard use and existing interaction as relevant. Do not sacrifice readability or usability for appearance.
-Explain how to compare before and after, how I can accept the result and what exists only in a preview. Propose only: do not replace the real interface, edit business code or push.
+I dislike [layout, colors or interaction] and want [desired effect; optional reference], preserving [behavior, data and compatibility].
+Read the spec and implementation, list essential controls and information, and make one or two viewable designs with mock data in a separate location. Consider narrow screens, larger text, light/dark themes and keyboard use.
+Explain how to view and compare the previews, how the layout supports existing tasks and the meaningful choices. After my visual approval, use the agreed design to guide feature integration and regression checks, updating SPEC.md for confirmed core changes.
+Create a separate preview only, without replacing the real interface, editing business code or pushing; preserve real data and wait for visual approval.
 ```
 
-**How to judge the reply:** Distinguish visual edits from changes to behavior. A good-looking preview still needs a real use trial.
+**How to judge the reply:** Inspect hierarchy and task controls yourself. Once satisfied, say to implement the preview, then use the implementation or amendment task for code and regression checks.
 
-**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [3.2 Show me an interface preview before I decide](#prototype) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
 
 <a id="iterate-implement"></a>
 
@@ -620,57 +644,82 @@ Explain how to compare before and after, how I can accept the result and what ex
 
 **When to use it:** Feedback, source investigation or reviews are complete, you chose the scope and authorized delivery through a PR. The full instruction is here; no assembly from other chapters is needed.
 
-**What to fill in:** Give the location and approved changes. A spec, minutes or Issue may be attached, but no pre-existing Issue or PR is required.
+**What to fill in:** Give the location and approved changes. Reference agreed context in this chat, a spec, group discussion or Issue URL.
 
-**For example:** Implement only the approved GPT redesign in cloud-mk/agentic-player-one, leave Gemini intact, verify it and open a PR. Stop before merging.
+**For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
 
-Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit Hash](#term-hash)
+Concepts used in this prompt: [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Regression Test](#term-regression) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Commit](#term-commit) · [Push](#term-push) · [Draft PR](#term-draft) · [Commit Hash](#term-hash)
 
 ```text
 Project: [repository URL or local project location].
-I have approved: [the changes I agree to implement; optionally attach a spec, minutes or Issue URL].
-Check the source, specification, current revision and unsaved work first. Implement only the approved changes, preserving other behavior and data. Choose an appropriate starting point and independent development branch. Update the corresponding open PR if one exists; do not automatically reopen a closed request.
-Implement and actually test the result, including existing behavior. For a bug, reproduce the target failure, fix it and add a regression test. For features or UI changes, verify the intended result instead of inventing a failure. Update necessary instructions and approved specification changes.
-After checks pass, commit, push and create or update the PR. A commit records local changes, a push sends commits to the remote, and a PR proposes changes for discussion and review; none of these means merging or releasing. For an existing Draft PR, check outstanding work and mark it ready for review only after implementation and validation are complete.
-Before pushing, check the diff for unrelated or private content and inspect GitHub Actions and other workflows for deployment or charges. Stop before the triggering action if that effect is not authorized.
-Report changes, observed tests, unverified and unresolved items, the commit ID, the PR URL and two or three steps I can follow to accept the result. Explain material scope conflicts or risks to real data first.
-Stop at the PR. Do not merge, release or deploy.
+I have approved: [change list; optionally attach a spec, group discussion or Issue URL].
+Read project instructions, spec and source. Check the revision and existing edits, choose a suitable starting point and implement on an independent development branch; update the related open PR when one exists.
+Implement and actually test: verify bugs and add regression tests, and check intended effects and existing behavior for features and UI changes. Synchronize confirmed changes to core requirements, rules or acceptance criteria with SPEC.md and necessary instructions.
+Check the diff, commit identity privacy and GitHub Actions or other automatic effects. After verification, commit, push and create or update the PR: commits save local versions, pushing sends them to the remote, and the PR is for independent review. Mark an existing Draft PR ready once implementation and validation are complete.
+Report changes, executed and unverified checks, remaining problems, the commit ID and PR URL, with two or three acceptance steps I can follow.
+Stop at the PR without merging, releasing or deploying; preserve unrelated edits and real data, and confirm scope expansion, data loss or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** Inspect the scope in the PR and follow the acceptance steps. Verify your goal rather than treating green tests as sufficient acceptance.
 
-**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [7.6 Apply the approved feedback to this same PR](#pr-update) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [7.6 The PR is open. Ask another AI to review and test it](#iterate-review) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [6.1 Choose a delivery format and prepare a proper release](#release-plan) · [R.1 Save today’s work and explain how to resume](#save)
+
+<a id="iterate-review"></a>
+
+### 7.6 The PR is open. Ask another AI to review and test it
+
+**Review and post Comment**
+
+**When to use it:** A PR is open but not merged, and you want an independent check of implementation, decisions and behavior. Give this to an agent that did not write the change.
+
+**What to fill in:** Give the project, PR and approved requirements or group discussion; reference confirmed context in the same chat, or use project documents when there is no extra material.
+
+**For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
+
+Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Diff](#term-diff) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Comment](#term-comment)
+
+```text
+Independently review PR [URL] in [project/repository].
+Use README.md, SPEC.md and my approved requirements [change list, group discussion or related Issue; otherwise use project documents]. Check the latest commit and diff for omissions, misinterpretation, scope expansion, bugs and regressions.
+Perform a code review and relevant security checks in context, run tests in an independent copy and check existing-behavior regression tests, privacy and data preservation.
+Report required fixes, suggested improvements, decisions for me and unverified items with locations, evidence and recheck methods, state whether you recommend merging, and submit the review on the PR as a Comment.
+Review, test in isolation and post a Comment only, without implementation edits or merging; confirm real-record access, external writes or charges first.
+```
+
+**How to judge the reply:** Check the reviewed commit and evidence before adopting suggestions. Review Comment provides feedback, Approve signals acceptance and Request changes asks for revisions; the latter two use another permitted account. Reviews do not replace your merge authorization. Old inline comments may become Outdated when their code changes; re-review the latest commit after amendments.
+
+**Next:** [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.7 Amend the current work using approved feedback](#pr-update) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [5.3 The PR is open. Ask another AI to review and test it](#review-pr)
 
 <a id="pr-update"></a>
 
-### 7.6 Apply the approved feedback to this same PR
+### 7.7 Amend the current work using approved feedback
 
-**Update the same PR**
+**Amend current work**
 
-**When to use it:** An open PR needs further changes after review or hands-on use.
+**When to use it:** Trials or reviews found more work, whether there is already a PR or only a local project.
 
-**What to fill in:** Give the original PR and the feedback you approved. Ensure an agent can access the full text behind any referenced note numbers.
+**What to fill in:** Give the original PR or local path and approved feedback, optionally with a group discussion or Issue URL.
 
 **For example:** Correct the date display after sorting in the same plant-log PR, preserving other changes.
 
 Concepts used in this prompt: [Branch](#term-branch) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Push](#term-push) · [Commit Hash](#term-hash)
 
 ```text
-In [open PR URL], address only my approved [review/trial feedback list].
-Verify the latest revision, original source branch, spec and existing edits without overwriting other work. Explain a closed request or scope mismatch rather than reopening it automatically.
-Investigate the feedback, implement the changes and run relevant regression tests, preserving existing behavior and data. Validate features or UI feedback against their intended result rather than inventing errors.
-After checks, commit and push to the original branch, updating the same PR rather than opening a duplicate. Explain unauthorized automatic deployment or billing effects first.
-Return the original URL, new commit ID, item-by-item results, tests, unverified and unresolved items and two or three renewed acceptance steps.
-Do not post comments, approve, merge, release or deploy for me.
+Current work: [open PR URL, or local project not yet in a PR].
+I approved these amendments: [review/trial feedback].
+Check the revision, original development branch, spec and existing edits. Apply the feedback and relevant regression tests, preserving working behavior and records; synchronize confirmed core requirements, rules or acceptance changes with SPEC.md.
+After verification, commit. For an open PR, check automatic workflows and private content before pushing to its original branch to update the same PR; otherwise save a local commit only.
+Report each outcome, the new commit ID, original PR or local path, executed and unverified checks, and acceptance steps.
+Apply approved amendments only, without reopening closed PRs, duplicating PRs or pushing a local-only project, merging, releasing or deploying; preserve other work and real data, and confirm scope changes or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** The URL can remain the same while the revision changes. Recheck affected behavior; approval of an older revision does not cover new edits.
 
-**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.2 Ask an independent agent to review a plan or PR](#audit) · [5.4 I accepted this PR. Merge it into the agreed target](#merge)
+**Next:** [7.6 The PR is open. Ask another AI to review and test it](#iterate-review) · [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [5.5 I accepted this PR. Merge it into the agreed target](#merge) · [6.1 Choose a delivery format and prepare a proper release](#release-plan) · [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="issue"></a>
 
-### 7.7 Record a problem, feature request or UI suggestion first
+### 7.8 Record a problem, feature request or UI suggestion first
 
 **Record a suggestion**
 
@@ -683,21 +732,47 @@ Do not post comments, approve, merge, release or deploy for me.
 Concepts used in this prompt: [Issue](#term-issue) · [Comment](#term-comment) · [Secret / API Key](#term-secret)
 
 ```text
-Project: [GitHub repository or local path; say if no repository exists].
-I approve recording this. Short topic: [title].
-Details: [bug actions/expected/actual result, or feature/UI use case, current gap and desired result].
-For an existing target repository, search related Issues, including closed records. Add a Comment on the same topic only with genuinely new information. With no new information return the original URL; create an Issue only if no topic matches. Use appropriate existing labels. An Issue tracks a topic; a Comment adds information to that record, so each opinion does not need a new Issue.
-Without a repository or write access, return a usable draft in the conversation; do not create a repository just to record it. Remove private details and credentials and show me a draft first when sharing is uncertain.
-Report what was actually created or added, its URL or draft, and how to follow progress. Do not edit or push code or publish a release.
+Project: [GitHub repository or local project location].
+I authorize recording this item. Topic: [title].
+Details: [bug steps/expected/actual, or feature/UI scenario, current gap and desired effect].
+Search related Issues, including closed ones. Add a Comment when the same topic has new information, return the existing URL when unchanged, or create a new record when no match exists, using suitable existing labels.
+Prepare verifiable details, remove private information and credentials, and report the record URL and how to follow progress.
+Record the problem or suggestion only, without editing or pushing code or publishing a release; confirm unclear sharing scope first.
 ```
 
 **How to judge the reply:** Verify the recorded content. An Issue tracks work; it does not mean implemented functionality and is not a prerequisite for development.
 
-**Next:** [7.2 Something is broken. Find the cause before fixing it](#reproduce) · [7.3 I want to add or improve a feature](#feature-request) · [5.3 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+**Next:** [7.2 Something is broken. Find the cause before fixing it](#reproduce) · [7.3 I want to add or improve a feature](#feature-request) · [5.4 Combine the reviews and help me choose this task’s scope](#gather) · [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement)
+
+<a id="update-spec"></a>
+
+### 7.9 Add confirmed core requirements to SPEC
+
+**Foundation docs only**
+
+**When to use it:** A discussion changed long-term goals, core rules, preserved principles or acceptance criteria, and you want to record the decision first. Ordinary bug fixes can follow the existing spec.
+
+**What to fill in:** Give the location, confirmed requirements, rules added or replaced and principles that remain. Keep undecided suggestions in the discussion.
+
+**For example:** The plant log must remain usable offline and sorting must preserve old records. Add these agreed principles and checks to the existing spec.
+
+Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance)
+
+```text
+Project: [repository/local location].
+Confirmed core changes: [purpose, rules or acceptance changes]. Preserve: [existing principles].
+Read the existing SPEC.md, README.md and relevant implementation. Update the corresponding sections, align goals, scope and acceptance criteria, and synchronize necessary project instructions.
+Report changed locations, a summary and unresolved conflicts for me.
+Update necessary documents only, without feature edits, pushing or publication; preserve unaltered principles and confirm substantive conflicts first.
+```
+
+**How to judge the reply:** Check placement, observable acceptance and preserved principles. Implement or amend the agreed work next; restoring promised behavior does not require inventing a new spec.
+
+**Next:** [7.5 The feedback is agreed. Implement it and deliver a PR](#iterate-implement) · [7.7 Amend the current work using approved feedback](#pr-update) · [R.1 Save today’s work and explain how to resume](#save)
 
 <a id="recovery-plan"></a>
 
-### 7.8 Something went wrong. Plan a safe recovery first
+### 7.10 Something went wrong. Plan a safe recovery first
 
 **Inspect first**
 
@@ -711,10 +786,10 @@ Concepts used in this prompt: [Rollback](#term-rollback) · [Backup](#term-backu
 
 ```text
 Project: [repository or local path].
-I want [known working behavior/version; help identify it if unclear] back because [current problem]. Preserve [later edits, new data and other important content].
-Inspect history, uncommitted work and real configuration/data locations. Explain source and data recovery separately; a code rollback does not necessarily restore records.
-Check available backups. Recommend the lowest-risk recovery, what it preserves or changes or loses, and how to verify it.
-Return a concrete plan for my approval only. Do not reset, delete, rewrite history, restore real data, push or deploy.
+Restore [known working behavior/version; identify it if unclear] because [problem], preserving [later edits, new records and other content].
+Inspect history, uncommitted work, configuration and data locations. Assess source rollback and data recovery separately and check available backups.
+Recommend the lowest-risk plan, what it preserves, changes or loses, and how to verify it.
+Plan recovery only, without resetting, deleting, rewriting history, restoring real data, pushing or deploying.
 ```
 
 **How to judge the reply:** Understand the effect on existing records before approving recovery. A force reset is not a universal repair.
@@ -742,10 +817,11 @@ Saving, handoffs, experiments and recovery, when you need them.
 Concepts used in this prompt: [Commit](#term-commit) · [Push](#term-push)
 
 ```text
-Project: [location]. Save scope: [local only, or the current development branch is authorized for GitHub sync].
-Inspect the working tree, existing edits and history. Save only separable, verified work as a clear commit, excluding others’ changes and private content. Preserve and explain work that cannot be safely separated or verified.
-Only push the current development branch when I explicitly allowed sync. Inspect workflows first and stop before a push that would cause unauthorized deployment or charges; verify the remote revision after pushing. Do not merge or release. Explain separate retention of real data, uploads and configuration; Git is not a backup of all records.
-Summarize in the conversation where work lives, what was saved, what was actually checked and what is needed next. Include necessary paths and revision information. Do not create duplicate reports or record credentials.
+Project: [location]. Save scope: [local only, or authorized synchronization to the current GitHub development branch].
+Inspect the working tree and history. Save separable, verified work as a clear commit and identify unfinished items.
+Push the current development branch within the agreed scope, checking uploaded content and automatic workflow effects first and verifying the remote afterward. Explain separate preservation of real records, uploads and configuration.
+Report result locations, save state, executed checks and what the next session needs.
+Save within the agreed scope only, without merging or releasing; preserve others’ edits and unique records, and confirm unauthorized deployment, charges or inseparable work first.
 ```
 
 **How to judge the reply:** You should be able to find the exact project and version later. A completion message does not save files.
@@ -767,10 +843,10 @@ Summarize in the conversation where work lives, what was saved, what was actuall
 Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec)
 
 ```text
-Take over [repository URL or local location]. Handoff and goal: [material, last confirmed state and next task].
-Read README.md, SPEC.md and applicable project rules. Check branch, revision and unsaved work. Use normal Git retrieval/sync when needed; compare divergent histories rather than forcing an overwrite.
-List missing dependency or configuration names without asking me to paste credentials. Identify data held only on the old device that source alone cannot restore.
-Report the version actually obtained, whether it runs and the next authorized task. Ask only necessary questions about missing context. Complete the handoff check first, without expanding features, pushing or going live.
+Take over [repository URL or local project] using [handoff material, last confirmed state and next goal].
+Read README.md, SPEC.md and project rules. Check the branch, revision and existing edits, fetch or synchronize source as needed and compare divergent progress.
+List missing dependencies and configuration names and identify unique records still on the previous device. Report the actual version, whether it runs and the next authorized task.
+Check the handoff only, preserving edits and data without forced replacement, feature expansion, pushing or deployment; keep credentials in their secure configuration.
 ```
 
 **How to judge the reply:** Align the project, version and unique data before development. Opening a repository is not a successful run.
@@ -792,11 +868,10 @@ Report the version actually obtained, whether it runs and the next authorized ta
 Concepts used in this prompt: [Dependency](#term-dependency)
 
 ```text
-Project: [repository or directory]. Device/system: [actual environment].
-Read instructions and rules to identify dependencies, versions and startup steps. Distinguish existing tools from missing requirements.
-Prepare necessary dependencies for a trusted project in an appropriate isolated environment. Extra privileges, system changes, real accounts and costs are outside this authorization; explain before those steps.
-Actually start with test data and tell me how to open, use and close it. On failure, identify the blocked step and needed information without pretending it is fixed or editing business behavior first.
-Prepare and report only: no push, release or deployment.
+Project: [repository/directory]. Device and system: [environment].
+Read project instructions and rules, identify dependencies, versions and startup commands, and compare available and missing runtime requirements.
+Prepare a trusted project’s dependencies in a suitable isolated environment. Actually start it with test data and give opening, use and closing instructions, failure locations and unverified items.
+Prepare to run only, without feature edits, pushing or deployment; confirm extra permissions, system settings, real accounts or charges first.
 ```
 
 **How to judge the reply:** Expect usable startup steps and an observed result, not just a list of software names.
@@ -818,11 +893,12 @@ Prepare and report only: no push, release or deployment.
 Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Default Branch / main](#term-default-branch) · [Push](#term-push)
 
 ```text
-I authorize saving [local project path] to GitHub at [owner/target repository] with [approved private/public] visibility.
-Check the account, author identity, project boundary and existing Git history/remotes. Do not create nested repositories or overwrite an existing project.
-Inspect outgoing files and history for credentials, private data, unrelated content and automatic deployment. .gitignore is not a substitute for inspection. Use real account settings for author email, optionally the supplied GitHub noreply address.
-When verified, create or reuse the target repository and identify its default branch. Do not assume it is named main or that its code is stable. Preserve valid history and push normally. Verify the remote commit and visibility. Explain uncertainty about identity, visibility or effects on an existing repository first.
-Return repository and commit URLs, actual visibility and unique local material to retain. Do not edit features, create a Release, enable Pages or deploy.
+I authorize saving [local project path] to GitHub in [account/target repository] with [confirmed private/public] visibility.
+Check account, directory, repository boundaries, history and remotes, and use the target repository or create the agreed new one.
+Inspect uploads and history for credentials, private details and unrelated files. Verify both author and committer use the account’s confirmed privacy email and check automatic workflow effects.
+Confirm the default branch name and purpose, preserve valid history, push normally and verify the remote commit and visibility.
+Report repository and commit URLs, actual public scope and unique records to retain locally.
+Save within agreed visibility only, without feature edits, replacing an existing repository, creating Releases, enabling Pages or deploying; confirm unclear identity or unauthorized deployment and charges first.
 ```
 
 **How to judge the reply:** Check the owner, visibility and verified upload. Source storage, a published download and a live site are different tasks.
@@ -844,11 +920,10 @@ Return repository and commit URLs, actual visibility and unique local material t
 Concepts used in this prompt: [PoC](#term-poc) · [API](#term-api)
 
 ```text
-Verify [specific uncertainty affecting the decision]. Success means [evidence required].
-Allowed scope: [local only/authorized network or budget; local only without extra permission].
-Design a minimal PoC for this question using a separate test location and invented data. Respect the permitted scope for any API, account, privacy, quota or external write.
-Actually perform safe authorized checks and separate evidence, inference and unverified points. Explain whether the result changes the recommendation. State inability instead of inventing results.
-Do not treat experimental code as a finished feature, edit the main project, push or deploy. Clean confirmed disposable artifacts and identify anything retained.
+Validate [decision-changing uncertainty] against [passing result] within [local only, or approved network/cost scope].
+Design a small PoC using fake data in a separate location. Check usage and write effects of APIs or other external services.
+Execute it and report evidence, inference, unverified items and whether the result changes the recommendation. Remove confirmed disposable experiment files and identify retained items.
+Perform an independent experiment only, without main-project edits, pushing or deployment; keep accounts, privacy, external writes and costs within the approved scope.
 ```
 
 **How to judge the reply:** The result should answer the specific uncertainty, not grow into a second project or a vague claim of feasibility.
@@ -870,16 +945,16 @@ Do not treat experimental code as a finished feature, edit the main project, pus
 Concepts used in this prompt: [Branch](#term-branch) · [Pre-release](#term-prerelease)
 
 ```text
-Project: [repository or local path]. Preserve [stable version/current behavior]. Experiment: [direction to try].
-Check source, existing work and real-data locations, then create a separate experimental branch from a verified stable starting point. Choose separate directories if concurrent running requires them; do not make me specify Git internals.
-Separate configuration, test records and storage. A code branch alone does not prove data isolation. Implement a small complete experiment and actually test it.
-Report its entry point, saved location, observations and limitations, including evidence that stable use is unaffected. Experiment locally only: no push, merge or publication.
-If others later need to try it, assess a pre-release under a separate release authorization.
+Project: [repository/local path]. Preserve [stable version/current behavior]. Experiment: [direction to try].
+Check source, existing work and record locations, then create an independent experiment branch from the confirmed starting point, using a separate working directory when simultaneous use is needed.
+Separate configuration, test data and storage, implement a minimal complete experiment and actually test it, including continued use of the stable version.
+Report its entry point, location, tests and limitations, and whether a later pre-release would suit others’ trials.
+Experiment locally only, without pushing, merging or releasing; preserve the stable version, existing edits and real records.
 ```
 
 **How to judge the reply:** Check the real read/write destinations, not just different window titles or branch names.
 
-**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.3 Combine the reviews and help me choose this task’s scope](#gather)
+**Next:** [5.1 Explain what you delivered and guide my acceptance trial](#pre-user) · [5.4 Combine the reviews and help me choose this task’s scope](#gather)
 
 <a id="execute-recovery"></a>
 
@@ -889,18 +964,17 @@ If others later need to try it, assess a pre-release under a separate release au
 
 **When to use it:** The recovery impact is understood and you explicitly approve a concrete plan.
 
-**What to fill in:** Give the project, approved plan and later work or records to preserve. Return to assessment if uncertain.
+**What to fill in:** Give the location, approved recovery plan and later code, records and configuration to preserve; use the recovery-planning task first if the plan is unclear.
 
 **For example:** Undo the sorting change using the agreed plan while retaining today’s records, then test saving and reopening.
 
 Concepts used in this prompt: [Backup](#term-backup) · [Rollback](#term-rollback)
 
 ```text
-Project: [repository or local path]. I approve the verified [specific recovery plan and material].
-Preserve: [later code, uncommitted work, real data and other specified content].
-Recheck the target, current state and necessary backups before action. Perform the approved, verifiable recovery only. Handle source and data separately, without expanding to hard reset, force push or unrelated deletion.
-Stop affected operations and explain if state changed or material could be lost without approval. After recovery, actually check the original problem, preserved items and key existing behavior. Report the result and recovery checkpoint location.
-This authorizes the approved local recovery only. Do not push, restore production, release or deploy unless included in the confirmed plan.
+Project: [repository/local path]. I authorize [verified recovery plan and material], preserving [later code, uncommitted work, real records and specified content].
+Recheck target, current state and necessary backups, then perform the agreed recovery, treating source and data separately.
+Actually verify the original problem, preserved items and key existing behavior. Report results and the version or backup used.
+Execute the approved local recovery only, without extending it to hard resets, force pushes, unrelated deletion or online operations; confirm changed state or risk to specified records first.
 ```
 
 **How to judge the reply:** Confirm restored behavior and retained records. A successful command alone does not verify the data.
@@ -922,10 +996,11 @@ This authorizes the approved local recovery only. Do not push, restore productio
 Concepts used in this prompt: [Artifact](#term-artifact)
 
 ```text
-Inspect [absolute directory path]. Preserve [specified items].
-Verify the real path, links, ownership and active use. Distinguish source/history, rebuildable artifacts, cache, and unique configuration, databases, uploads and backups.
-For repository copies also check unpushed commits, unique branches/tags, unsaved and untracked or ignored material. Ignored does not mean disposable.
-In the conversation, identify disposable, uncertain and essential material with reasons and recoverable sources, without exposing credentials. Assess only: do not move, delete or create extra cleanup report files.
+Inspect [complete directory path], preserving [specified content].
+Check actual location, purpose, links and use. Distinguish source/history, rebuildable artifacts, caches and unique configuration, databases, uploads and backups.
+For a repository copy, also inspect unpushed commits, unique branches/tags, existing edits and untracked or ignored records, identifying recoverable sources for valuable content.
+In this conversation list disposable, undecided and required items with reasons.
+Assess only, without moving or deleting files; preserve unique records and keep credentials out of the output.
 ```
 
 **How to judge the reply:** Identify unique data and current users before choosing deletion scope. A large file may be irreplaceable.
@@ -1288,7 +1363,7 @@ The old entry prepared an experiment branch without implementing a feature. Curr
 
 ### #restore
 
-The old entry rehearsed recovery in a new directory while preserving the original. Current task R.7 executes an approved recovery plan and may change the local project or data. Use task 7.8 to assess recovery first if no specific plan is approved.
+The old entry rehearsed recovery in a new directory while preserving the original. Current task R.7 executes an approved recovery plan and may change the local project or data. Use the recovery-planning task first if no specific plan is approved.
 
 [R.7 I approved the recovery plan. Carry it out and verify](#execute-recovery)
 
