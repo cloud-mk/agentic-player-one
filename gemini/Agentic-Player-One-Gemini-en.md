@@ -1,8 +1,8 @@
 # Agentic Player One™ (v2)
 
-**Gemini Edition · 28 Practical Prompts (20 Mainline + 8 Quick Ref) · 45 Lean Core Terms**
+**Gemini Edition · 29 Practical Prompts (21 Mainline + 8 Quick Ref) · 45 Lean Core Terms**
 
-A modern **Agentic Coding** field guide for beginners with zero programming background. You state the goal, approve the plan, and verify real results; your AI assistant writes code, runs tests, and manages versions. **Steps 01–07 (20 prompts)** cover the everyday loop from idea to release and iteration; **Quick Ref A–E (8 prompts)** cover saving, switching PCs, reading GitHub, cleanup, and advanced experiments; **F** holds the lean core glossary.
+A modern **Agentic Coding** field guide for beginners with zero programming background. You state the goal, approve the plan, and verify real results; your AI assistant writes code, runs tests, and manages versions. **Steps 01–07 (21 prompts)** cover the everyday loop from idea to release and iteration; **Quick Ref A–E (8 prompts)** cover saving, switching PCs, reading GitHub, cleanup, and advanced experiments; **F** holds the lean core glossary.
 
 ## What I Want to Do Right Now (Quick Jump)
 
@@ -13,9 +13,10 @@ A modern **Agentic Coding** field guide for beginners with zero programming back
 | Turn web-chat planning into one ready-to-run prompt for a local agent | `04-1` Generate handoff prompt -> `04-2` Build local v1 |
 | Get a plain briefing, run a safe trial, review a PR, or authorize merge | `05-1` Briefing & trial · `05-2` Independent review · `05-4` Merge PR |
 | Prepare release: pick format (local / source / Release / Pages), check license & privacy | `06-1` Release checklist (live server deploy adds `06-2`) |
-| Fix behavior mismatch, debug a bug, add a feature, or **polish UI** | `07-1` Read-only diagnosis (`07-2` to file a GitHub Issue) |
-| **Plan or review consensus is approved—implement, test, and open a PR** | **`07-3` Ship approved PR** -> tweaks via `07-4` -> merge via `05-4` |
-| Safe rollback / Save work / Switch PCs / Read GitHub / Cleanup / Experiments | `07-5` Rollback · `A-1` · `B-1`/`B-2` · `C-1` · `D-1` · `E-1`–`E-3` |
+| Fix behavior mismatch, debug a bug, or add a feature | `07-1` Read-only diagnosis (`07-2` to file a GitHub Issue) |
+| **UI looks poor or needs layout overhaul (UI preview first, then wire code)** | **`07-5` UI Redesign: preview interface first, then wire functional code** |
+| **Plan or AI chat consensus is approved—implement, test, and open a PR** | **`07-3` Ship approved PR** -> follow-up via `07-4` (PR or local) -> merge via `05-4` |
+| Safe rollback / Save work / Switch PCs / Read GitHub / Cleanup / Experiments | `07-6` Rollback · `A-1` · `B-1`/`B-2` · `C-1` · `D-1` · `E-1`–`E-3` |
 
 ## 7-Step Mainline Overview (01–07)
 
@@ -27,7 +28,7 @@ A modern **Agentic Coding** field guide for beginners with zero programming back
 | **04 Develop** | How do I get a working build? | Generate handoff prompt · Build working local v1 · Optional cleanup | Runnable local build, test results & Commit Hash |
 | **05 Review** | Does it truly work & stay safe? | Briefing & safe trial · Independent plan/PR review · Merge gate | Hands-on check, review findings & merge receipt |
 | **06 Release** | How do I ship it cleanly? | Branch by delivery format · Check README/License/privacy/SemVer · Optional deploy | Clear README, License, version/Tag, deliverable or URL |
-| **07 Iterate** | How do I fix or improve it? | Diagnose 4 common needs · Optional Issue · ★Ship approved PR · Refine & rollback | Clear plan, reviewable PR, safe merge or rollback |
+| **07 Iterate** | How do I fix or improve it? | Diagnose needs · UI-first redesign · Optional Issue · ★Ship approved PR · PR/local fixes & rollback | Clear plan, reviewable PR, safe merge or rollback |
 
 ---
 
@@ -308,21 +309,23 @@ Deploy verified release [version] to [target server or platform] (rehearse on St
 ## 07 Iterate · Fix bugs, tweak UI, add features, and ship approved PRs
 
 ### Essentials
-**Opening this chapter in a fresh chat or for another project? Always name the target repo or folder first.** Whether something feels off, breaks with a bug, needs a new feature, or simply needs a **UI polish**, follow this 3-step loop. Save long-lived parallel experiments for **Quick Ref E (Advanced)**.
+**Opening this chapter in a fresh chat or for another project? Always name the target repo or folder first.** Follow the loop below for mismatches, bugs, and features. For a **visual UI or layout overhaul**, work in reverse—use `07-5` to **review a standalone UI preview first, then wire functional code to match**. Once verified, close the loop by heading back to **06 Release** to ship a new version or **A-1 Save Work** to pause cleanly.
 
-| 3-Step Everyday Loop | Prompt to Use |
+| Everyday Iteration Path | Prompt to Use |
 | :--- | :--- |
-| **Step 1 · Diagnose read-only** | Use `07-1` for all 4 common requests; optionally log an Issue with `07-2` or get a plan review via `05-2` |
-| **Step 2 · Approve & ship PR** | Once agreed, send `07-3`: AI branches, edits, tests, and opens/updates the PR—stopping before merge |
-| **Step 3 · Refine / Merge / Recover** | Follow-up tweaks use `07-4` on the same PR; accept & merge via `05-4`; undo bad edits safely via `07-5` |
+| **Step 1 · Diagnose read-only** | Use `07-1` for behavior mismatches, bugs, features, or minor layout checks; optionally log an Issue with `07-2` or review via `05-2` |
+| **UI Track · Preview first, then code** | When the interface looks poor or needs a layout overhaul, use `07-5`: inspect a standalone Mock UI preview first, then wire real functional code to the approved UI |
+| **Step 2 · Approve & ship PR** | Once agreed (whether from solo AI chat consensus or multi-party review), send `07-3`: AI branches, edits, tests, and opens/updates the PR—stopping before merge |
+| **Step 3 · Refine / Merge / Recover** | Follow-up tweaks use `07-4` (works for both open PRs and local chat consensus); accept & merge via `05-4`; undo bad edits safely via `07-6` |
+| **Step 4 · Ship or Wrap Up (Close the Loop)** | Ready to deliver a new version (updated local package, new Release, or live site update)? **Return to `06 Release` (`06-1`, plus `06-2` for servers)**; pausing without releasing yet? Use `A-1` Save Work |
 
-### Prompts (5)
+### Prompts (6)
 
 #### 07-1 · Diagnose 4 everyday iteration needs read-only
-> **When**: Actual behavior feels off, you hit a bug, want a new feature, or want to improve UI look and layout (works directly in any fresh chat) · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Repository / Repo` · `Log / Stack Trace` · `GitHub Issues`
+> **When**: Actual behavior feels off, you hit a bug, want a new feature, or want to diagnose minor layout issues (for a visual UI overhaul, jump straight to 07-5 to preview the UI first) · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Repository / Repo` · `Log / Stack Trace` · `GitHub Issues`
 ```text
 Please inspect my Repository or local project read-only: [project name + repo URL or local folder], currently running [version, or write "unknown"]. Tell me first if this differs from the project currently open.
-My request fits (one or more): (1) actual result differs from what I imagined; (2) a Bug (include raw Log / Stack Trace output if available); (3) a new or improved feature; (4) UI look, layout, or polish.
+My request fits (one or more): (1) actual result differs from what I imagined; (2) a Bug (include raw Log / Stack Trace output if available); (3) a new or improved feature; (4) a minor UI layout issue (for a full visual redesign, switch to 07-5 to approve a UI preview before wiring code).
 Details: [describe in plain words what you see, what you want instead, and what existing behavior or data must stay intact].
 Inspect the source code and current version read-only:
 1. Separate verified facts from guesses;
@@ -344,11 +347,11 @@ Strip all secrets and personal info; show me a draft first if unsure whether any
 ```
 
 #### 07-3 · ★ Plan approved: implement, test, and open a PR
-> **When**: Your plan, review consensus, meeting notes, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `GitHub Issues` · `SPEC.md` · `Branch` · `main` · `Pull Request (PR)` · `Regression Test` · `Commit / Commit Hash` · `Push`
+> **When**: Your plan, prior AI chat consensus, review notes, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `GitHub Issues` · `SPEC.md` · `Branch` · `main` · `Pull Request (PR)` · `Regression Test` · `Commit / Commit Hash` · `Push`
 ```text
 Project: [project name, repo URL, or local path].
-My approved change plan (change list, meeting notes, or GitHub Issues links):
-[paste the approved plan or links]
+My approved change plan (decisions agreed in an earlier AI chat, an approved change list, meeting notes, or GitHub Issues links):
+[paste the approved list or links, or fill in the agreement reached in an earlier AI chat]
 
 Read the source code and SPEC.md first, verify each item and the starting point, and implement only what I approved while preserving other features, copy, and real data:
 1. Work on an independent Branch (never edit main directly); if a related open Pull Request (PR) already exists, update that branch instead of opening a duplicate, and never reopen a closed PR on your own;
@@ -358,18 +361,37 @@ Read the source code and SPEC.md first, verify each item and the starting point,
 Report what changed, what tests passed, what remains unverified, the Commit Hash, the PR link, and 2–3 hands-on acceptance steps. Stop at the PR—do not merge, release, or deploy.
 ```
 
-#### 07-4 · Apply follow-up review or testing edits to an existing PR
-> **When**: Your hands-on test or an independent review (05-2) found items to fix on an open PR · **Send to**: Same local coding agent chat · **Terms**: `Pull Request (PR)` · `Branch` · `Regression Test` · `Commit / Commit Hash`
+#### 07-4 · Apply follow-up fixes from review, testing, or chat consensus (PR or local)
+> **When**: After hands-on testing, an independent review (05-2), or agreeing on follow-up fixes in AI chat—whether updating an open PR or patching your current local state · **Send to**: Same local coding agent chat · **Terms**: `Pull Request (PR)` · `Branch` · `Regression Test` · `Commit / Commit Hash` · `Git`
 ```text
-For this open Pull Request (PR): [PR link], apply only these approved follow-up items on its current Branch:
-[paste the 05-2 review items you approved or your own testing notes]
+For this open Pull Request (PR) or the consensus we just agreed on in chat: [PR link, or project location plus the consensus from our earlier discussion], apply only these approved fixes on its current Branch or current local workspace:
+[paste approved 05-2 review items, fixes agreed with an AI assistant, or your hands-on testing notes]
 Requirements:
-1. Fix only the listed items—leave unrelated modules alone; stop and explain if the PR is already closed or out of sync;
-2. Re-run relevant checks and Regression Tests; before pushing, check whether pushing triggers unauthorized auto-deployment or billing, then commit and push to the same branch (do not open a duplicate PR);
-3. Report what changed for each item, the new Commit Hash, and how I should re-verify. Do not merge yet.
+1. Fix only the listed items—leave unrelated modules alone; if updating an existing PR that is already closed or out of sync, stop and explain first;
+2. Re-run relevant checks and Regression Tests to confirm existing features and data stay intact;
+3. Save results according to the current workflow: if updating an open PR, check whether pushing triggers unauthorized auto-deployment or billing, then commit and push to the same branch (do not open a duplicate PR); if patching locally from chat consensus without a PR yet, save a local commit only and do not push;
+4. Report what changed for each item, the new Commit Hash (if using Git), and how I should re-verify. Do not merge, release, or deploy yet.
 ```
 
-#### 07-5 · Something broke: inspect impact and plan a safe rollback
+#### 07-5 · [UI Redesign] UI first: preview the interface, then wire functional code to match
+> **When**: When the UI looks poor, colors feel off, or layout feels crowded (the reverse of bug fixing: approve a viewable UI preview first, then wire functional code to match) · **Send to**: Local coding agent (two stages: standalone preview first, production code only after your approval) · **Terms**: `SPEC.md` · `Mock` · `Regression Test` · `Pull Request (PR)`
+```text
+I want to improve the visual design, colors, layout, or interaction of this project: [project name + repo URL or local path].
+What I dislike and the style I want: [what looks cluttered, plain, or hard to find; desired style, optional reference image, or an earlier approved UI to match].
+UI redesign works in reverse compared to fixing bugs—please follow two stages (visual UI first, then wire functional code to match):
+
+Stage 1 (Deliver a viewable UI preview only—do not edit production code yet):
+1. Read the current source and SPEC.md read-only, and list every existing feature entry point, control, and data display that must be preserved (so a nicer layout never drops working features);
+2. Build a standalone UI preview I can open directly using Mock data (provide 1–2 options if style is still open), checking desktop, narrow mobile screens, larger text sizes, and light/dark themes;
+3. Tell me how to open the preview and summarize the visual changes, then pause for my visual approval. Do not modify real business logic or read/alter real user data in this stage.
+
+Stage 2 (Only after I approve the UI—reverse-map and wire the functional code to the finalized interface):
+Once I explicitly reply to proceed with the chosen interface, use that finalized UI structure and interaction as the blueprint to adapt the underlying functional code, state, and data storage—preserving all existing features and data, running Regression Tests, and delivering either a local build or a Pull Request (PR) per my authorization at that time.
+
+Run Stage 1 only right now: deliver the preview for my review—do not edit production code, push, or merge.
+```
+
+#### 07-6 · Something broke: inspect impact and plan a safe rollback
 > **When**: A recent edit broke working functionality and you want to revert safely without damaging Git history · **Send to**: Local coding agent (plan first) · **Terms**: `Tag` · `Commit / Commit Hash` · `Rollback / git revert`
 ```text
 Compare [project location] against the last known good Tag or Commit ([version or commit ID—help find it if unclear]) and identify the exact commit that introduced the problem.
@@ -378,6 +400,7 @@ Give me the recovery plan for approval first—never run destructive resets or f
 ```
 
 ### Notes
+- **Close the loop after iterating: release a new version or save work**: Finishing local edits or merging a PR into main updates the code, not the delivered edition. When ready to ship a new version (updated local artifact, new GitHub Release, or live site update), return to Step 06 Release and run 06-1 with a bumped version number (plus 06-2 if deploying a server). If holding off on a release until more edits land, wrap up with A-1 Save Work.
 - **Always name the project in fresh chats**: Putting the repo URL or folder on line one stops AI from editing the wrong workspace.
 - **Need a long-lived parallel experiment?**: Only when you must keep a stable edition untouched while testing a risky fork—see Advanced Quick Ref E.
 
@@ -406,7 +429,7 @@ I am wrapping up—please safely save [this session's work] on Branch [branch na
 ```
 
 ### Notes
-- **Branches in public repos are public too**: Always verify no secrets slip in before pushing. To safely undo a bad commit, use 07-5.
+- **Branches in public repos are public too**: Always verify no secrets slip in before pushing. To safely undo a bad commit, use 07-6.
 
 ---
 
@@ -451,7 +474,7 @@ Check three spots first in any repo: top-left owner/name & Public/Private badge 
 | :--- | :--- | :--- |
 | **Code · Branch menu** | Files and folders on the selected branch | `04-2` · `C-1` · `E-1` |
 | **README** | Project overview, setup, and usage guide | `03-1` · `06-1` |
-| **Commits** | Snapshot history and line-by-line diffs | `A-1` · `07-5` |
+| **Commits** | Snapshot history and line-by-line diffs | `A-1` · `07-6` |
 | **Issues** | Open/closed bugs, features, and UI tasks | `07-2` · `07-3` |
 | **Pull requests** | Pending branch reviews and discussions | `07-3` · `05-2` · `05-4` |
 | **Actions / Checks** | Automated test and deploy workflow status | `05-4` · `06-1` |

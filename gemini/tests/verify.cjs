@@ -177,13 +177,13 @@ async function withHeadlessBrowser(browserBin, fn) {
     }
   });
 
-  await check('28 prompts match verbatim between HTML and Markdown in both locales, with When/Send-to metadata', () => {
+  await check('29 prompts match verbatim between HTML and Markdown in both locales, with When/Send-to metadata', () => {
     const zhPrompts = zh.DOCS.flatMap(d => d.prompts);
     const enPrompts = en.DOCS.flatMap(d => d.prompts);
-    assert.equal(zhPrompts.length, 28);
-    assert.equal(enPrompts.length, 28);
-    assert.equal(zhMd.prompts.length, 28);
-    assert.equal(enMd.prompts.length, 28);
+    assert.equal(zhPrompts.length, 29);
+    assert.equal(enPrompts.length, 29);
+    assert.equal(zhMd.prompts.length, 29);
+    assert.equal(enMd.prompts.length, 29);
     zhPrompts.forEach((p, i) => {
       assert.equal(zhMd.prompts[i].header, p.name, `ZH header mismatch at ${p.id}`);
       assert.equal(zhMd.prompts[i].text, p.text, `ZH prompt mismatch at ${p.id}`);
@@ -244,14 +244,31 @@ async function withHeadlessBrowser(browserBin, fn) {
     assert.equal(enMd.md.includes('click to jump here and return in one tap'), false, 'Found HTML-only instruction in EN Markdown');
   });
 
-  await check('all QUICK_INTENTS targets point to valid docs and prompt indices', () => {
+  await check('all QUICK_INTENTS targets point to valid docs and prompt indices, including UI-first 07-5 and chat-consensus 07-3/07-4', () => {
     for (const [label, data] of [['ZH', zh], ['EN', en]]) {
-      assert.equal(data.QUICK_INTENTS.length, 9);
+      assert.equal(data.QUICK_INTENTS.length, 10);
       for (const q of data.QUICK_INTENTS) {
         const doc = data.DOCS.find(d => d.id === q.docId);
         assert.ok(doc && doc.prompts[q.pIdx], `Invalid QUICK_INTENT in ${label}: ${JSON.stringify(q)}`);
       }
+      const s07 = data.DOCS.find(d => d.id === 's07');
+      assert.equal(s07.prompts.length, 6, `${label} s07 should have 6 prompts (07-1..07-6)`);
+      assert.equal(s07.prompts[4].id, '07-5');
+      assert.equal(s07.prompts[5].id, '07-6');
     }
+    const zhS07 = zh.DOCS.find(d => d.id === 's07');
+    assert.match(zhS07.prompts[2].text, /之前和 AI 助手讨论/);
+    assert.match(zhS07.prompts[3].text, /当前工作状态下/);
+    assert.match(zhS07.prompts[3].text, /尚未上 PR/);
+    assert.match(zhS07.prompts[4].text, /先给 UI 界面.*倒推功能代码/);
+    assert.match(zhS07.notes[0].text, /06 发布.*06-1.*A-1/);
+    assert.match(en.DOCS.find(d => d.id === 's07').notes[0].text, /06 Release.*06-1.*A-1/);
+    assert.equal(zhMd.md.includes('<strong>'), false, 'No stray HTML <strong> tag in ZH MD');
+    assert.equal(enMd.md.includes('<strong>'), false, 'No stray HTML <strong> tag in EN MD');
+    assert.equal(/[^\n]\n---(?:\n|$)/.test(zhMd.md), false, 'Horizontal rule --- in ZH MD must be preceded by a blank line');
+    assert.equal(/[^\n]\n---(?:\n|$)/.test(enMd.md), false, 'Horizontal rule --- in EN MD must be preceded by a blank line');
+    assert.equal(zhMd.md.includes('请用 07-5'), false, 'Stale 07-5 rollback link in ZH MD');
+    assert.equal(enMd.md.includes('use 07-5'), false, 'Stale 07-5 rollback link in EN MD');
   });
 
   const staticOnly = process.argv.includes('--static-only');
@@ -363,7 +380,7 @@ async function withHeadlessBrowser(browserBin, fn) {
             assert.equal(altCheck.after, altCheck.before, 'Alt+ArrowLeft must not hijack browser back');
           });
 
-          await check(`${locale}: legacy #qe bookmark shows migration banner & 150% font / 390px dark mode has zero overflow`, async () => {
+          await check(`${locale}: legacy #qe bookmark shows migration banner, UI-first quick intent jumps to 07-5, & 150% font / 390px dark mode has zero overflow`, async () => {
             await goto('about:blank');
             await goto(`${fileUrl}#qe`);
             const qeState = await evalJs(`({ banner: !!document.getElementById('legacyQeBanner'), doc: state.docId })`);
@@ -375,6 +392,13 @@ async function withHeadlessBrowser(browserBin, fn) {
             const afterJump = await evalJs(`({ doc: state.docId, hash: location.hash })`);
             assert.equal(afterJump.doc, 'qf');
             assert.equal(afterJump.hash, '#qf');
+            // Clicking UI-first quick intent pill jumps straight to 07-5 (pcard-s07-4)
+            await evalJs(`document.querySelector('[data-intent="5"]').click()`);
+            await wait(120);
+            const uiJump = await evalJs(`({ doc: state.docId, hasCard: !!document.getElementById('pcard-s07-4'), title: document.querySelector('#pcard-s07-4 .prompt-name')?.textContent })`);
+            assert.equal(uiJump.doc, 's07');
+            assert.equal(uiJump.hasCard, true);
+            assert.ok(uiJump.title.startsWith('07-5'));
 
             await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
             await goto(`${fileUrl}#s07`);
