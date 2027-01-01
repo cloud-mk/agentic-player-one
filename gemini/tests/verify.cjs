@@ -457,6 +457,18 @@ async function withHeadlessBrowser(browserBin, fn) {
     assert.equal(en.DOCS.find(d => d.id === 'qd').prompts[0].text.includes('uncommitted edits, and local branches are Pushed'), false, 'EN D-1 must not claim uncommitted edits can be pushed');
     assert.match(zh.GLOSSARY_MAP.release.desc, /泛指[\s\S]*GitHub Release/);
     assert.match(en.GLOSSARY_MAP.release.desc, /broadly means[\s\S]*GitHub Release/);
+    const rootLicense = fs.readFileSync(path.resolve(gemDir, '../LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
+    const htmlEscLicense = rootLicense.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    for (const [label, txt, expectedLic] of [
+      ['ZH HTML', zh.html, htmlEscLicense],
+      ['EN HTML', en.html, htmlEscLicense],
+      ['ZH MD', zhMd.md, rootLicense],
+      ['EN MD', enMd.md, rootLicense]
+    ]) {
+      assert.ok(txt.includes(expectedLic), `${label} must embed verbatim root LICENSE 1.2`);
+      assert.ok(txt.includes('https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/LICENSE'), `${label} must link v2.0.0 LICENSE`);
+      assert.ok(txt.includes('https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/TRADEMARK.md'), `${label} must link v2.0.0 TRADEMARK`);
+    }
   });
 
   const staticOnly = process.argv.includes('--static-only');

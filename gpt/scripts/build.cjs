@@ -3,6 +3,11 @@ const path = require('node:path');
 const { tasks, sections, terms, quick, ui, resources, legacy } = require('../src/content.cjs');
 const { inspectPrompt } = require('./term-coverage.cjs');
 const root = path.resolve(__dirname, '..');
+const RELEASE_TAG = 'v2.0.0';
+const LICENSE_URL = `https://github.com/cloud-mk/agentic-player-one/blob/${RELEASE_TAG}/LICENSE`;
+const TRADEMARK_URL = `https://github.com/cloud-mk/agentic-player-one/blob/${RELEASE_TAG}/TRADEMARK.md`;
+const SITE_URL = 'https://cloud-mk.github.io/agentic-player-one/';
+const licenseText = fs.readFileSync(path.resolve(root, '../LICENSE'), 'utf8').replace(/\r\n/g, '\n').trim();
 const termMap = new Map(terms.map(term => [term.id, term]));
 const token = /\{\{([a-z-]+)\|([^{}]+)\}\}/g;
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -77,7 +82,7 @@ ${used(content.prompt).length ? `<div class="task-tools"><div class="term-tags" 
 ${body}
 <section class="step" id="glossary" tabindex="-1"><h2>${text.glossary}</h2><p class="section-description">${text.glossaryIntro}</p><div class="glossary-grid">${glossary.map(term => `<article class="term-entry" id="term-${term.id}" tabindex="-1"><h3>${escape(term[locale])}${locale === 'zh' ? `<span class="term-english" lang="en">${escape(term.en)}</span>` : ''}</h3><p>${escape(term[`${locale}Definition`])}</p></article>`).join('\n')}</div></section>
 <section class="resources" id="resources" tabindex="-1"><h2>${text.resources}</h2><ul>${resources.map(([title,url])=>`<li><a href="${url}">${escape(title)}</a></li>`).join('')}</ul></section>
-<footer><p><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language}</a> · <a href="${file(locale,'md')}">${text.md}</a></p><p>${text.license} <a href="../LICENSE">LICENSE</a> · <a href="../TRADEMARK.md">TRADEMARK</a> · <a href="../index.html">Agentic Player One</a></p></footer></main></div>
+<footer><p><a href="${file(other,'html')}" lang="${ui[other].lang}" hreflang="${ui[other].lang}">${text.language}</a> · <a href="${file(locale,'md')}">${text.md}</a></p><p>Copyright © 2026 cloud-mk · ${text.license} <a href="${LICENSE_URL}">LICENSE (${RELEASE_TAG})</a> · <a href="${TRADEMARK_URL}">TRADEMARK (${RELEASE_TAG})</a> · <a href="${SITE_URL}">Agentic Player One</a></p><details class="license-details"><summary>${locale === 'zh' ? '查看完整许可证原文（Agentic Player One™ License 1.2）' : 'Read full license text (Agentic Player One™ License 1.2)'}</summary><pre class="license-text">${escape(licenseText)}</pre></details></footer></main></div>
 <aside class="tooltip" id="term-tooltip" role="tooltip" hidden><p id="tooltip-definition"></p><a id="tooltip-full" data-context href="#glossary">${text.full}</a></aside>
 <div class="source-return" id="source-return" hidden><span id="source-label"></span><button id="return-button">${text.return}</button></div><p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
 <script type="application/json" id="reader-data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script><script>${fs.readFileSync(path.join(root,'src/reader.js'),'utf8')}</script></body></html>
@@ -105,7 +110,7 @@ function markdown(locale) {
   for (const term of terms.filter(t=>activeTerms.has(t.id))) lines.push(`<a id="term-${term.id}"></a>`, '', `### ${term[locale]}${locale==='zh'?` / ${term.en}`:''}`, '', term[`${locale}Definition`], '');
   lines.push(`## ${text.oldLinks}`, '', text.legacy, '');
   for (const [id,item] of Object.entries(legacy)) lines.push(`<a id="${id}"></a>`, '', `### #${id}`, '', item[locale], '', link(item.target), '');
-  lines.push(`## ${text.resources}`, '', ...resources.map(([title,url])=>`- [${title}](${url})`), '', `${text.license} [LICENSE](../LICENSE) · [TRADEMARK](../TRADEMARK.md)`, '');
+  lines.push(`## ${text.resources}`, '', ...resources.map(([title,url])=>`- [${title}](${url})`), '', `## ${locale === 'zh' ? '许可与名称说明' : 'License & Name Policy'}`, '', `Copyright © 2026 cloud-mk · ${text.license} [LICENSE (${RELEASE_TAG})](${LICENSE_URL}) · [TRADEMARK (${RELEASE_TAG})](${TRADEMARK_URL})`, '', '```', licenseText, '```', '');
   return lines.join('\n');
 }
 function outputs() {

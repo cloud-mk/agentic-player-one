@@ -53,9 +53,22 @@ test('public handbook content avoids personal review context and repeated weak-m
     assert.doesNotMatch(content,/不要编造故障复现|不编造故障|不强造报错|不假装通过|不假装修好了|不在发布步骤偷偷/);
   }
   // Read raw files so CSS/JS/HTML comments are checked along with visible text.
+  // Official pinned v2.0.0 LICENSE / TRADEMARK links in distributed footers are permitted;
+  // any other reference to this repository or private meeting context remains forbidden.
+  const officialReleaseLicenseUrls = /https:\/\/github\.com\/cloud-mk\/agentic-player-one\/blob\/v2\.0\.0\/(?:LICENSE|TRADEMARK\.md)/g;
   const personalContext = /cloud-mk\/agentic-player-one|APO 多方|APO reviews|本 APO|会议纪要|会议或 AI|\bminutes\b|审一下 #13|\bAPO\s*[/／]\s*beta\b|\bagora\b/i;
-  for (const file of publicFiles) assert.equal(personalContext.test(fs.readFileSync(file,'utf8')),false,
-    path.relative(path.resolve(__dirname,'..'),file));
+  for (const file of publicFiles) {
+    const raw = fs.readFileSync(file,'utf8');
+    const isDistributed = /Agentic-Player-One-GPT-(?:zh-CN|en)\.(?:html|md)$/.test(file);
+    const cleaned = isDistributed ? raw.replace(officialReleaseLicenseUrls, '') : raw;
+    assert.equal(personalContext.test(cleaned),false, path.relative(path.resolve(__dirname,'..'),file));
+    if (isDistributed) {
+      assert.ok(raw.includes('Agentic Player One™ License 1.2'), `${path.basename(file)} embeds license header`);
+      assert.ok(raw.includes('1. NOTICE AND FLOW-DOWN.') && raw.includes('2. REQUIRED RENAMING OF MODIFIED EDITIONS.') && raw.includes('3. DISCLAIMER.'), `${path.basename(file)} embeds full license clauses`);
+      assert.ok(raw.includes('https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/LICENSE'), `${path.basename(file)} links v2.0.0 LICENSE`);
+      assert.ok(raw.includes('https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/TRADEMARK.md'), `${path.basename(file)} links v2.0.0 TRADEMARK`);
+    }
+  }
 });
 
 test('dark preference applies before body content, follows the system and respects explicit overrides', {timeout:60000}, async () => {

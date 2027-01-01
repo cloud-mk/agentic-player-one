@@ -6,7 +6,7 @@
 
 **Bring an AI agent along and start your adventure in the world of coding.**
 
-[Read online](https://cloud-mk.github.io/agentic-player-one/) · [Download offline bundle (ZIP)](https://github.com/cloud-mk/agentic-player-one/archive/refs/heads/main.zip)
+[Read online](https://cloud-mk.github.io/agentic-player-one/) · [Download v2.0.0 offline bundle (ZIP)](https://github.com/cloud-mk/agentic-player-one/releases/download/v2.0.0/Agentic-Player-One-v2.0.0.zip) · [All releases & v1.0.0](https://github.com/cloud-mk/agentic-player-one/releases) · [Current main source snapshot](https://github.com/cloud-mk/agentic-player-one/archive/refs/heads/main.zip)
 
 ## Design Philosophy
 
@@ -49,7 +49,7 @@ Pick either edition to get started. Each has its own numbering.
 
 Every technical-term occurrence in a GPT prompt’s fixed text links to its explanation. Each card lists all of its concepts above the prompt, and each tag highlights every matching occurrence in that card. Markdown provides the same plain prompt with the complete concept links.
 
-**Offline reading**: Extract the ZIP and open `index.html`, or open any guide’s HTML file on its own. Use Markdown for plain-text reading and notes. External references and online AI services require a connection.
+**Offline reading**: Download and extract the [v2.0.0 offline bundle](https://github.com/cloud-mk/agentic-player-one/releases/download/v2.0.0/Agentic-Player-One-v2.0.0.zip) and open `index.html`, or download any standalone HTML guide from the [v2.0.0 release](https://github.com/cloud-mk/agentic-player-one/releases/tag/v2.0.0) (for the earlier edition, see [v1.0.0](https://github.com/cloud-mk/agentic-player-one/releases/tag/v1.0.0)). Use Markdown for plain-text reading and notes. External references and online AI services require a connection.
 
 ## Level Up and Take Flight
 

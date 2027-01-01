@@ -648,3 +648,66 @@
 | **最小复现** | `Minimal Repro` | 07 迭代 | 稳定触发某个 Bug 所需的最少操作步骤，帮助 AI 精准定位根因而不是凭空猜测。 |
 | **本地密钥与配置** | `.env / API Key` | 04 / A / B / D | 存放真实 API Key 和密码的本机红灯文件，严禁上传到 GitHub 或贴入公开对话；换机时另通过密码管理器保存。 |
 | **备份与恢复** | `Backup` | 06 / D | 清理、升级数据库或大改前独立导出一份副本，并确认这份副本真的能恢复。 |
+
+---
+
+## 许可与名称说明
+
+Copyright © 2026 cloud-mk · 保留项目名称、商标与 Agentic Player One™ License 1.2 · [LICENSE (v2.0.0)](https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/LICENSE) · [名称使用规范 (v2.0.0)](https://github.com/cloud-mk/agentic-player-one/blob/v2.0.0/TRADEMARK.md)
+
+```
+Agentic Player One™ License 1.2
+SPDX-License-Identifier: LicenseRef-Agentic-Player-One-1.2
+
+Copyright (c) 2026 cloud-mk
+
+Permission is hereby granted, free of charge, to any person or entity
+obtaining a copy of this software, source code, research, prose,
+documentation, benchmarks, datasets, weights, configurations, and
+associated files (the "Work"), to deal in the Work without restriction,
+including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Work, and to
+permit persons to whom the Work is furnished to do so, subject to the
+following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   shall be included in all copies or substantial portions of the Work.
+   Any redistribution, sublicense, or derivative work (including trained
+   weights, datasets, or benchmarks derived from the Work) must remain
+   subject to Section 2.
+
+2. REQUIRED RENAMING OF MODIFIED EDITIONS.
+   (a) As a condition of this license, if you publish or distribute a
+       modified version or derivative work, including a translation,
+       adaptation, or abridgment, you must give it a distinct primary
+       name unless you have prior written permission from cloud-mk.
+       This applies wherever you present the edition to readers,
+       including its cover, title page, website, and release listing.
+
+   (b) Do not use "Agentic Player One" as or within that name, with or
+       without the TM symbol. Changing case, spacing, or punctuation
+       (including hyphens), or adding a prefix, suffix, language, or
+       edition label does not satisfy the renaming requirement.
+
+   (c) You may identify the original Work accurately in attribution,
+       citations, reviews, and descriptions of its origin. Do not imply
+       that cloud-mk published, approved, or endorsed a third-party
+       edition. This license grants no right to use the project name
+       as your own brand.
+
+   (d) No renaming is required for unmodified copies, private edits, or
+       a working fork used solely for study or to propose contributions
+       to the original project. If you publish or distribute that fork
+       as a separate modified edition, the renaming requirement applies.
+       Nothing here limits uses permitted by law without this license.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+```
