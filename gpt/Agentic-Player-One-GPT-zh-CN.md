@@ -54,7 +54,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 第一处写你想做成什么，第二处说明现在遇到的麻烦，或者将来怎样使用这个工具。全新的想法不必硬找一个旧问题。
 
-**例如：** 我想记录家里植物上次浇水的日期。希望浇完水记一下，下次打开还能看到；第一版先不做提醒和账号。
+**例如：** 我想记住每盆植物上次是哪天浇的水。在「浇水小记」里记下绿萝和日期，明天还能查到。
 
 这段指令用到的概念：[Use Case](#term-use-case) · [MVP](#term-mvp) · [Non-goals](#term-non-goals)
 
@@ -81,7 +81,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 写清软件或项目名称，附仓库地址、本机路径或说明页面，再描述想得到的结果。版本不知道就写“不清楚”。
 
-**例如：** 项目是我的植物记录工具。我想按最近浇水时间排序，先查正在用的版本能不能做到。
+**例如：** 我不清楚「浇水小记」的版本号。帮我查查，现在能按浇水日期从早到晚排吗？
 
 这段指令用到的概念：[README.md](#term-readme) · [Version](#term-version) · [Issue](#term-issue) · [Comment](#term-comment)
 
@@ -113,7 +113,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 把构思阶段确认的目标贴过来，再说明设备、预算，以及哪些资料不能上传。没有特别要求就写“无特别要求”。
 
-**例如：** 我想在 Windows 上离线记录浇水日期，先搜同类软件、GitHub 项目和养植物用户的讨论。
+**例如：** 我想在电脑上离线记植物名和浇水日期，重开还能查。有没有免费的现成工具能把记录留在本机？
 
 这段指令用到的概念：[GitHub](#term-github) · [Open Source](#term-open-source) · [License](#term-license)
 
@@ -146,7 +146,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给新项目目录或已有项目的位置，再贴上已经确认的需求。特别写明核心原则，以及不能改变的功能和数据。
 
-**例如：** 植物记录第一版只在本机保存日期，不要账号和云同步；重开后数据要保留。
+**例如：** 「浇水小记」只存植物名和上次浇水日期。同名再存就更新日期，离线重开还能查。
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [Use Case](#term-use-case) · [Non-goals](#term-non-goals) · [Acceptance Criteria](#term-acceptance) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules) · [.gitignore](#term-gitignore) · [Commit](#term-commit) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
@@ -173,7 +173,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 写项目位置、要看的页面和希望改善的操作，再写必须保留的功能。可以附参考图；没有图也能用文字描述。
 
-**例如：** 植物列表每行显示名称和日期，手机上也能轻松点击，不增加新功能。
+**例如：** 用两条假记录预览「浇水小记」，看窄屏上名字和日期能否一眼对上。
 
 这段指令用到的概念：[User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Prototype](#term-prototype) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -205,7 +205,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给执行者能访问的项目位置、已经确认的材料，以及这次允许做到哪一步：只做本机成果，还是开发后提交 PR。
 
-**例如：** 把植物记录的构思和 SPEC 整理成一条指令，交给本地 Agent；先只做本机版。
+**例如：** 把「浇水小记」的任务书位置和离线重开检查写进交办提示词。只做本机版。
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [Agent](#term-agent) · [Prompt](#term-prompt) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push) · [Secret / API Key](#term-secret)
 
@@ -231,7 +231,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给新项目目录或已有项目位置，并附你已经确认的任务书或修改清单。这一步只做本机成果，不需要先有 GitHub 仓库。
 
-**例如：** 按植物记录 SPEC 做出本机页面，能保存名称和浇水日期，关闭重开后仍存在。
+**例如：** 按规格做本机版「浇水小记」。先存绿萝（12 月 30 日），再存龟背竹（12 月 20 日），重开核对。
 
 这段指令用到的概念：[Version](#term-version) · [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Acceptance Criteria](#term-acceptance) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Commit](#term-commit) · [SPEC.md](#term-spec) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -259,7 +259,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址或本机路径，贴上你已同意的修改清单，可以引用同一对话的共识，或附任务书、多方讨论、Issue 链接。
 
-**例如：** 给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。
+**例如：** 给「浇水小记」加按日期从早到晚排序的选项。只改显示顺序，测过后提 PR。
 
 这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
@@ -293,7 +293,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目或 PR 链接，附上已经确认的目标或验收标准。如果你已经试过，把实际结果一并写上。
 
-**例如：** 请说明这次植物记录实现了哪些功能，再带我试保存、重新打开和空名称的处理。
+**例如：** 在「浇水小记」里存绿萝和龟背竹，重开核对日期。再试空名称，原记录应该还在。
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Version](#term-version) · [Test Data](#term-test-data) · [Edge Case](#term-edge-case) · [Dry Run](#term-dry-run) · [Merge](#term-merge)
 
@@ -319,7 +319,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置、待审方案和已经确认的目标；跨对话时附原文或可访问链接。
 
-**例如：** 独立审查植物记录的排序方案：是否解决找不到该浇水植物的问题，是否有更简单的办法。
+**例如：** 「浇水小记」只改变列表的显示顺序，能让最早的日期排在前面，又保住原记录吗？
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [GitHub](#term-github)
 
@@ -344,7 +344,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目与 PR 链接，附已确认的修改清单或多方讨论；同一对话可引用已确认材料，没有额外材料就按项目文档核对。
 
-**例如：** 独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。
+**例如：** 独立审查「浇水小记」排序 PR。排好两条再添吊兰（12 月 25 日），核对三组名字和日期，提交 Comment Review。
 
 这段指令用到的概念：[Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
@@ -370,7 +370,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目目标和各方意见的原文或链接，再列出你已经同意的事项。尚未同意任何方案时，最后一处就写“尚未拍板”。
 
-**例如：** 汇总其他 AI 对植物记录排序 PR 的意见，区分必须修的问题、可选建议和分歧，推荐本轮修改范围。
+**例如：** 有人说「浇水小记」排序后名字和日期对不上，也有人想加提醒。我只确认了排序，请核对这两条反馈。
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -398,7 +398,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给 PR 链接，写明你亲手验收了哪些功能、结果怎样。助手应从之前的回报核对提交，不需要你猜提交号。若已同意它关闭关联 Issue，也一并说清。
 
-**例如：** 我已验收这份植物记录 PR 的保存和排序功能，同意合并到约定目标，不发布。
+**例如：** 「浇水小记」排序后依次是龟背竹、吊兰、绿萝，重开三条都在。我同意只合并验过的提交。
 
 这段指令用到的概念：[Merge](#term-merge) · [Branch](#term-branch) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Pull Request / PR](#term-pr) · [Commit](#term-commit) · [Issue](#term-issue) · [Comment](#term-comment) · [Deploy](#term-deploy)
 
@@ -430,7 +430,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置和已验收版本，再说给谁用、希望怎样拿到成果。已有的许可、公开范围和版本决定可以直接沿用；拿不准的地方请助手推荐。
 
-**例如：** 这个工具先给 Windows 电脑自用，是否需要做 exe？以后可能提供源码下载，请推荐合适方式。
+**例如：** 这个工具只给我自己在电脑上离线用。能直接打开吗，还是需要安装？请先比较交付方式。
 
 这段指令用到的概念：[Build](#term-build) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy) · [README.md](#term-readme) · [Dependency](#term-dependency) · [License](#term-license) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Version](#term-version) · [Artifact](#term-artifact) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes)
 
@@ -461,7 +461,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置、已验收版本和使用设备。不知道是否需要安装包，可以让助手根据项目推荐最简单的交付方式。
 
-**例如：** 植物记录给我自己用，请确定下次打开的入口，并确认原来的日期不会丢。
+**例如：** 请整理本机版「浇水小记」，告诉我打开哪个文件、记录存在哪里。
 
 这段指令用到的概念：[Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Test Data](#term-test-data) · [Backup](#term-backup) · [Push](#term-push) · [GitHub](#term-github) · [Deploy](#term-deploy)
 
@@ -487,7 +487,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址，写清已经验收的成果、确认的版本或发布方案，以及让谁下载。助手负责核对准确提交和附件来源，不需要你猜提交号。
 
-**例如：** 按已确认的源码发行方案，把验收通过的植物记录版本发布为 GitHub Release，不上线网站。
+**例如：** 我同意在指定仓库发布已验收的「浇水小记」源码和使用说明。个人记录留在本机。
 
 这段指令用到的概念：[Commit](#term-commit) · [License](#term-license) · [README.md](#term-readme) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Version](#term-version) · [Deploy](#term-deploy)
 
@@ -513,7 +513,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置、已验收版本和目标网站或服务，写明允许更新哪些部分。服务器账号、费用或权限还没确定时，先回到发布准备讨论。
 
-**例如：** 将已验收的静态植物记录页面发布到指定 GitHub Pages 地址，不改其他站点。
+**例如：** 我同意在指定网址上线已验收的「浇水小记」静态页面，只更新这个页面，个人记录留在本机。
 
 这段指令用到的概念：[Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Rollback](#term-rollback) · [Migration](#term-migration) · [Version](#term-version)
 
@@ -545,7 +545,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 先给项目名称及仓库地址或本机路径，再分别写你原本想达到的效果、实际使用的结果，以及必须保留的功能或数据。版本不清楚可以让助手查。
 
-**例如：** 浇水日期能保存，但我看不出哪盆最久没浇；先检查已有说明和界面，不急着写代码。
+**例如：** 「浇水小记」能保存日期，可要找出最久没浇的那盆，我还得逐行看。能更方便些吗？
 
 这段指令用到的概念：[Version](#term-version) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Commit](#term-commit) · [Push](#term-push)
 
@@ -571,7 +571,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目名称及位置，按顺序写出错前做了什么，再写原本应该看到什么、实际看到了什么。版本或原因不知道就直说；报错只附必要片段，先遮掉私人资料和密钥。
 
-**例如：** 点击保存后日期没有出现；我输入了植物名和今天日期，预期列表里多一条记录。
+**例如：** 「浇水小记」保存后能看到绿萝的日期，重开同一文件却找不到了。先查原因。
 
 这段指令用到的概念：[Log](#term-log) · [Test Data](#term-test-data) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -597,7 +597,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目名称及位置，说明你在什么情况下需要这个功能、希望得到什么结果，以及哪些原有功能和数据必须保留。你不需要先决定程序怎样实现。
 
-**例如：** 植物记录里新增按最后浇水日期排序，方便找出最久没浇的一盆，原记录不要丢。
+**例如：** 我想在「浇水小记」里先看到最久没浇的那盆。关掉排序就恢复原顺序，记录不变。
 
 这段指令用到的概念：[Use Case](#term-use-case) · [SPEC.md](#term-spec) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Prototype](#term-prototype) · [Issue](#term-issue) · [Push](#term-push)
 
@@ -624,7 +624,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置和具体页面，说明哪里难看、难找或不好操作，以及你希望的效果。可以附截图或参考图；没有图就描述一次实际使用过程。
 
-**例如：** 植物名称和日期层次不清，手机按钮太挤；想更清楚简洁，保存行为和数据格式不变。
+**例如：** 「浇水小记」在窄屏上容易看串行。先预览更清楚的排法，保留原来的保存方式。
 
 这段指令用到的概念：[User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Prototype](#term-prototype) · [Regression Test](#term-regression) · [Push](#term-push)
 
@@ -650,7 +650,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址或本机路径，贴上你已同意的修改清单，可以引用同一对话的共识，或附任务书、多方讨论、Issue 链接。
 
-**例如：** 给植物记录增加按浇水日期排序的功能，保留旧记录；按我确认的方案修改、测试并提交 PR。
+**例如：** 给「浇水小记」加按日期从早到晚排序的选项。只改显示顺序，测过后提 PR。
 
 这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
@@ -678,7 +678,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目与 PR 链接，附已确认的修改清单或多方讨论；同一对话可引用已确认材料，没有额外材料就按项目文档核对。
 
-**例如：** 独立检查植物记录的排序 PR：按 SPEC 核对排序规则与旧记录保护，实际试保存、重开和排序，再在 PR 留评审意见。
+**例如：** 独立审查「浇水小记」排序 PR。排好两条再添吊兰（12 月 25 日），核对三组名字和日期，提交 Comment Review。
 
 这段指令用到的概念：[Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
@@ -704,7 +704,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 填原 PR 链接或本机位置，再贴你已认可的具体反馈，可附多方讨论或 Issue 链接。
 
-**例如：** 在同一植物记录 PR 中修好排序后日期显示问题，保留其他改动，更新原请求。
+**例如：** 请在「浇水小记」原 PR 里修正日期错位。龟背竹排到首行后仍应显示 12 月 20 日。
 
 这段指令用到的概念：[Commit](#term-commit) · [Branch](#term-branch) · [SPEC.md](#term-spec) · [Regression Test](#term-regression) · [Acceptance Criteria](#term-acceptance) · [Pull Request / PR](#term-pr) · [Push](#term-push) · [Commit Hash](#term-hash) · [Merge](#term-merge) · [Deploy](#term-deploy)
 
@@ -731,9 +731,9 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址或本机路径，再写简短标题和详细情况。Bug 写操作步骤、预期与实际；功能或 UI 建议写使用场景、当前不足与期望效果。
 
-**例如：** 记录植物列表支持按最后浇水日期排序的建议；先不改代码。
+**例如：** 「浇水小记」只在本机。请起草“按浇水日期排序”的建议，让我一眼看到最早的日期。
 
-这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Issue](#term-issue) · [Comment](#term-comment) · [Tag](#term-tag) · [Secret / API Key](#term-secret) · [Push](#term-push)
+这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Issue](#term-issue) · [Comment](#term-comment) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
 ```text
 项目：【GitHub 仓库或本机项目位置】。
@@ -758,7 +758,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置，贴出已经确认的新要求；说明新增、替换哪条规则，以及哪些原有原则继续保留。尚未决定的意见留在讨论里。
 
-**例如：** 植物记录以后必须保持离线可用，新增日期排序不能丢旧记录；把这两条已确认要求补到 SPEC 的原则和验收章节。
+**例如：** 请把「浇水小记」已定的排序规则写进 SPEC。日期早的在前，关掉后恢复原顺序。保留离线使用和原有数据格式。
 
 这段指令用到的概念：[SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -784,7 +784,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置，描述上次正常时的情况、现在的问题，以及必须保留的后续修改和新资料。不知道应该回到哪一版，就让助手先查历史。
 
-**例如：** 排序改版后旧记录显示不对，想先恢复正常，但不能丢掉今天新增的植物。
+**例如：** 「浇水小记」更新后日期显示错了。怎样恢复显示，又保住刚补录的吊兰？
 
 这段指令用到的概念：[Rollback](#term-rollback) · [Commit](#term-commit) · [Backup](#term-backup) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -842,7 +842,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址或项目目录，贴上之前的交接信息，并说明这次准备继续什么。缺少材料就写清缺什么，不要把真实密码或密钥贴进对话。
 
-**例如：** 从这份仓库和昨天的交接开始，核对植物记录上次做到哪里，再继续已确认的排序需求。
+**例如：** 请按交接说明核对「浇水小记」的版本。记录还在旧电脑上，下次想加排序。
 
 这段指令用到的概念：[README.md](#term-readme) · [SPEC.md](#term-spec) · [AGENTS.md](#term-agent-rules) · [Branch](#term-branch) · [Commit](#term-commit) · [Dependency](#term-dependency) · [Push](#term-push) · [Deploy](#term-deploy) · [Secret / API Key](#term-secret)
 
@@ -867,7 +867,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给仓库地址或本机目录，再写设备和操作系统。工具名称、版本和启动方法不知道时，由助手查项目说明，不必自己猜。
 
-**例如：** 我在 Windows 上拿到植物工具源码，请按说明用假数据启动，不先改功能。
+**例如：** 示例电脑用 Windows。请按说明用假数据试运行「浇水小记」。
 
 这段指令用到的概念：[README.md](#term-readme) · [Dependency](#term-dependency) · [Version](#term-version) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -892,7 +892,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给本机项目路径、目标 GitHub 账号或仓库，明确选择私有还是公开。没有决定可见性时，先请助手解释影响并推荐，不急着发送上传指令。
 
-**例如：** 把本机植物工具保存到我指定的私有仓库，保留本地历史，不发布下载版。
+**例如：** 把「浇水小记」源码和历史存到我指定的私有仓库，个人记录只留在本机。
 
 这段指令用到的概念：[GitHub](#term-github) · [Repository / Repo](#term-repo) · [Secret / API Key](#term-secret) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Default Branch / main](#term-default-branch) · [Push](#term-push) · [Commit](#term-commit) · [Release](#term-release) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy)
 
@@ -944,7 +944,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置，说清哪一版需要保留、本次想试什么，以及是否需要两版同时运行。这条会实现实验功能；只想准备分支时要明确说明先不开发。
 
-**例如：** 保留原植物工具，同时试一种新的月历界面，实验不要读取我的真实记录。
+**例如：** 想单独试试月历版「浇水小记」。实验用假数据，保留原列表和记录。
 
 这段指令用到的概念：[Branch](#term-branch) · [Test Data](#term-test-data) · [Version](#term-version) · [Pre-release](#term-prerelease) · [Push](#term-push) · [Merge](#term-merge)
 
@@ -970,7 +970,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给项目位置和已确认的具体恢复方案，列出必须保留的后续修改、新资料与配置；尚未确定方案时先用“评估怎样安全恢复”。
 
-**例如：** 同意按刚确认的方案撤销排序改动，保留今天新增记录，恢复后试保存与重开。
+**例如：** 同意按方案只撤销本机排序改动，保留今天新增的记录，再试保存和重开。
 
 这段指令用到的概念：[Backup](#term-backup) · [Rollback](#term-rollback) · [Version](#term-version) · [Hard Reset](#term-hard-reset) · [Force Push](#term-force-push)
 
@@ -995,7 +995,7 @@ AI 的建议和多方共识都不能替你批准改动。复制指令前，先�
 
 **怎样填：** 给需要检查的完整目录路径，再列出明确要保留的内容。先让助手查清文件属于哪个项目、是否还在使用，不凭文件名决定删除。
 
-**例如：** 检查植物工具的下载和输出目录，区分可重建产物与仅本机存在的记录。
+**例如：** 请检查「浇水小记」的交付目录。哪些文件能重建，哪些是仅有的记录备份？
 
 这段指令用到的概念：[Artifact](#term-artifact) · [Backup](#term-backup) · [Repository / Repo](#term-repo) · [Push](#term-push) · [Commit](#term-commit) · [Branch](#term-branch) · [Tag](#term-tag) · [Rollback](#term-rollback) · [Secret / API Key](#term-secret)
 

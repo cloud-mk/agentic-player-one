@@ -54,7 +54,7 @@ Describe the useful result and leave out what the first version does not need.
 
 **What to fill in:** Describe the result and the real situation or imagined use. A new idea does not need an old workflow.
 
-**For example:** I want to record when I last watered each plant. Save and show dates first; no reminders or accounts yet.
+**For example:** I want to know when I last watered each plant. I’d save Pothos and today’s date in Watering Log and check tomorrow.
 
 Concepts used in this prompt: [Use Case](#term-use-case) · [MVP](#term-mvp) · [Version](#term-version) · [Non-goals](#term-non-goals)
 
@@ -81,7 +81,7 @@ Discuss only; do not write code or create files.
 
 **What to fill in:** Give a project description, repository URL or local path, the desired result and the version if known.
 
-**For example:** Check whether my current plant log can already sort plants by their last watering date.
+**For example:** Can my copy of Watering Log show the oldest watering date first? I’m unsure of the version.
 
 Concepts used in this prompt: [README.md](#term-readme) · [Version](#term-version) · [Issue](#term-issue) · [Comment](#term-comment)
 
@@ -113,7 +113,7 @@ Compare existing options, GitHub projects and discussions by real users.
 
 **What to fill in:** Paste the complete goal and device, budget or privacy constraints. Say when no special constraint applies.
 
-**For example:** Find offline Windows watering logs, related GitHub projects and discussions by people growing plants.
+**For example:** Can a free tool save plant names and watering dates on my computer and show them when I reopen it offline?
 
 Concepts used in this prompt: [GitHub](#term-github) · [License](#term-license) · [Open Source](#term-open-source)
 
@@ -146,7 +146,7 @@ Have the AI record the agreed principles and acceptance conditions.
 
 **What to fill in:** Give the project location and confirmed decisions, especially principles, behavior and data that must stay intact.
 
-**For example:** The first plant log stores dates locally, without accounts or cloud sync. Records must survive reopening.
+**For example:** Watering Log saves each plant’s name and last watering date. Saving the same name updates its date. I can check it offline after reopening.
 
 Concepts used in this prompt: [Use Case](#term-use-case) · [Non-goals](#term-non-goals) · [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [README.md](#term-readme) · [AGENTS.md](#term-agent-rules) · [.gitignore](#term-gitignore) · [Secret / API Key](#term-secret) · [Push](#term-push)
 
@@ -173,7 +173,7 @@ Update necessary project documents only; do not edit features, push or publish, 
 
 **What to fill in:** State the project, intended improvement and behavior to preserve. Include a reference image if you have one.
 
-**For example:** Show plant names and watering dates clearly, with controls that are easy to tap on a phone. No new features.
+**For example:** Preview Watering Log with two sample entries. Can I match each name to its date on a narrow screen?
 
 Concepts used in this prompt: [User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Prototype](#term-prototype) · [Test Data](#term-test-data) · [Push](#term-push)
 
@@ -205,7 +205,7 @@ Give the goal and authorization; let the agent handle implementation, Git and ve
 
 **What to fill in:** Give the location, confirmed material and whether the delivery is local only or already authorized through a PR.
 
-**For example:** Prepare a standalone instruction for a local coding agent to implement the agreed plant-log spec, locally only.
+**For example:** Write a local-only handoff for Watering Log. Include the spec location and the offline reopen check.
 
 Concepts used in this prompt: [SPEC.md](#term-spec) · [Prompt](#term-prompt) · [Agent](#term-agent) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push) · [Secret / API Key](#term-secret)
 
@@ -231,7 +231,7 @@ Generate the handoff prompt only, without development, file edits or pushing; re
 
 **What to fill in:** Give the location and confirmed spec or change list. One clear, bounded result is enough.
 
-**For example:** Build the local plant log from the spec. Save plant names and watering dates, including after reopening.
+**For example:** Build Watering Log locally from the spec. Save Pothos (Dec 30), then Monstera (Dec 20). Reopen and check both.
 
 Concepts used in this prompt: [Version](#term-version) · [Git](#term-git) · [Branch](#term-branch) · [Test Data](#term-test-data) · [Acceptance Criteria](#term-acceptance) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Commit](#term-commit) · [SPEC.md](#term-spec) · [Push](#term-push) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -259,7 +259,7 @@ Stop locally without pushing, releasing or deploying; preserve unrelated feature
 
 **What to fill in:** Give the location and approved changes. Reference agreed context in this chat, a spec, group discussion or Issue URL.
 
-**For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
+**For example:** Add an oldest-first view to Watering Log. Keep the stored records intact, test it and open a PR.
 
 Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [Commit](#term-commit) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [URL](#term-url) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -293,7 +293,7 @@ Understand what was implemented, try it yourself and decide what follows.
 
 **What to fill in:** Give the project or PR and agreed goal. Include what actually happened in use when relevant.
 
-**For example:** Explain the plant-log features and guide me through saving, reopening and submitting an empty name.
+**For example:** Save Pothos and Monstera in Watering Log. Reopen, check both dates and try a blank name. Keep both entries.
 
 Concepts used in this prompt: [Acceptance Criteria](#term-acceptance) · [SPEC.md](#term-spec) · [Version](#term-version) · [Edge Case](#term-edge-case) · [Test Data](#term-test-data) · [Rollback](#term-rollback) · [Dry Run](#term-dry-run) · [Merge](#term-merge)
 
@@ -319,7 +319,7 @@ Explain and test in isolation only, preserving the project and real data without
 
 **What to fill in:** Give the location, plan and agreed goal; include text or accessible links when changing chats.
 
-**For example:** Review whether the plant-log sorting plan helps find plants that need water and whether there is a simpler option.
+**For example:** Can Watering Log show the oldest date first without changing the stored records?
 
 Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [GitHub](#term-github)
 
@@ -344,7 +344,7 @@ Review the plan and inspect the project only; do not edit files, post feedback o
 
 **What to fill in:** Give the project, PR and approved requirements or group discussion; reference confirmed context in the same chat, or use project documents when there is no extra material.
 
-**For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
+**For example:** Review the Watering Log PR independently. Sort two entries, add Spider Plant (Dec 25) and check all three pairs. Submit a Comment Review.
 
 Concepts used in this prompt: [Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
@@ -370,7 +370,7 @@ Review, test in isolation and submit a Comment Review only, without implementati
 
 **What to fill in:** Give the goal, opinions and anything you have explicitly approved. Do not treat unapproved suggestions as accepted work.
 
-**For example:** Combine independent reviews of the plant-log sorting PR, distinguish required fixes, optional suggestions and disagreements, and recommend a bounded update.
+**For example:** One tester reports mismatched dates after sorting in Watering Log. Another wants reminders. I’ve approved sorting only.
 
 Concepts used in this prompt: [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -398,7 +398,7 @@ Summarize and recommend only, without development, pushing or posting for me; ad
 
 **What to fill in:** Give the PR and accepted result. The agent should retrieve the previously accepted revision rather than making you guess a commit ID.
 
-**For example:** I accepted saving and sorting in this plant-log PR. Merge into the agreed target, without releasing.
+**For example:** Watering Log showed Monstera, Spider Plant, then Pothos. All three survived reopening. Merge only the revision I tested.
 
 Concepts used in this prompt: [Merge](#term-merge) · [Branch](#term-branch) · [Commit Hash](#term-hash) · [Checks](#term-checks) · [GitHub Actions](#term-actions) · [Pull Request / PR](#term-pr) · [Commit](#term-commit) · [URL](#term-url) · [Issue](#term-issue) · [Comment](#term-comment) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -430,7 +430,7 @@ Choose a delivery format before authorizing publication or deployment.
 
 **What to fill in:** State the audience, desired delivery and project location. Reuse existing version and license decisions.
 
-**For example:** This is initially a personal Windows tool. Do I need an exe? Recommend a format and a possible later source download.
+**For example:** I’ll use this tool offline on my computer. Can I open it directly, or do I need to install it?
 
 Concepts used in this prompt: [Build](#term-build) · [GitHub Pages](#term-pages) · [README.md](#term-readme) · [Dependency](#term-dependency) · [License](#term-license) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Version](#term-version) · [Artifact](#term-artifact) · [SemVer](#term-semver) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Deploy](#term-deploy)
 
@@ -461,7 +461,7 @@ Inspect and plan only; do not edit files, licensing or visibility, create tags, 
 
 **What to fill in:** Give the accepted version and device. Ask the agent to recommend the simplest format if you do not know whether an installer is needed.
 
-**For example:** Make the plant log easy to reopen and confirm that existing dates remain intact.
+**For example:** Package Watering Log for local use. What do I open, and where are my records?
 
 Concepts used in this prompt: [Build](#term-build) · [Artifact](#term-artifact) · [Secret / API Key](#term-secret) · [Test Data](#term-test-data) · [Backup](#term-backup) · [Push](#term-push) · [GitHub](#term-github) · [Deploy](#term-deploy)
 
@@ -487,7 +487,7 @@ Deliver local files only, without pushing, publishing to GitHub or deploying; pr
 
 **What to fill in:** Give the repository and accepted result with the approved audience and format. The agent retrieves the precise commit.
 
-**For example:** Publish the accepted plant-log source edition as a GitHub Release, without taking a website live.
+**For example:** Publish the accepted Watering Log source and guide in the agreed repository. Keep my records local.
 
 Concepts used in this prompt: [Commit](#term-commit) · [License](#term-license) · [README.md](#term-readme) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Artifact](#term-artifact) · [Tag](#term-tag) · [Release](#term-release) · [Changelog / Release Notes](#term-notes) · [Version](#term-version) · [URL](#term-url) · [Deploy](#term-deploy)
 
@@ -513,7 +513,7 @@ Publish the accepted version only, preserving source, existing releases and publ
 
 **What to fill in:** Give the destination, project, accepted version and the scope of this deployment.
 
-**For example:** Deploy the accepted static plant-log site to the specified GitHub Pages address without changing other sites.
+**For example:** Deploy only the accepted Watering Log page at the agreed address. Keep personal records local.
 
 Concepts used in this prompt: [Deploy](#term-deploy) · [GitHub Pages](#term-pages) · [Backup](#term-backup) · [Rollback](#term-rollback) · [Migration](#term-migration) · [Version](#term-version) · [URL](#term-url)
 
@@ -545,7 +545,7 @@ Start with feedback or a new idea: agree a plan → implement a PR → independe
 
 **What to fill in:** Describe the project, desired result, actual experience and behavior or data to preserve. Ask the agent to identify an unknown version.
 
-**For example:** Dates save, but I cannot tell which plant has gone longest without water. Inspect the spec and interface before changing code.
+**For example:** Watering Log saves the dates, but I have to scan every row to find the oldest one. Is there an easier way?
 
 Concepts used in this prompt: [Version](#term-version) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Commit](#term-commit) · [Push](#term-push)
 
@@ -571,7 +571,7 @@ Inspect and propose only, preserving the project and real records without code e
 
 **What to fill in:** Give the location, last actions, expected and actual result. Say when the version or cause is unknown and share only useful error excerpts.
 
-**For example:** After saving a name and today’s watering date, no record appears in the list.
+**For example:** I saved Pothos in Watering Log. Its date vanished when I reopened the file. Why?
 
 Concepts used in this prompt: [Log](#term-log) · [Test Data](#term-test-data) · [Version](#term-version) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -597,7 +597,7 @@ Diagnose and test in isolation only, without code edits or pushing; preserve rea
 
 **What to fill in:** Give the project, when the feature is useful, desired result and behavior or data to preserve.
 
-**For example:** Add sorting by last watering date so I can find the driest plant, while keeping all existing records.
+**For example:** Show the oldest date first in Watering Log. Turning sorting off should restore the original order. Keep all records.
 
 Concepts used in this prompt: [Use Case](#term-use-case) · [SPEC.md](#term-spec) · [Acceptance Criteria](#term-acceptance) · [Prototype](#term-prototype) · [Issue](#term-issue) · [Push](#term-push)
 
@@ -624,7 +624,7 @@ Assess only; do not edit files, create an Issue or push.
 
 **What to fill in:** Describe the location, what is unsatisfactory and desired effect. Add screenshots or references if available; text is enough to begin.
 
-**For example:** Plant names and dates need clearer hierarchy and phone buttons are crowded. Preserve saving and the data format.
+**For example:** I mix up dates on narrow screens. Preview clearer rows in Watering Log and keep the same save behavior.
 
 Concepts used in this prompt: [User Interface / UI](#term-ui) · [SPEC.md](#term-spec) · [Test Data](#term-test-data) · [Prototype](#term-prototype) · [Regression Test](#term-regression) · [Push](#term-push)
 
@@ -650,7 +650,7 @@ Create a separate preview only, without replacing the real interface, editing bu
 
 **What to fill in:** Give the location and approved changes. Reference agreed context in this chat, a spec, group discussion or Issue URL.
 
-**For example:** Add date sorting to the plant log while preserving records; implement the approved plan, test it and open a PR.
+**For example:** Add an oldest-first view to Watering Log. Keep the stored records intact, test it and open a PR.
 
 Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [Branch](#term-branch) · [Pull Request / PR](#term-pr) · [Bug](#term-bug) · [Regression Test](#term-regression) · [User Interface / UI](#term-ui) · [Acceptance Criteria](#term-acceptance) · [Diff](#term-diff) · [Commit](#term-commit) · [GitHub Actions](#term-actions) · [Push](#term-push) · [Version](#term-version) · [Draft PR](#term-draft) · [Commit Hash](#term-hash) · [URL](#term-url) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -678,7 +678,7 @@ Stop at the PR without merging, releasing or deploying; preserve unrelated edits
 
 **What to fill in:** Give the project, PR and approved requirements or group discussion; reference confirmed context in the same chat, or use project documents when there is no extra material.
 
-**For example:** Review the plant-log sorting PR against the spec, test saving, reopening and sorting without losing records, and leave review feedback on the PR.
+**For example:** Review the Watering Log PR independently. Sort two entries, add Spider Plant (Dec 25) and check all three pairs. Submit a Comment Review.
 
 Concepts used in this prompt: [Pull Request / PR](#term-pr) · [README.md](#term-readme) · [SPEC.md](#term-spec) · [Commit](#term-commit) · [Diff](#term-diff) · [Bug](#term-bug) · [Code Review](#term-review) · [Security](#term-security) · [Regression Test](#term-regression) · [Merge](#term-merge) · [Comment](#term-comment)
 
@@ -704,7 +704,7 @@ Review, test in isolation and submit a Comment Review only, without implementati
 
 **What to fill in:** Give the original PR or local path and approved feedback, optionally with a group discussion or Issue URL.
 
-**For example:** Correct the date display after sorting in the same plant-log PR, preserving other changes.
+**For example:** Fix the same Watering Log PR. Monstera should still show Dec 20 when it moves to the top.
 
 Concepts used in this prompt: [Branch](#term-branch) · [SPEC.md](#term-spec) · [Regression Test](#term-regression) · [Commit](#term-commit) · [Pull Request / PR](#term-pr) · [Push](#term-push) · [Commit Hash](#term-hash) · [Acceptance Criteria](#term-acceptance) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -731,7 +731,7 @@ Apply approved amendments only, without reopening closed PRs, duplicating PRs or
 
 **What to fill in:** Give the repository or path, short topic and details. Bugs need expected and actual behavior; features/UI need a use case and desired improvement.
 
-**For example:** Record a request to sort the plant list by last watering date without changing code yet.
+**For example:** Watering Log is local only. Draft a “Sort by watering date” request so I can see the earliest date at a glance.
 
 Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Issue](#term-issue) · [Comment](#term-comment) · [URL](#term-url) · [Secret / API Key](#term-secret) · [Push](#term-push) · [Release](#term-release)
 
@@ -758,7 +758,7 @@ Record the problem or suggestion only, without creating a repository, editing or
 
 **What to fill in:** Give the location, confirmed requirements, rules added or replaced and principles that remain. Keep undecided suggestions in the discussion.
 
-**For example:** The plant log must remain usable offline and sorting must preserve old records. Add these agreed principles and checks to the existing spec.
+**For example:** Update the Watering Log spec as agreed. Show oldest dates first and restore the original order when off. Keep offline use and the data format.
 
 Concepts used in this prompt: [SPEC.md](#term-spec) · [README.md](#term-readme) · [Acceptance Criteria](#term-acceptance) · [Push](#term-push)
 
@@ -784,7 +784,7 @@ Update necessary documents only, without feature edits, pushing or publication; 
 
 **What to fill in:** Describe the project, known working behavior, current problem and later work or records that must survive.
 
-**For example:** The sorting change broke old records. Restore working behavior without losing plants entered today.
+**For example:** Watering Log now shows wrong dates. How can I restore the old view and keep my new Spider Plant entry?
 
 Concepts used in this prompt: [Rollback](#term-rollback) · [Commit](#term-commit) · [Backup](#term-backup) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -816,7 +816,7 @@ Saving, handoffs, experiments and recovery, when you need them.
 
 **What to fill in:** Give the project and explicitly choose local-only storage or an already authorized sync of the current development branch.
 
-**For example:** Save today’s plant-log work locally and tell me where to resume next time.
+**For example:** Save today’s work locally and tell me what to open next time.
 
 Concepts used in this prompt: [Working Tree](#term-working-tree) · [Commit](#term-commit) · [Push](#term-push) · [Branch](#term-branch) · [Merge](#term-merge) · [Release](#term-release) · [Deploy](#term-deploy)
 
@@ -842,7 +842,7 @@ Save within the agreed scope only, without merging or releasing; preserve others
 
 **What to fill in:** Give the repository or directory, handoff information and current goal. Never paste live credentials.
 
-**For example:** Use yesterday’s handoff to identify the plant log’s state before continuing the approved sorting task.
+**For example:** Check the Watering Log version against my handoff. The old computer has my records. Sorting is next.
 
 Concepts used in this prompt: [README.md](#term-readme) · [SPEC.md](#term-spec) · [AGENTS.md](#term-agent-rules) · [Branch](#term-branch) · [Dependency](#term-dependency) · [Version](#term-version) · [Push](#term-push) · [Deploy](#term-deploy) · [Secret / API Key](#term-secret)
 
@@ -867,7 +867,7 @@ Check the handoff only, preserving edits and data without forced replacement, fe
 
 **What to fill in:** Give the project and device/system. Let the agent inspect unknown tool versions.
 
-**For example:** Open the trusted plant-log source on Windows with test data, without changing features first.
+**For example:** This example uses Windows. Follow the instructions to try Watering Log with sample data.
 
 Concepts used in this prompt: [README.md](#term-readme) · [Dependency](#term-dependency) · [Version](#term-version) · [Test Data](#term-test-data) · [Push](#term-push) · [Deploy](#term-deploy)
 
@@ -892,7 +892,7 @@ Prepare to run only, without feature edits, pushing or deployment; confirm extra
 
 **What to fill in:** Give the local path, target owner/repository and approved public/private visibility. Ask for a recommendation first when unsure.
 
-**For example:** Save the local plant tool and its history to my chosen private repository, without publishing a download.
+**For example:** Save the Watering Log source and history to my chosen private repository. Keep my records local.
 
 Concepts used in this prompt: [GitHub](#term-github) · [Repository / Repo](#term-repo) · [Secret / API Key](#term-secret) · [Author](#term-author) · [Committer](#term-committer) · [noreply Email](#term-noreply) · [Default Branch / main](#term-default-branch) · [Push](#term-push) · [Commit](#term-commit) · [URL](#term-url) · [Release](#term-release) · [GitHub Pages](#term-pages) · [Deploy](#term-deploy)
 
@@ -944,7 +944,7 @@ Perform an independent experiment only, without main-project edits, pushing or d
 
 **What to fill in:** Give the project, stable behavior to preserve, experimental goal and whether both versions must run at once.
 
-**For example:** Keep the existing plant log while trying a calendar layout without accessing my real records.
+**For example:** Try a calendar view in Watering Log with sample data. Keep my usual list and records intact.
 
 Concepts used in this prompt: [Branch](#term-branch) · [Test Data](#term-test-data) · [Version](#term-version) · [Pre-release](#term-prerelease) · [Push](#term-push) · [Merge](#term-merge) · [Release](#term-release)
 
@@ -970,7 +970,7 @@ Experiment locally only, without pushing, merging or releasing; preserve the sta
 
 **What to fill in:** Give the location, approved recovery plan and later code, records and configuration to preserve; use the recovery-planning task first if the plan is unclear.
 
-**For example:** Undo the sorting change using the agreed plan while retaining today’s records, then test saving and reopening.
+**For example:** Undo only the local sorting change as agreed. Keep today’s entries and test saving and reopening.
 
 Concepts used in this prompt: [Backup](#term-backup) · [Rollback](#term-rollback) · [Version](#term-version) · [Hard Reset](#term-hard-reset) · [Force Push](#term-force-push)
 
@@ -995,7 +995,7 @@ Execute the approved local recovery only, without extending it to hard resets, f
 
 **What to fill in:** Give an exact directory and items to retain so ownership and dependencies can be checked.
 
-**For example:** Separate recreated output and downloads from plant records that exist only on this computer.
+**For example:** In the Watering Log delivery folder, what can I recreate and which files are my only backups?
 
 Concepts used in this prompt: [Artifact](#term-artifact) · [Backup](#term-backup) · [Repository / Repo](#term-repo) · [Push](#term-push) · [Commit](#term-commit) · [Branch](#term-branch) · [Tag](#term-tag) · [Rollback](#term-rollback) · [Secret / API Key](#term-secret)
 

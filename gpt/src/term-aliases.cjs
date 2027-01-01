@@ -80,6 +80,12 @@ function aliasesFor(terms) {
 
 // Ordinary-language senses must not acquire an unrelated technical definition.
 function ordinarySense(id, label, before, after) {
+  if (id === 'tag' && label === '标签') {
+    const line = before.slice(before.lastIndexOf('\n') + 1);
+    if (/(?:分类|bug|enhancement)\s*$/i.test(before)) return true;
+    if (/(?:Issues?|同主题)/i.test(line) &&
+        /(?:使用|选择|选用|添加|设置)(?:已有|现有)?(?:合适|适当)?的?\s*$/.test(before)) return true;
+  }
   if (id === 'commit' && label === '提交' &&
       (/^\s*(?:到|Comment\b|Review\b|PR\b|Pull Request\b)/i.test(after) || /表态\s*$/.test(before))) return true;
   if (id === 'prototype' && /^previews?$/i.test(label) && /\ba\s+dry run\s+$/i.test(before)) return true;
