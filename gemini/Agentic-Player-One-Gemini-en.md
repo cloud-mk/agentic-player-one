@@ -45,7 +45,7 @@ Great projects usually start with one simple wish: **"I wish there were a little
 ### Prompts (2)
 
 #### 01-1 · Turn a rough idea into a clear v1 MVP boundary
-> **When**: You have a fresh idea (small tool, game, or app) or want to improve an annoying workflow · **Send to**: Any planning chat (web or local AI) · **Terms**: `Use Case` · `MVP` · `Non-goals`
+> **When**: You have a fresh idea (small tool, game, or app) or want to improve an annoying workflow · **Send to**: Any planning chat (web or local AI) · **Terms**: `Use Case` · `MVP` · `Non-goals` · `Repository / Repo`
 ```text
 I want to build [the little tool, game, or app I want, or the problem I want solved].
 My real situation is [how I handle it today and what slows me down, or the fresh scenario I imagine].
@@ -170,7 +170,7 @@ Output this prompt only—do not edit any files.
 ```
 
 #### 04-2 · Start building: deliver a working local version I can try
-> **When**: You are ready for your local coding agent to write code and produce a runnable local build · **Send to**: Local coding agent (opened on your project folder) · **Terms**: `SPEC.md` · `Git` · `Repository / Repo` · `.gitignore` · `.env / API Key` · `Branch` · `API` · `Mock` · `Automated Test` · `Commit / Commit Hash` · `Push`
+> **When**: You are ready for your local coding agent to write code and produce a runnable local build · **Send to**: Local coding agent (opened on your project folder) · **Terms**: `SPEC.md` · `Git` · `Repository / Repo` · `.gitignore` · `.env / API Key` · `Branch` · `API` · `Mock` · `Automated Test` · `Commit / Commit Hash` · `Push` · `Merge / Merge Conflict` · `Release`
 ```text
 Inside [local project folder], follow SPEC.md (extra note: [write "follow SPEC only" if none]) to deliver a working local version I can try:
 1. Check local runtime tools, existing files, and Git status first;
@@ -181,7 +181,7 @@ Stop and explain first if tools are missing or unsaved edits exist; do not overw
 ```
 
 #### 04-3 · [Optional] Clean up messy code without changing behavior
-> **When**: After several iterations the code feels tangled and you want structural cleanup with zero behavior changes · **Send to**: Local coding agent · **Terms**: `Regression Test`
+> **When**: After several iterations the code feels tangled and you want structural cleanup with zero behavior changes · **Send to**: Local coding agent · **Terms**: `Regression Test` · `Push` · `Merge / Merge Conflict`
 ```text
 Clean up the internal code structure in [module or files]:
 1. Run existing Regression Tests first as a baseline;
@@ -210,7 +210,7 @@ Review is about **verifying evidence**—what changed, what was actually tested,
 ### Prompts (4)
 
 #### 05-1 · Brief me first (what is done and not done), then walk me through a safe trial
-> **When**: The agent says work is done and you want a plain-English briefing plus a safe hands-on walkthrough · **Send to**: Your builder agent chat · **Terms**: `Dry Run` · `Acceptance Criteria`
+> **When**: The agent says work is done and you want a plain-English briefing plus a safe hands-on walkthrough · **Send to**: Your builder agent chat · **Terms**: `Dry Run` · `Acceptance Criteria` · `Merge / Merge Conflict` · `Release`
 ```text
 I want to try this build by hand—brief me in plain English first:
 1. What features were implemented, which files changed, and what remains unfinished or untested;
@@ -220,7 +220,7 @@ Brief and guide my trial only—do not edit code, merge, or release until I fini
 ```
 
 #### 05-2 · Independent AI cross-check of a plan or local diff (before or without a PR)
-> **When**: You want a second AI to critique a plan before coding or check local changes before opening a PR (for an open GitHub PR before merging to main, use 07-4 directly) · **Send to**: A fresh independent AI chat (no prior history) · **Terms**: `Code Review` · `Diff` · `main` · `SPEC.md` · `Security`
+> **When**: You want a second AI to critique a plan before coding or check local changes before opening a PR (for an open GitHub PR before merging to main, use 07-4 directly) · **Send to**: A fresh independent AI chat (no prior history) · **Terms**: `Code Review` · `Diff` · `main` · `SPEC.md` · `Acceptance Criteria` · `Security` · `.env / API Key`
 ```text
 Perform an independent Code Review of this proposed plan or local git diff against main: [paste the plan, folder location, or diff].
 Check carefully against SPEC.md:
@@ -231,7 +231,7 @@ Read-only review only—do not edit any project files.
 ```
 
 #### 05-3 · [Optional] Independent test agent for edge & regression tests
-> **When**: Changes are complex or you want automated coverage to make sure new edits do not break older flows · **Send to**: Independent test agent chat · **Terms**: `Automated Test` · `Edge Case` · `Regression Test`
+> **When**: Changes are complex or you want automated coverage to make sure new edits do not break older flows · **Send to**: Independent test agent chat · **Terms**: `Automated Test` · `Edge Case` · `Regression Test` · `Log / Stack Trace`
 ```text
 Write and run Automated Tests for this change:
 1. Cover core flows plus common Edge Cases (blank input, oversized data, bad format, repeated clicks, and error recovery);
@@ -241,7 +241,7 @@ Write and run test code only—do not edit application source code or weaken ass
 ```
 
 #### 05-4 · Accepted: explicitly authorize merging this PR
-> **When**: You finished testing and independent review and are ready to merge the branch into main · **Send to**: Local coding agent · **Terms**: `Pull Request (PR)` · `Commit / Commit Hash` · `Checks / Actions` · `main` · `Merge / Merge Conflict`
+> **When**: You finished testing and independent review and are ready to merge the branch into main · **Send to**: Local coding agent · **Terms**: `Pull Request (PR)` · `Commit / Commit Hash` · `Merge / Merge Conflict` · `Checks / Actions` · `main` · `Release` · `Deploy` · `Branch`
 ```text
 I have tested and accepted this Pull Request: [PR link], verified at Commit Hash: [verified commit ID].
 Verify three gates before merging:
@@ -274,7 +274,7 @@ First-time releases often fail because AI skips public docs, licensing, or priva
 ### Prompts (2)
 
 #### 06-1 · Prepare release: match format, check docs, license, privacy, and deliverables
-> **When**: Your main (or local) build is verified and ready to package for yourself, store source, or publish cleanly · **Send to**: Local coding agent · **Terms**: `Commit / Commit Hash` · `main` · `README.md` · `License` · `Git` · `noreply Email` · `Checks / Actions` · `Deploy` · `Build / Artifact` · `Release` · `SemVer` · `Changelog` · `Tag` · `GitHub Pages`
+> **When**: Your main (or local) build is verified and ready to package for yourself, store source, or publish cleanly · **Send to**: Local coding agent · **Terms**: `Commit / Commit Hash` · `main` · `Release` · `License` · `README.md` · `Git` · `noreply Email` · `Checks / Actions` · `Push` · `Tag` · `Deploy` · `Build / Artifact` · `Repository / Repo` · `SemVer` · `Changelog` · `GitHub Pages`
 ```text
 Verified revision: Commit Hash on main (or local project): [commit ID—check with me first if unsure].
 Delivery format: [local files or installer / source-only repo (public or private) / GitHub Release with optional downloads / live static site; recommend if unsure].
@@ -323,7 +323,7 @@ Stop immediately if backup or rollback rehearsal cannot guarantee safe recovery,
 ### Prompts (7)
 
 #### 07-1 · Diagnose 4 everyday iteration needs read-only
-> **When**: Actual behavior feels off, you hit a bug, want a new feature, or want to diagnose minor layout issues (for a visual UI overhaul, jump straight to 07-6 to preview the UI first) · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Repository / Repo` · `Log / Stack Trace` · `SPEC.md` · `Acceptance Criteria` · `GitHub Issues`
+> **When**: Actual behavior feels off, you hit a bug, want a new feature, or want to diagnose minor layout issues (for a visual UI overhaul, jump straight to 07-6 to preview the UI first) · **Send to**: Local coding agent or repo-connected AI (read-only) · **Terms**: `Repository / Repo` · `Log / Stack Trace` · `SPEC.md` · `Acceptance Criteria` · `GitHub Issues` · `Branch`
 ```text
 Inspect my Repository or local project: [project name + repo URL or local folder], currently running [version, or write "unknown"] (tell me first if this differs from the open project).
 My issue fits (one or more): (1) actual result differs from expectations; (2) a Bug (include raw Log / Stack Trace if available); (3) a new or improved feature; (4) a minor UI layout tweak.
@@ -336,7 +336,7 @@ Read-only diagnosis and proposal only—do not create branches or edit code.
 ```
 
 #### 07-2 · Log a bug, feature, or UI suggestion as a GitHub Issue
-> **When**: You want to track an item cleanly on GitHub or share it for review without changing code yet · **Send to**: GitHub-connected AI (file issue only) · **Terms**: `Minimal Repro` · `Use Case` · `GitHub Issues`
+> **When**: You want to track an item cleanly on GitHub or share it for review without changing code yet · **Send to**: GitHub-connected AI (file issue only) · **Terms**: `Minimal Repro` · `Use Case` · `GitHub Issues` · `.env / API Key`
 ```text
 I approve recording this. Target project: [GitHub repo URL—if still local-only, output a ready-to-review draft instead].
 Short topic: [one-line title].
@@ -348,7 +348,7 @@ Strip secrets and personal info (show me a draft first if unsure whether it is s
 ```
 
 #### 07-3 · Plan approved: implement, test, and open a PR
-> **When**: Your plan, prior AI chat consensus, independent review items, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `SPEC.md` · `Branch` · `Pull Request (PR)` · `Regression Test` · `Acceptance Criteria` · `README.md` · `Commit / Commit Hash` · `Push` · `GitHub Issues` · `main`
+> **When**: Your plan, prior AI chat consensus, independent review items, or Issues are approved and you are ready for AI to implement and deliver a PR · **Send to**: Local coding agent · **Terms**: `SPEC.md` · `Branch` · `Pull Request (PR)` · `Regression Test` · `Acceptance Criteria` · `README.md` · `Commit / Commit Hash` · `Push` · `GitHub Issues` · `main` · `Deploy` · `Merge / Merge Conflict` · `Release`
 ```text
 Project: [project name, repo URL, or local path].
 Approved change plan: [paste the approved plan, consensus, or links].
@@ -361,7 +361,7 @@ Never edit main directly, exceed approved scope, or harm real data; stop first i
 ```
 
 #### 07-4 · PR is open (before merging to main): independent AI review, testing, and GitHub Review
-> **When**: After opening a PR and before merging to main, when you want an independent AI to check code, run tests, verify nothing agreed earlier was forgotten, and record a GitHub Review on the PR · **Send to**: An independent AI assistant that did not write this PR · **Terms**: `Pull Request (PR)` · `SPEC.md` · `README.md` · `Diff` · `Code Review` · `Edge Case` · `Security`
+> **When**: After opening a PR and before merging to main, when you want an independent AI to check code, run tests, verify nothing agreed earlier was forgotten, and record a GitHub Review on the PR · **Send to**: An independent AI assistant that did not write this PR · **Terms**: `Pull Request (PR)` · `SPEC.md` · `README.md` · `Commit / Commit Hash` · `Diff` · `Code Review` · `Edge Case` · `Security` · `.env / API Key` · `Branch` · `Merge / Merge Conflict`
 ```text
 Independently review and test this open Pull Request: [PR link].
 Change plan or consensus approved before coding: [paste agreed plan, checklist, or Issue link; write "follow SPEC.md and PR description" if none].
@@ -373,7 +373,7 @@ Run a read-only review and isolated tests, submitting the result on the PR as a 
 ```
 
 #### 07-5 · Apply follow-up fixes from review, testing, or chat consensus (PR or local)
-> **When**: After hands-on testing, an independent PR Review (07-4) or local check (05-2), or agreeing on follow-up fixes in AI chat—whether updating an open PR or patching your current local workspace · **Send to**: Same local coding agent chat · **Terms**: `Pull Request (PR)` · `Branch` · `Acceptance Criteria` · `SPEC.md` · `README.md` · `Regression Test` · `Commit / Commit Hash` · `Git`
+> **When**: After hands-on testing, an independent PR Review (07-4) or local check (05-2), or agreeing on follow-up fixes in AI chat—whether updating an open PR or patching your current local workspace · **Send to**: Same local coding agent chat · **Terms**: `Pull Request (PR)` · `Branch` · `Acceptance Criteria` · `SPEC.md` · `README.md` · `Regression Test` · `Checks / Actions` · `Commit / Commit Hash` · `Push` · `Git` · `Deploy` · `Merge / Merge Conflict` · `Release`
 ```text
 For this open Pull Request or the consensus we just agreed on: [PR link, or project location plus the consensus from our earlier discussion], apply these approved fixes on the current Branch or local workspace:
 [paste approved PR Review items, fixes agreed with an AI assistant, or your hands-on testing notes]
@@ -385,7 +385,7 @@ Protect existing data, and stop first if the PR state changed or pushing trigger
 ```
 
 #### 07-6 · [UI Redesign] UI first: preview the interface, then wire functional code to match
-> **When**: When the UI looks poor, colors feel off, or layout feels crowded (approve a viewable UI preview first, then wire functional code to match) · **Send to**: Local coding agent (two stages: standalone preview first, production code only after your approval) · **Terms**: `SPEC.md` · `Mock` · `README.md` · `Regression Test` · `Pull Request (PR)`
+> **When**: When the UI looks poor, colors feel off, or layout feels crowded (approve a viewable UI preview first, then wire functional code to match) · **Send to**: Local coding agent (two stages: standalone preview first, production code only after your approval) · **Terms**: `SPEC.md` · `Mock` · `README.md` · `Regression Test` · `Pull Request (PR)` · `Push` · `Merge / Merge Conflict`
 ```text
 I want to improve the visual design, colors, layout, or interaction of this project: [project name + repo URL or local path].
 What I dislike and the style I want: [what looks cluttered, plain, or hard to find; desired style, optional reference image, or an earlier approved UI to match].
@@ -430,7 +430,7 @@ Assess and return a recovery plan for my approval only—do not execute the roll
 ### Prompts (1)
 
 #### A-1 · Save progress safely and Push to GitHub
-> **When**: Wrapping up a session, finishing for the day, or switching to another computer · **Send to**: Local coding agent · **Terms**: `Branch` · `Push` · `.env / API Key` · `Commit / Commit Hash` · `Backup`
+> **When**: Wrapping up a session, finishing for the day, or switching to another computer · **Send to**: Local coding agent · **Terms**: `Branch` · `Push` · `Deploy` · `.env / API Key` · `Commit / Commit Hash` · `Backup` · `Merge / Merge Conflict` · `Release`
 ```text
 I am wrapping up—safely save [this session's work] on Branch [branch name] of [owner/repo]:
 1. Check workspace status, active branch, pending edits, and whether Push triggers automatic live deployment;
@@ -456,7 +456,7 @@ Stop first if you find unrelated edits, secrets, divergence, or unauthorized aut
 ### Prompts (2)
 
 #### B-1 · Pick up a verified version on another PC (Clone / Pull)
-> **When**: Switching to another computer to continue work seamlessly · **Send to**: Local coding agent on the other PC · **Terms**: `Branch` · `Clone / Pull` · `.env / API Key`
+> **When**: Switching to another computer to continue work seamlessly · **Send to**: Local coding agent on the other PC · **Terms**: `Branch` · `Clone / Pull` · `README.md` · `.env / API Key` · `Commit / Commit Hash` · `Push`
 ```text
 Help me pick up Branch [branch name] of [repo URL] on this computer, verified against [last saved commit link]:
 1. If no local copy exists, Clone into a clean folder on that branch; if a folder exists, check unsaved edits first and Pull once clean;
@@ -466,7 +466,7 @@ If both sides diverged, stop and show differences without overwriting; complete 
 ```
 
 #### B-2 · Two PCs diverged: inspect differences without overwriting
-> **When**: You forgot to push or edited on both PCs and want to keep all work safe · **Send to**: Local coding agent · **Terms**: `Merge / Merge Conflict` · `Clone / Pull`
+> **When**: You forgot to push or edited on both PCs and want to keep all work safe · **Send to**: Local coding agent · **Terms**: `Commit / Commit Hash` · `Merge / Merge Conflict` · `Clone / Pull`
 ```text
 Inspect [local folder] against remote [branch] by fetching remote history for comparison:
 Separately list unsaved local edits, local-only commits, remote-only commits, and files likely to cause a Merge Conflict, then propose a safe sync plan preserving work from both PCs.
@@ -522,7 +522,7 @@ Read-only inspection and summary only—do not modify any files or settings.
 ### Prompts (1)
 
 #### D-1 · Audit local files with the traffic-light rule before cleanup
-> **When**: You want to free disk space without accidentally deleting secrets or local databases · **Send to**: Local coding agent (audit first) · **Terms**: `.gitignore` · `Build / Artifact` · `Push` · `.env / API Key` · `Backup`
+> **When**: You want to free disk space without accidentally deleting secrets or local databases · **Send to**: Local coding agent (audit first) · **Terms**: `.gitignore` · `Build / Artifact` · `Log / Stack Trace` · `Commit / Commit Hash` · `Branch` · `Push` · `.env / API Key` · `Git` · `Backup`
 ```text
 I want to free disk space in [local project folder]. Audit it first (being ignored by .gitignore does not mean disposable—verify rebuildability and unique data):
 1. List Green files (dependency folders, caches, and temporary Build Artifacts confirmed rebuildable with no unique data or needed logs) with sizes;
@@ -548,7 +548,7 @@ Everyday changes belong in `07 Iterate`. Use these three advanced templates only
 ### Prompts (3)
 
 #### E-1 · [Advanced] Start an isolated experimental branch off a stable release
-> **When**: You have a stable release (e.g. v1.0.0) and want to test a risky new direction without touching main · **Send to**: Local coding agent · **Terms**: `Branch` · `Push` · `main` · `Tag`
+> **When**: You have a stable release (e.g. v1.0.0) and want to test a risky new direction without touching main · **Send to**: Local coding agent · **Terms**: `Branch` · `Checks / Actions` · `Push` · `main` · `Tag` · `Deploy` · `Release` · `Merge / Merge Conflict`
 ```text
 Create an isolated experimental Branch (e.g. exp/new-direction) from [v1.0.0 or main]; if I need to run both stable and experimental builds side by side, check it out in a sibling folder.
 Configure an isolated test data folder, and inspect remote workflows before you Push to the remote branch.
@@ -556,7 +556,7 @@ Never alter main, published Tags [e.g. v1.0.0], or live stable data; stop if pus
 ```
 
 #### E-2 · [Advanced] Evaluate where an experimental branch should go
-> **When**: After trying an experiment, to weigh discarding vs keeping separate vs merging back · **Send to**: Fresh independent AI chat (read-only) · **Terms**: `main` · `Diff` · `Merge / Merge Conflict`
+> **When**: After trying an experiment, to weigh discarding vs keeping separate vs merging back · **Send to**: Fresh independent AI chat (read-only) · **Terms**: `Branch` · `main` · `Diff` · `Merge / Merge Conflict`
 ```text
 Compare experimental branch [branch name] against main using the full Diff to help me choose an exit:
 1. Summarize key divergences, overlapping files, and likely Merge Conflicts;
@@ -566,7 +566,7 @@ Give a plain-English recommendation—read-only evaluation only, without editing
 ```
 
 #### E-3 · [Advanced] Execute your chosen experiment exit
-> **When**: You have decided whether to discard, ship a Pre-release, or open a PR back to main · **Send to**: Local coding agent · **Terms**: `main` · `Tag` · `Checks / Actions` · `Release` · `Pre-release` · `Regression Test` · `Merge / Merge Conflict` · `Pull Request (PR)`
+> **When**: You have decided whether to discard, ship a Pre-release, or open a PR back to main · **Send to**: Local coding agent · **Terms**: `Branch` · `main` · `Tag` · `Checks / Actions` · `Commit / Commit Hash` · `Release` · `Pre-release` · `Regression Test` · `Merge / Merge Conflict` · `Pull Request (PR)` · `Deploy`
 ```text
 For experimental branch [branch name], I choose [pick one: A Discard / B Keep separate or sync a main fix / C Open PR back to main]:
 - If A (Discard): confirm we are back on main with no files or data to keep, then safely delete local and remote [branch name], verifying main and existing Tags remain intact;

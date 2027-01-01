@@ -8,6 +8,7 @@
  *
  * Optional env:
  *   GEMINI_BROWSER_BIN=/path/to/chrome-or-edge
+ *   GEMINI_TEST_TMPDIR=/path/to/temp-dir
  */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -16,6 +17,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
+const {
+  ZH_RULES,
+  EN_RULES,
+  expectedOccurrences,
+  inspectRenderedPrompt
+} = require('./term-oracle.cjs');
 
 const gemDir = path.resolve(__dirname, '..');
 const FILES = {
@@ -88,7 +95,9 @@ function findBrowser() {
 }
 
 async function withHeadlessBrowser(browserBin, fn) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'apo-gemini-verify-'));
+  const tmpBase = process.env.GEMINI_TEST_TMPDIR ? path.resolve(process.env.GEMINI_TEST_TMPDIR) : os.tmpdir();
+  fs.mkdirSync(tmpBase, { recursive: true });
+  const profile = fs.mkdtempSync(path.join(tmpBase, 'apo-gemini-verify-'));
   const child = spawn(browserBin, [
     '--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
     '--no-first-run', '--no-default-browser-check', '--disable-extensions',
@@ -147,6 +156,8 @@ async function withHeadlessBrowser(browserBin, fn) {
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Network.enable');
+    const ver = await send('Browser.getVersion').catch(() => null);
+    if (ver && ver.product) console.log(`  Browser product: ${ver.product}`);
     await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
     await fn({ send, evalJs, goto, wait, events });
@@ -212,9 +223,91 @@ async function withHeadlessBrowser(browserBin, fn) {
     });
   });
 
-  await check('zero terms matched inside 【…】/[…] placeholders; 45/45 terms hit in fixed text with 0 bilingual drift', () => {
+  await check('independent plain-text oracle validates 05-4, ordinary-sense exclusions, placeholder rules, and 100% single-binding removal mutation', () => {
+    const allIds = [...zh.GLOSSARY.map(g => g.id)].sort();
+    assert.deepEqual(Object.keys(ZH_RULES).sort(), allIds, 'ZH oracle IDs must match 45 glossary terms');
+    assert.deepEqual(Object.keys(EN_RULES).sort(), allIds, 'EN oracle IDs must match 45 glossary terms');
+
+    // Verify 05-4 per-occurrence expectations (including closing guardrails and case variants)
+    const p054Zh = zh.DOCS.find(d => d.id === 's05').prompts[3].text;
+    const p054En = en.DOCS.find(d => d.id === 's05').prompts[3].text;
+    const o054Zh = expectedOccurrences(p054Zh, 'zh');
+    const o054En = expectedOccurrences(p054En, 'en');
+    assert.equal(o054Zh.occurrences.filter(x => x.id === 'merge').length, 4, '05-4 ZH must bind all 4 merge occurrences');
+    assert.equal(o054En.occurrences.filter(x => x.id === 'merge').length, 4, '05-4 EN must bind all 4 merge occurrences (merging/Merging/Merge/merge)');
+    assert.ok(o054Zh.occurrences.filter(x => x.id === 'release').length >= 2 && o054Zh.occurrences.filter(x => x.id === 'deploy').length >= 2, '05-4 ZH must bind release & deploy in body and closing guardrail');
+    assert.ok(o054En.occurrences.filter(x => x.id === 'release').length >= 2 && o054En.occurrences.filter(x => x.id === 'deploy').length >= 2, '05-4 EN must bind release & deploy in body and closing guardrail');
+
+    // Placeholders must never bind terms; synthetic bound placeholder must be rejected
+    assert.deepEqual(expectedOccurrences('请处理【合并、推送、PR、Issue、SPEC.md】。', 'zh').occurrences, []);
+    assert.deepEqual(expectedOccurrences('Handle [merge, push, PR, Issue, SPEC.md].', 'en').occurrences, []);
+    assert.ok(
+      inspectRenderedPrompt('【合并】', '<span class="prompt-slot">【<button type="button" class="inline-term" data-term="merge">合并</button>】</span>', 'zh')
+        .errors.some(e => e.problem === 'bound placeholder'),
+      'Oracle must reject inline term inside .prompt-slot'
+    );
+
+    // Ordinary-language homographs must NOT be misbound
+    const zhOrdinarySamples = [
+      ['本次做到提交 PR 为止。', 'commit'],
+      ['请独立审查这份已提交的合并请求 PR。', 'commit'],
+      ['以 Comment 表态提交到该 PR。', 'commit'],
+      ['请按对应分支执行：', 'branch'],
+      ['打上 bug 或 enhancement 标签。', 'tag'],
+      ['已发布版本标签 Tag', 'release']
+    ];
+    for (const [sample, forbiddenId] of zhOrdinarySamples) {
+      assert.equal(expectedOccurrences(sample, 'zh').occurrences.some(x => x.id === forbiddenId), false, `ZH ordinary sense misbound ${forbiddenId} in: ${sample}`);
+      assert.equal(zh.analyzePrompt(sample, 'neg').termIds.includes(forbiddenId), false, `ZH runtime misbound ${forbiddenId} in: ${sample}`);
+    }
+    const enOrdinarySamples = [
+      ['I want to build a small tool.', 'build'],
+      ['Generate one ready-to-copy build prompt.', 'build'],
+      ['Do not edit production code.', 'env-stage'],
+      ['Re-run relevant checks.', 'actions'],
+      ['List specific issues and concise fixes.', 'issues'],
+      ['My issue fits one of these.', 'issues'],
+      ['Pinpoint the commit that caused the issue.', 'issues'],
+      ['Whether to log it under GitHub Issues.', 'log'],
+      ['Deploy verified release [version].', 'release']
+    ];
+    for (const [sample, forbiddenId] of enOrdinarySamples) {
+      assert.equal(expectedOccurrences(sample, 'en').occurrences.some(x => x.id === forbiddenId), false, `EN ordinary sense misbound ${forbiddenId} in: ${sample}`);
+      assert.equal(en.analyzePrompt(sample, 'neg').termIds.includes(forbiddenId), false, `EN runtime misbound ${forbiddenId} in: ${sample}`);
+    }
+
+    // Exhaustive single-binding removal mutation check across all 60 prompts
+    const btnRe = /<button\b[^>]*class="inline-term"[^>]*data-term="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g;
+    let totalMutants = 0;
+    for (const [locale, data] of [['zh', zh], ['en', en]]) {
+      for (const doc of data.DOCS) {
+        doc.prompts.forEach((p, idx) => {
+          const rendered = data.analyzePrompt(p.text, `${doc.id}-${idx}`).html;
+          assert.deepEqual(inspectRenderedPrompt(p.text, rendered, locale).errors, [], `${locale} ${p.id} baseline must pass oracle`);
+          for (const m of rendered.matchAll(btnRe)) {
+            const mutated = rendered.slice(0, m.index) + m[2] + rendered.slice(m.index + m[0].length);
+            const res = inspectRenderedPrompt(p.text, mutated, locale);
+            assert.ok(
+              res.errors.some(e => e.id === m[1] && e.problem === 'unbound'),
+              `Mutation undetected in ${locale} ${p.id} after removing ${m[1]} (${m[2]})`
+            );
+            totalMutants++;
+          }
+        });
+      }
+    }
+    assert.ok(totalMutants >= 600, `Expected >=600 single-binding mutations tested, got ${totalMutants}`);
+  });
+
+  await check('all 60 prompts match per-occurrence oracle, Markdown concept lists, doc.terms, & documented lexical boundaries (45/45 terms)', () => {
     const usedZh = new Set();
     const usedEn = new Set();
+    const allowedCrossLangDiffs = {
+      '06-1': { zhOnly: ['branch'], enOnly: [] },
+      '07-2': { zhOnly: ['repository'], enOnly: [] },
+      'E-3': { zhOnly: ['push'], enOnly: [] }
+    };
+    let flatIdx = 0;
     for (let d = 0; d < zh.DOCS.length; d++) {
       const dz = zh.DOCS[d];
       const de = en.DOCS[d];
@@ -225,15 +318,34 @@ async function withHeadlessBrowser(browserBin, fn) {
         const pe = de.prompts[i];
         const az = zh.analyzePrompt(pz.text, `${dz.id}-${i}`);
         const ae = en.analyzePrompt(pe.text, `${de.id}-${i}`);
-        assert.equal(/【[^】]*<button class="inline-term"/.test(az.html), false, `ZH term button inside placeholder in ${pz.id}`);
-        assert.equal(/\[[^\]]*<button class="inline-term"/.test(ae.html), false, `EN term button inside placeholder in ${pe.id}`);
+        const iz = inspectRenderedPrompt(pz.text, az.html, 'zh');
+        const ie = inspectRenderedPrompt(pe.text, ae.html, 'en');
+        assert.deepEqual(iz.errors, [], `ZH oracle errors in ${pz.id}: ${JSON.stringify(iz.errors)}`);
+        assert.deepEqual(ie.errors, [], `EN oracle errors in ${pe.id}: ${JSON.stringify(ie.errors)}`);
+        assert.deepEqual([...az.termIds], iz.termIds, `ZH termIds order mismatch in ${pz.id}`);
+        assert.deepEqual([...ae.termIds], ie.termIds, `EN termIds order mismatch in ${pe.id}`);
         assert.equal((pz.text.match(/【[^】]*】/g) || []).length, (az.html.match(/<span class="prompt-slot">/g) || []).length, `ZH .prompt-slot count mismatch in ${pz.id}`);
         assert.equal((pe.text.match(/\[[^\]]*\]/g) || []).length, (ae.html.match(/<span class="prompt-slot">/g) || []).length, `EN .prompt-slot count mismatch in ${pe.id}`);
         assert.equal(pz.text.includes('Pull Request (PR)'), false, `ZH Pull Request (PR) must be 合并请求 PR in ${pz.id}`);
         assert.equal(/[（(][A-Za-z][A-Za-z0-9 /._-]*[）)]/.test(pz.text.replace(/（若有 Git）/g, '')), false, `Parenthesized English term left in ZH ${pz.id}`);
-        assert.deepEqual([...az.termIds].sort(), [...ae.termIds].sort(), `Bilingual term drift in ${pz.id}`);
-        az.termIds.forEach(t => { dzActual.add(t); usedZh.add(t); });
-        ae.termIds.forEach(t => { deActual.add(t); usedEn.add(t); });
+
+        // Verify Markdown per-card concept list matches independent oracle exactly
+        const expectedZhMdTerms = iz.termIds.map(id => `${zh.GLOSSARY_MAP[id].name} (\`${zh.GLOSSARY_MAP[id].en}\`)`).join(' · ');
+        const expectedEnMdTerms = ie.termIds.map(id => `\`${en.GLOSSARY_MAP[id].en}\``).join(' · ');
+        const actualZhMdTerms = (zhMd.prompts[flatIdx].meta.split('**本条术语**：')[1] || '').trim();
+        const actualEnMdTerms = (enMd.prompts[flatIdx].meta.split('**Terms**: ')[1] || '').trim();
+        assert.equal(actualZhMdTerms, expectedZhMdTerms, `ZH Markdown concept list mismatch in ${pz.id}`);
+        assert.equal(actualEnMdTerms, expectedEnMdTerms, `EN Markdown concept list mismatch in ${pe.id}`);
+
+        // Verify cross-language differences are strictly limited to documented natural phrasing differences
+        const zhOnly = iz.termIds.filter(id => !ie.termIds.includes(id)).sort();
+        const enOnly = ie.termIds.filter(id => !iz.termIds.includes(id)).sort();
+        const expectedDiff = allowedCrossLangDiffs[pz.id] || { zhOnly: [], enOnly: [] };
+        assert.deepEqual({ zhOnly, enOnly }, expectedDiff, `Unexpected cross-language concept diff in ${pz.id}`);
+
+        iz.termIds.forEach(t => { dzActual.add(t); usedZh.add(t); });
+        ie.termIds.forEach(t => { deActual.add(t); usedEn.add(t); });
+        flatIdx++;
       }
       assert.deepEqual([...dzActual].sort(), [...(dz.terms || [])].sort(), `ZH doc.terms mismatch in ${dz.id}`);
       assert.deepEqual([...deActual].sort(), [...(de.terms || [])].sort(), `EN doc.terms mismatch in ${de.id}`);
@@ -399,6 +511,67 @@ async function withHeadlessBrowser(browserBin, fn) {
               return { before, after: state.docId };
             })()`);
             assert.equal(altCheck.after, altCheck.before);
+          });
+
+          await check(`${locale}: 05-4 DOM TreeWalker finds zero unbound terms & closing guardrail links all 5 merge elements cleanly`, async () => {
+            await goto(`${fileUrl}#s05`);
+            const domCheck = await evalJs(`(() => {
+              const card = document.getElementById('pcard-s05-3');
+              const promptEl = card.querySelector('.prompt-text');
+              const walker = document.createTreeWalker(promptEl, NodeFilter.SHOW_TEXT);
+              const rawSegments = [];
+              let node;
+              while ((node = walker.nextNode())) {
+                if (node.parentElement && node.parentElement.closest('.inline-term, .prompt-slot')) continue;
+                rawSegments.push(node.nodeValue);
+              }
+              const plainOutside = rawSegments.join(' ');
+              const mergeInline = [...card.querySelectorAll('.inline-term[data-term="merge"]')].map(e => e.textContent);
+              const mergeTop = [...card.querySelectorAll('.p-tag[data-term="merge"]')].length;
+              const topTags = [...card.querySelectorAll('.p-tag')].map(e => e.dataset.term);
+              const lastMerge = card.querySelectorAll('.inline-term[data-term="merge"]')[mergeInline.length - 1];
+              lastMerge.scrollIntoView({ block: 'center' });
+              const r = lastMerge.getBoundingClientRect();
+              return { plainOutside, mergeInline, mergeTop, topTags, lastMergePos: { x: r.left + r.width / 2, y: r.top + r.height / 2 } };
+            })()`);
+            const oracle054 = expectedOccurrences((locale === 'zh-CN' ? zh : en).DOCS.find(d => d.id === 's05').prompts[3].text, locale === 'zh-CN' ? 'zh' : 'en');
+            assert.deepEqual(domCheck.topTags, oracle054.termIds, '05-4 live DOM top .p-tag list must match oracle');
+            assert.equal(domCheck.mergeTop, 1, '05-4 must have 1 top merge .p-tag');
+            assert.equal(domCheck.mergeInline.length, 4, `05-4 must have 4 inline merge buttons, got ${JSON.stringify(domCheck.mergeInline)}`);
+            if (locale === 'zh-CN') {
+              assert.equal(/合并|提交|发版|发布|部署|分支/.test(domCheck.plainOutside), false, `Unbound ZH term remained in 05-4 plain text: ${domCheck.plainOutside}`);
+              assert.equal(domCheck.mergeInline[3], '合并', 'Final closing guardrail 合并 must be bound');
+            } else {
+              assert.equal(/\b(?:merge|merging|commit|commits|release|deploy|deployment|branch)\b/i.test(domCheck.plainOutside), false, `Unbound EN term remained in 05-4 plain text: ${domCheck.plainOutside}`);
+              assert.equal(domCheck.mergeInline[3], 'merge', 'Final closing guardrail merge must be bound');
+            }
+
+            // Hover closing-guardrail merge button -> all 5 [data-term="merge"] in 05-4 linked, 0 in sibling cards
+            await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: domCheck.lastMergePos.x, y: domCheck.lastMergePos.y });
+            await wait(100);
+            const hoverRes = await evalJs(`({
+              tipVisible: !document.getElementById('termTip').hidden,
+              linkedIn054: document.querySelectorAll('#pcard-s05-3 .is-linked[data-term="merge"]').length,
+              linkedInSiblings: [...document.querySelectorAll('.prompt-card .is-linked')].filter(el => el.closest('.prompt-card').id !== 'pcard-s05-3').length
+            })`);
+            assert.equal(hoverRes.tipVisible, true, 'Hover on 05-4 closing-guardrail merge must open tooltip');
+            assert.equal(hoverRes.linkedIn054, 5, 'All 5 merge elements in 05-4 (1 top tag + 4 inline) must link');
+            assert.equal(hoverRes.linkedInSiblings, 0, 'Zero cross-card highlight leakage');
+
+            // Keyboard focus on closing-guardrail merge button -> tooltip + all 5 linked
+            await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
+            await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' });
+            await wait(60);
+            const focusRes = await evalJs(`(() => {
+              const btns = document.querySelectorAll('#pcard-s05-3 .inline-term[data-term="merge"]');
+              btns[btns.length - 1].focus();
+              return {
+                tipVisible: !document.getElementById('termTip').hidden,
+                linkedIn054: document.querySelectorAll('#pcard-s05-3 .is-linked[data-term="merge"]').length
+              };
+            })()`);
+            assert.equal(focusRes.tipVisible, true, 'Keyboard focus on 05-4 closing-guardrail merge must open tooltip');
+            assert.equal(focusRes.linkedIn054, 5, 'Keyboard focus must link all 5 merge elements in 05-4');
           });
 
           await check(`${locale}: #qe retains migration banner on Back, unknown hash warns clearly, 07-4/07-6 quick intents work, & 390px 150% dark mode has zero overflow`, async () => {
