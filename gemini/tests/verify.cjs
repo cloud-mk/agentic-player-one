@@ -21,6 +21,7 @@ const {
   ZH_RULES,
   EN_RULES,
   expectedOccurrences,
+  parseRenderedPromptHtml,
   inspectRenderedPrompt
 } = require('./term-oracle.cjs');
 
@@ -276,6 +277,53 @@ async function withHeadlessBrowser(browserBin, fn) {
       assert.equal(en.analyzePrompt(sample, 'neg').termIds.includes(forbiddenId), false, `EN runtime misbound ${forbiddenId} in: ${sample}`);
     }
 
+    // Hand-labeled semantic probes (exact hardcoded expected spans, not derived from any matcher)
+    const HAND_LABELED_PROBES = [
+      {
+        locale: 'zh',
+        sample: '检查对应分支是否已推送。',
+        expected: [
+          { id: 'branch', text: '分支', start: 4, end: 6 },
+          { id: 'push', text: '推送', start: 9, end: 11 }
+        ]
+      },
+      {
+        locale: 'zh',
+        sample: '请按对应分支执行：',
+        expected: []
+      },
+      {
+        locale: 'zh',
+        sample: '把【合并到 main 的分支】合并 Merge 到 main。',
+        expected: [
+          { id: 'merge', text: '合并 Merge', start: 15, end: 23 },
+          { id: 'main', text: 'main', start: 26, end: 30 }
+        ]
+      },
+      {
+        locale: 'en',
+        sample: 'Verify there are no issues before opening a PR.',
+        expected: [
+          { id: 'pr', text: 'PR', start: 44, end: 46 }
+        ]
+      },
+      {
+        locale: 'en',
+        sample: 'Search existing GitHub Issues or open a new Issue.',
+        expected: [
+          { id: 'issues', text: 'GitHub Issues', start: 16, end: 29 },
+          { id: 'issues', text: 'Issue', start: 44, end: 49 }
+        ]
+      }
+    ];
+    for (const probe of HAND_LABELED_PROBES) {
+      const data = probe.locale === 'zh' ? zh : en;
+      const oracleHits = expectedOccurrences(probe.sample, probe.locale).occurrences.map(({ id, text, start, end }) => ({ id, text, start, end }));
+      const runtimeButtons = parseRenderedPromptHtml(data.analyzePrompt(probe.sample, 'probe').html).buttons.map(({ id, text, start, end }) => ({ id, text, start, end }));
+      assert.deepEqual(oracleHits, probe.expected, `Oracle mismatch on hand-labeled ${probe.locale} probe: ${probe.sample}`);
+      assert.deepEqual(runtimeButtons, probe.expected, `Runtime mismatch on hand-labeled ${probe.locale} probe: ${probe.sample}`);
+    }
+
     // Exhaustive single-binding removal mutation check across all 60 prompts
     const btnRe = /<button\b[^>]*class="inline-term"[^>]*data-term="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g;
     let totalMutants = 0;
@@ -405,6 +453,10 @@ async function withHeadlessBrowser(browserBin, fn) {
     assert.equal(/[^\n]\n---(?:\n|$)/.test(enMd.md), false, 'Horizontal rule --- in EN MD must be preceded by a blank line');
     assert.equal(zhMd.md.includes('请用 07-6'), false, 'Stale 07-6 rollback link in ZH MD');
     assert.equal(enMd.md.includes('use 07-6'), false, 'Stale 07-6 rollback link in EN MD');
+    assert.equal(zh.DOCS.find(d => d.id === 'qd').prompts[0].text.includes('未提交改动和本地分支是否已 Push'), false, 'ZH D-1 must not claim uncommitted edits can be pushed');
+    assert.equal(en.DOCS.find(d => d.id === 'qd').prompts[0].text.includes('uncommitted edits, and local branches are Pushed'), false, 'EN D-1 must not claim uncommitted edits can be pushed');
+    assert.match(zh.GLOSSARY_MAP.release.desc, /泛指[\s\S]*GitHub Release/);
+    assert.match(en.GLOSSARY_MAP.release.desc, /broadly means[\s\S]*GitHub Release/);
   });
 
   const staticOnly = process.argv.includes('--static-only');

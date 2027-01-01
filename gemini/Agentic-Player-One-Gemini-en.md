@@ -522,11 +522,11 @@ Read-only inspection and summary only—do not modify any files or settings.
 ### Prompts (1)
 
 #### D-1 · Audit local files with the traffic-light rule before cleanup
-> **When**: You want to free disk space without accidentally deleting secrets or local databases · **Send to**: Local coding agent (audit first) · **Terms**: `.gitignore` · `Build / Artifact` · `Log / Stack Trace` · `Commit / Commit Hash` · `Branch` · `Push` · `.env / API Key` · `Git` · `Backup`
+> **When**: You want to free disk space without accidentally deleting secrets or local databases · **Send to**: Local coding agent (audit first) · **Terms**: `.gitignore` · `Build / Artifact` · `Log / Stack Trace` · `Branch` · `Commit / Commit Hash` · `Push` · `.env / API Key` · `Git` · `Backup`
 ```text
 I want to free disk space in [local project folder]. Audit it first (being ignored by .gitignore does not mean disposable—verify rebuildability and unique data):
 1. List Green files (dependency folders, caches, and temporary Build Artifacts confirmed rebuildable with no unique data or needed logs) with sizes;
-2. Verify all Amber source files, docs, uncommitted edits, and local branches are Pushed to GitHub;
+2. Verify all Amber source files, docs, and local branches have their needed Commits Pushed to GitHub, and separately list any uncommitted or not yet pushed changes;
 3. Highlight every Red file (.env / API Key, local databases plus sidecar caches, uploads, and .git/) and remind me what needs a verified Backup first.
 Never print secret values, and do not delete or move any files until I confirm the list.
 ```
@@ -626,7 +626,7 @@ Only the 45 core terms that naturally appear in the fixed prompt wording to help
 | **Version Tag** | `Tag` | 06 / 07 / E | A named bookmark (e.g. v1.0.0) pointing to one exact commit; Git technically allows moving tags, so release convention strictly forbids moving an already-published tag. |
 | **Changelog** | `Changelog` | 06 Release | User-facing summary of real changes, fixes, and known limitations in a release. |
 | **Build Artifact** | `Build / Artifact` | 06 Release | Compiled executable, installer, or deliverable files built from source; plain HTML files that open directly need no forced packaging, while built artifacts can be verified and attached to a Release. |
-| **GitHub Release** | `Release` | 06 / C / E | A GitHub release page tied to a Tag with notes and optional downloads; optional for local-only tools or source-only repos. |
+| **Release & GitHub Release** | `Release` | 06 / C / E | A release broadly means delivering a verified version to users (such as a local build or downloadable package); a GitHub Release is a specific Tag-based release page on GitHub with notes and optional downloads (optional for local-only tools or source-only repos). Merging, releasing, and deploying are distinct actions. |
 | **Pre-release** | `Pre-release` | E Advanced | A GitHub Release label distinguishing a preview or experimental build from a stable edition; it communicates risk to testers but does not automatically isolate data or provide rollback. |
 | **Static Site Hosting** | `GitHub Pages` | 06 Release | Built-in GitHub hosting that publishes HTML/CSS/JS as a live website; enabling Pages is a live deployment and should be authorized separately from storing source. |
 | **Privacy Commit Email** | `noreply Email` | 06 Release | Your actual GitHub-supplied privacy email configured in GitHub and Git settings so future commits avoid exposing a personal address; it does not rewrite past commits. |

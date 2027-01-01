@@ -118,12 +118,12 @@ function isAsciiWord(ch) {
 
 function ordinarySense(id, matched, before, after, isZh) {
   if (isZh) {
-    if (id === 'branch' && matched === '分支' && /对应$/.test(before)) return true;
+    if (id === 'branch' && matched === '分支' && /(?:按|走|选)对应$/.test(before) && /^(?:执行|处理|操作)/.test(after)) return true;
     if (id === 'commit' && matched === '提交' && (/^\s*(?:到|的?合并请求|合并请求|PR\b|Pull Request\b|GitHub Review\b|Comment\b)/i.test(after) || /表态\s*$/.test(before))) return true;
     if (id === 'tag' && matched === '标签' && /(?:bug|enhancement)\s*$/i.test(before)) return true;
     if (id === 'release' && matched === '发布' && /已$/.test(before)) return true;
   } else {
-    if (id === 'issues' && /^issues?$/i.test(matched) && (/\b(?:specific|My)\s+$/.test(before) || /\bcaused the\s+$/i.test(before))) return true;
+    if (id === 'issues' && /^issues?$/i.test(matched) && (/\b(?:specific|My)\s+$/.test(before) || /\bcaused the\s+$/i.test(before) || (matched === 'issues' && /\b(?:no|any|other|known|common|minor|layout)\s+$/i.test(before)))) return true;
     if (id === 'release' && /^release$/i.test(matched) && /\bverified\s+$/i.test(before)) return true;
   }
   return false;
