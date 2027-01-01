@@ -34,16 +34,20 @@ Enjoy the journey!
 
 | Edition | Read online (HTML) | Read on GitHub (Markdown) | Best for |
 | --- | --- | --- | --- |
-| **GPT** (84 prompts) | [Read online](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-en.html) | [Read on GitHub](gpt/Agentic-Player-One-GPT-en.md) | Walking through individual decisions—what to ask, what to fill in, and how to read the reply (like a caring, nagging mom) |
-| **Gemini** (33 prompts) | [Read online](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-en.html) | [Read on GitHub](gemini/Agentic-Player-One-Gemini-en.md) | Taking a shorter route through all seven stages, with quick references for common tasks (like a crisp, no-nonsense dad) |
+| **GPT** (choose a complete task) | [Read online](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-en.html) | [Read on GitHub](gpt/Agentic-Player-One-GPT-en.md) | Start with a real need; follow examples, filling guidance, reply checks and next steps, including an agreed plan through implementation, tests and a PR |
+| **Gemini** (concise practical tasks) | [Read online](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-en.html) | [Read on GitHub](gemini/Agentic-Player-One-Gemini-en.md) | Taking a shorter route through all seven stages, with quick references for common tasks (like a crisp, no-nonsense dad) |
 
 Pick either edition to get started. Each has its own numbering.
 
 ## Getting Started
 
-1. **Pick the right prompt.** For your first project, start at `01 Ideate`; if you already have a project, jump straight to the problem in front of you. You can practice the first few steps right in chat; from `04 Build` onward, your AI agent needs access to your local or cloud workspace folder and the ability to run programs.
+1. **Pick the right prompt.** For your first project, start at `01 Ideate`; if you already have a project, jump straight to the problem in front of you. You can practice the first few steps right in chat; from `04 Develop` onward, your AI agent needs access to your local or cloud workspace folder and the ability to run programs.
 2. **Rewrite the prompt template in your own words.** Replace the placeholder text inside the brackets with a clear description of your actual situation and needs.
 3. **Test, fix, and refine.** Share how the project actually behaves with your AI agent. Whenever the result doesn't match what you expected, use a prompt template to pinpoint the cause, then give clear instructions to fix, back up, and iterate in a disciplined way.
+
+**GPT HTML controls**: Use ＋/− beside a task title to expand or collapse it, then select **Copy prompt** in the prompt area. Page text size is capped at 150%. If copying fails, follow the visible instruction to copy manually or retry.
+
+Every technical-term occurrence in a GPT prompt’s fixed text links to its explanation. Each card lists all of its concepts above the prompt, and each tag highlights every matching occurrence in that card. Markdown provides the same plain prompt with the complete concept links.
 
 **Offline reading**: Extract the ZIP and open `index.html`, or open any guide’s HTML file on its own. Use Markdown for plain-text reading and notes. External references and online AI services require a connection.
 

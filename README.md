@@ -34,8 +34,8 @@
 
 | 版本 | 在线阅读 (HTML) | GitHub 阅读 (Markdown) | 适合怎么读 |
 | --- | --- | --- | --- |
-| **GPT 版**（84 条提示词） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-zh-CN.html) | [阅读原文](gpt/Agentic-Player-One-GPT-zh-CN.md) | 把每个决定拆得更细，适合边做边看“什么时候发、怎么填、看完回复怎么办”（如唠叨的母亲） |
-| **Gemini 版**（33 条提示词） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-zh-CN.html) | [阅读原文](gemini/Agentic-Player-One-Gemini-zh-CN.md) | 用高频提示词带你先走一遍全程，附常用操作速查（如干练的父亲） |
+| **GPT 版**（按完整任务选择） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gpt/Agentic-Player-One-GPT-zh-CN.html) | [阅读原文](gpt/Agentic-Player-One-GPT-zh-CN.md) | 从实际需求开始，附填法、例子、回复判断和下一步；可直接从确认意见进入开发、测试与 PR |
+| **Gemini 版**（简洁实用） | [在线阅读](https://cloud-mk.github.io/agentic-player-one/gemini/Agentic-Player-One-Gemini-zh-CN.html) | [阅读原文](gemini/Agentic-Player-One-Gemini-zh-CN.md) | 用高频提示词带你先走一遍全程，附常用操作速查（如干练的父亲） |
 
 选一版就能开始，两版编号各自独立。
 
@@ -44,6 +44,10 @@
 1. **选择合适的提示词。** 第一次从 `01 构思` 开始，已有项目就从眼前的问题开始。前几步可以直接在对话里练习；从第 `04 开发` 动手开发起，AI 助手需要能操作本地或云端电脑文件夹并运行程序。
 2. **将提示词模板改成自己的话。** 把括号里的提示词模板，结合你的实际情况，换成你的具体需求表述。
 3. **测试、修改和完善。** 把项目的实际运行结果反馈给 AI 助手；与预期不符时，使用提示词模板精准定位原因，并发布清晰的指令，规范地完成修改、备份、迭代。
+
+**GPT HTML 操作**：用任务标题右侧的＋／−展开或收起，在提示词正文区域点击“复制提示词”。页面字号最大为 150%；复制失败时按就地提示手动复制或重试。
+
+GPT 提示词固定正文中的术语每次出现均可查询释义，每张卡上方独立列全对应概念；同一术语重复出现时，上方标签会联动该卡内全部对应位置。Markdown 提供同样的纯提示词及完整概念链接。
 
 **离线阅读**：解压整套 ZIP 包，打开 `index.html` 即可选版本，也可以单独打开任一手册的 HTML 文件。Markdown 版本适合搜索、摘录与对照。外部资料和在线 AI 服务需要联网。
 
