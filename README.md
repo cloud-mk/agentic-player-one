@@ -6,7 +6,7 @@
 
 **带上 AI Agent，开启你在编程世界的冒险。**
 
-[在线阅读](https://cloud-mk.github.io/agentic-player-one/) · [下载整套离线包 (ZIP)](https://github.com/cloud-mk/agentic-player-one/archive/refs/heads/main.zip)
+[在线阅读](https://cloud-mk.github.io/agentic-player-one/) · [下载 v2.0.0 离线包 (ZIP)](https://github.com/cloud-mk/agentic-player-one/releases/download/v2.0.0/Agentic-Player-One-v2.0.0.zip) · [全部版本与历史 v1.0.0 (Releases)](https://github.com/cloud-mk/agentic-player-one/releases) · [当前 main 源码快照](https://github.com/cloud-mk/agentic-player-one/archive/refs/heads/main.zip)
 
 ## 设计理念
 
@@ -49,7 +49,7 @@
 
 GPT 提示词固定正文中的术语每次出现均可查询释义，每张卡上方独立列全对应概念；同一术语重复出现时，上方标签会联动该卡内全部对应位置。Markdown 提供同样的纯提示词及完整概念链接。
 
-**离线阅读**：解压整套 ZIP 包，打开 `index.html` 即可选版本，也可以单独打开任一手册的 HTML 文件。Markdown 版本适合搜索、摘录与对照。外部资料和在线 AI 服务需要联网。
+**离线阅读**：下载 [v2.0.0 离线包](https://github.com/cloud-mk/agentic-player-one/releases/download/v2.0.0/Agentic-Player-One-v2.0.0.zip) 并解压，打开 `index.html` 即可选版本；也可以在 [v2.0.0 发布页](https://github.com/cloud-mk/agentic-player-one/releases/tag/v2.0.0) 单独下载任一手册的 HTML 文件（如需查阅历史版本，请访问 [v1.0.0](https://github.com/cloud-mk/agentic-player-one/releases/tag/v1.0.0)）。Markdown 版本适合搜索、摘录与对照。外部资料和在线 AI 服务需要联网。
 
 ## 带你升级带你飞
 
