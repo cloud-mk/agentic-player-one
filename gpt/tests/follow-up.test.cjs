@@ -41,11 +41,21 @@ test('a submitted PR has a complete review, decision, amendment and release/save
 });
 
 test('public handbook content avoids personal review context and repeated weak-model prohibitions', () => {
+  const sourceDir = path.resolve(__dirname,'../src');
+  const publicFiles = fs.readdirSync(sourceDir,{withFileTypes:true})
+    .filter(entry=>entry.isFile() && /\.(?:cjs|css|js)$/.test(entry.name))
+    .map(entry=>path.join(sourceDir,entry.name));
+  publicFiles.push(path.resolve(__dirname,'../README.md'));
   for (const locale of ['zh-CN','en']) for (const ext of ['html','md']) {
-    const content = fs.readFileSync(path.resolve(__dirname,`../Agentic-Player-One-GPT-${locale}.${ext}`),'utf8');
-    assert.doesNotMatch(content,/cloud-mk\/agentic-player-one|APO 多方|APO reviews|本 APO|会议纪要|会议或 AI|\bminutes\b|审一下 #13/);
+    const file = path.resolve(__dirname,`../Agentic-Player-One-GPT-${locale}.${ext}`);
+    publicFiles.push(file);
+    const content = fs.readFileSync(file,'utf8');
     assert.doesNotMatch(content,/不要编造故障复现|不编造故障|不强造报错|不假装通过|不假装修好了|不在发布步骤偷偷/);
   }
+  // Read raw files so CSS/JS/HTML comments are checked along with visible text.
+  const personalContext = /cloud-mk\/agentic-player-one|APO 多方|APO reviews|本 APO|会议纪要|会议或 AI|\bminutes\b|审一下 #13|\bAPO\s*[/／]\s*beta\b|\bagora\b/i;
+  for (const file of publicFiles) assert.equal(personalContext.test(fs.readFileSync(file,'utf8')),false,
+    path.relative(path.resolve(__dirname,'..'),file));
 });
 
 test('dark preference applies before body content, follows the system and respects explicit overrides', {timeout:60000}, async () => {
